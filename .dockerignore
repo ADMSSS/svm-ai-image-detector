@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+scan_history.db*
+mini_dataset/
+docs/
+tests/
+*.docx
+*.log
+static/uploads/*
+!static/uploads/.gitkeep
+static/eval/fft_preview_*.png
+models/*.joblib

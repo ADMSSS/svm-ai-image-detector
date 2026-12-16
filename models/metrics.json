@@ -1,0 +1,268 @@
+{
+    "best_params": {
+        "kernel": "rbf",
+        "C": 10.0,
+        "gamma": "scale",
+        "degree": 3
+    },
+    "cv_best_score": 0.7053,
+    "cv_folds": 5,
+    "accuracy": 0.72,
+    "precision": 0.7204,
+    "recall": 0.72,
+    "f1_score": 0.7199,
+    "classes": [
+        "AI-Generated",
+        "Real"
+    ],
+    "n_support_vectors": [
+        1055,
+        1070
+    ],
+    "support_vectors_by_class": {
+        "AI-Generated": 1055,
+        "Real": 1070
+    },
+    "total_support_vectors": 2125,
+    "support_vector_ratio": 0.6641,
+    "confusion_matrix": [
+        [
+            296,
+            104
+        ],
+        [
+            120,
+            280
+        ]
+    ],
+    "per_class_metrics": {
+        "AI-Generated": {
+            "precision": 0.7115,
+            "recall": 0.74,
+            "f1_score": 0.7255,
+            "support": 400
+        },
+        "Real": {
+            "precision": 0.7292,
+            "recall": 0.7,
+            "f1_score": 0.7143,
+            "support": 400
+        }
+    },
+    "experiment_table": [
+        {
+            "Skenario Split": "Skenario 1 (80%:20%)",
+            "Kernel SVM": "LINEAR",
+            "Akurasi": 0.6637,
+            "Precision": 0.6669,
+            "Recall": 0.6637,
+            "F1-Score": 0.6622,
+            "Jumlah Support Vectors": 2463
+        },
+        {
+            "Skenario Split": "Skenario 1 (80%:20%)",
+            "Kernel SVM": "POLY",
+            "Akurasi": 0.6725,
+            "Precision": 0.7044,
+            "Recall": 0.6725,
+            "F1-Score": 0.6592,
+            "Jumlah Support Vectors": 2616
+        },
+        {
+            "Skenario Split": "Skenario 1 (80%:20%)",
+            "Kernel SVM": "RBF",
+            "Akurasi": 0.705,
+            "Precision": 0.7083,
+            "Recall": 0.705,
+            "F1-Score": 0.7038,
+            "Jumlah Support Vectors": 2374
+        },
+        {
+            "Skenario Split": "Skenario 1 (80%:20%)",
+            "Kernel SVM": "SIGMOID",
+            "Akurasi": 0.5012,
+            "Precision": 0.5013,
+            "Recall": 0.5012,
+            "F1-Score": 0.5012,
+            "Jumlah Support Vectors": 1652
+        },
+        {
+            "Skenario Split": "Skenario 2 (70%:30%)",
+            "Kernel SVM": "LINEAR",
+            "Akurasi": 0.6625,
+            "Precision": 0.667,
+            "Recall": 0.6625,
+            "F1-Score": 0.6602,
+            "Jumlah Support Vectors": 2161
+        },
+        {
+            "Skenario Split": "Skenario 2 (70%:30%)",
+            "Kernel SVM": "POLY",
+            "Akurasi": 0.6475,
+            "Precision": 0.6753,
+            "Recall": 0.6475,
+            "F1-Score": 0.6329,
+            "Jumlah Support Vectors": 2316
+        },
+        {
+            "Skenario Split": "Skenario 2 (70%:30%)",
+            "Kernel SVM": "RBF",
+            "Akurasi": 0.7092,
+            "Precision": 0.7127,
+            "Recall": 0.7092,
+            "F1-Score": 0.708,
+            "Jumlah Support Vectors": 2098
+        },
+        {
+            "Skenario Split": "Skenario 2 (70%:30%)",
+            "Kernel SVM": "SIGMOID",
+            "Akurasi": 0.4892,
+            "Precision": 0.4892,
+            "Recall": 0.4892,
+            "F1-Score": 0.4891,
+            "Jumlah Support Vectors": 1450
+        },
+        {
+            "Skenario Split": "Skenario 3 (60%:40%)",
+            "Kernel SVM": "LINEAR",
+            "Akurasi": 0.6644,
+            "Precision": 0.6698,
+            "Recall": 0.6644,
+            "F1-Score": 0.6617,
+            "Jumlah Support Vectors": 1855
+        },
+        {
+            "Skenario Split": "Skenario 3 (60%:40%)",
+            "Kernel SVM": "POLY",
+            "Akurasi": 0.6369,
+            "Precision": 0.6793,
+            "Recall": 0.6369,
+            "F1-Score": 0.6141,
+            "Jumlah Support Vectors": 1987
+        },
+        {
+            "Skenario Split": "Skenario 3 (60%:40%)",
+            "Kernel SVM": "RBF",
+            "Akurasi": 0.7019,
+            "Precision": 0.7056,
+            "Recall": 0.7019,
+            "F1-Score": 0.7005,
+            "Jumlah Support Vectors": 1817
+        },
+        {
+            "Skenario Split": "Skenario 3 (60%:40%)",
+            "Kernel SVM": "SIGMOID",
+            "Akurasi": 0.4931,
+            "Precision": 0.4931,
+            "Recall": 0.4931,
+            "F1-Score": 0.4931,
+            "Jumlah Support Vectors": 1253
+        }
+    ],
+    "c_tuning": [
+        {
+            "Kernel": "LINEAR",
+            "C": 0.1,
+            "CV_Accuracy": 0.645,
+            "Support_Vectors": 2518
+        },
+        {
+            "Kernel": "LINEAR",
+            "C": 1.0,
+            "CV_Accuracy": 0.6537,
+            "Support_Vectors": 2463
+        },
+        {
+            "Kernel": "LINEAR",
+            "C": 10.0,
+            "CV_Accuracy": 0.6544,
+            "Support_Vectors": 2456
+        },
+        {
+            "Kernel": "POLY",
+            "C": 0.1,
+            "CV_Accuracy": 0.6022,
+            "Support_Vectors": 2845
+        },
+        {
+            "Kernel": "POLY",
+            "C": 1.0,
+            "CV_Accuracy": 0.6338,
+            "Support_Vectors": 2623
+        },
+        {
+            "Kernel": "POLY",
+            "C": 10.0,
+            "CV_Accuracy": 0.6494,
+            "Support_Vectors": 2445
+        },
+        {
+            "Kernel": "RBF",
+            "C": 0.1,
+            "CV_Accuracy": 0.6506,
+            "Support_Vectors": 2727
+        },
+        {
+            "Kernel": "RBF",
+            "C": 1.0,
+            "CV_Accuracy": 0.6925,
+            "Support_Vectors": 2374
+        },
+        {
+            "Kernel": "RBF",
+            "C": 10.0,
+            "CV_Accuracy": 0.7053,
+            "Support_Vectors": 2125
+        },
+        {
+            "Kernel": "SIGMOID",
+            "C": 0.1,
+            "CV_Accuracy": 0.5403,
+            "Support_Vectors": 2262
+        },
+        {
+            "Kernel": "SIGMOID",
+            "C": 1.0,
+            "CV_Accuracy": 0.5141,
+            "Support_Vectors": 1652
+        },
+        {
+            "Kernel": "SIGMOID",
+            "C": 10.0,
+            "CV_Accuracy": 0.5116,
+            "Support_Vectors": 1568
+        }
+    ],
+    "dataset_summary": {
+        "total_samples": 4000,
+        "train_samples_primary": 3200,
+        "test_samples_primary": 800,
+        "num_features": 16,
+        "feature_names": [
+            "FFT_Mean",
+            "FFT_Std",
+            "FFT_HighFreq",
+            "Laplacian_Var",
+            "B_Mean",
+            "G_Mean",
+            "R_Mean",
+            "B_Std",
+            "G_Std",
+            "R_Std",
+            "H_Mean",
+            "S_Mean",
+            "V_Mean",
+            "H_Std",
+            "S_Std",
+            "V_Std"
+        ],
+        "class_distribution": {
+            "AI-Generated": 2000,
+            "Real": 2000
+        },
+        "primary_split": "Skenario 1 (80%:20%)"
+    },
+    "training_mode": "kaggle",
+    "training_duration_sec": 47.17,
+    "trained_at": "2026-12-13T17:18:35.507283+00:00"
+}

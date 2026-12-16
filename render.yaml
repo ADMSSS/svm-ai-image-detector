@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: svm-ai-image-detector
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true

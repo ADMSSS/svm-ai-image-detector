@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SVM AI Image Detector | Live Demo GitHub Pages</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M6 24 L26 8' stroke='%2338bdf8' stroke-width='3'/%3E%3Ccircle cx='10' cy='11' r='3' fill='%23ef4444'/%3E%3Ccircle cx='22' cy='21' r='3' fill='%2314b8a6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/offline-fallback.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            navy: { 900: '#0f172a', 800: '#1e293b', 700: '#334155' },
+            cobalt: { 700: '#1d4ed8', 600: '#2563eb', 50: '#eff6ff' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; background-color: #f8fafc; color: #0f172a; }
+    button:not(:disabled), a[href], select:not(:disabled), label[for], [role="tab"] { cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+    :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    .hidden { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .dropzone-active { border-color: #1d4ed8 !important; background-color: #eff6ff !important; }
+    .nav-item-active { background-color: #1d4ed8; color: #ffffff; }
+    .nav-item-inactive { color: #cbd5e1; }
+    .nav-item-inactive:hover { background-color: #1e293b; color: #ffffff; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+  <div class="flex min-h-screen">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 hidden bg-slate-900/60 lg:hidden" aria-hidden="true"></div>
+
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col bg-navy-900 text-slate-100 transition-transform duration-200 lg:static lg:translate-x-0" aria-label="Navigasi Utama">
+      <div class="border-b border-slate-800 px-6 py-5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="font-mono text-xs font-medium tracking-wider text-sky-400">MACHINE LEARNING LAB</p>
+            <p class="mt-1 text-lg font-bold tracking-tight text-white">SVM Image Detector</p>
+          </div>
+          <button id="close-sidebar-btn" type="button" class="rounded-md p-2 text-slate-300 hover:bg-slate-800 hover:text-white lg:hidden" aria-label="Tutup menu navigasi">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-slate-400">
+          Klasifikasi Gambar AI-Generated vs. Real berbasis Support Vector Machine (Dataset Kaggle 15 GB).
+        </p>
+      </div>
+
+      <nav class="flex-1 space-y-1.5 px-4 py-5" aria-label="Menu Dashboard">
+        <button type="button" data-tab="scanner" class="nav-tab nav-item-active flex w-full items-center gap-3 rounded-lg px-3.5 py-3 text-left text-sm font-semibold transition-colors" aria-current="page">
+          <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10" /></svg>
+          <span>1. Deteksi Gambar</span>
+        </button>
+
+        <button type="button" data-tab="history" class="nav-tab nav-item-inactive flex w-full items-center justify-between rounded-lg px-3.5 py-3 text-left text-sm font-semibold transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" /></svg>
+            <span>2. Riwayat Deteksi</span>
+          </span>
+          <span id="sidebar-history-count" class="rounded bg-slate-800 px-2 py-0.5 font-mono text-xs text-slate-300 tabular-nums">0</span>
+        </button>
+
+        <button type="button" data-tab="evaluation" class="nav-tab nav-item-inactive flex w-full items-center gap-3 rounded-lg px-3.5 py-3 text-left text-sm font-semibold transition-colors">
+          <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4" /></svg>
+          <span>3. Evaluasi &amp; Eksperimen</span>
+        </button>
+
+        <button type="button" data-tab="workflow" class="nav-tab nav-item-inactive flex w-full items-center gap-3 rounded-lg px-3.5 py-3 text-left text-sm font-semibold transition-colors">
+          <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+          <span>4. Alur Pemodelan SVM</span>
+        </button>
+      </nav>
+
+      <div class="border-t border-slate-800 px-5 py-4">
+        <div class="rounded-lg border border-slate-800 bg-slate-950/60 p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-400">Status Model</span>
+            <span id="sidebar-model-dot" class="h-2.5 w-2.5 rounded-full bg-slate-500" aria-hidden="true"></span>
+          </div>
+          <p id="sidebar-model-status" class="mt-1.5 text-sm font-semibold text-slate-100">Memuat bobot SVM...</p>
+          <p id="sidebar-model-meta" class="mt-1 font-mono text-xs text-slate-400">docs/data/svm_weights.json</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 py-4 sm:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button id="open-sidebar-btn" type="button" class="rounded-lg border border-slate-300 p-2 text-slate-700 hover:bg-slate-100 lg:hidden" aria-label="Buka menu navigasi">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+            <div>
+              <h1 id="page-title" class="text-xl font-bold tracking-tight text-slate-900">Deteksi Gambar AI vs. Real</h1>
+              <p id="page-subtitle" class="text-sm text-slate-600">Inferensi 100% client-side: ekstraksi 2D FFT 16 fitur dan hyperplane SVM langsung di browser.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md border border-slate-300 bg-slate-100 px-3 py-1.5 font-mono text-xs font-medium text-slate-700">MODE: KAGGLE DATASET</span>
+            <span class="rounded-md border border-blue-200 bg-blue-50 px-3 py-1.5 font-mono text-xs font-semibold text-cobalt-700">GITHUB PAGES LIVE</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="global-alert" class="mx-4 mt-4 hidden rounded-lg border px-4 py-3 text-sm sm:mx-8" role="alert"></div>
+
+      <main class="flex-1 px-4 py-6 sm:px-8">
+        <!-- MENU 1: SCANNER -->
+        <section id="panel-scanner" class="tab-panel space-y-6" aria-label="Deteksi Gambar Scanner">
+          <div class="rounded-xl border border-slate-200 bg-white p-6">
+            <div class="flex flex-col justify-between gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-center">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Unggah Sampel Gambar Uji (Diproses Lokal di Browser)</h2>
+                <p class="mt-0.5 text-sm text-slate-600">
+                  Gambar diubah ke 128x128, diekstrak 16 fitur (2D FFT, Laplacian, BGR, HSV), diskalakan via StandardScaler, lalu diprediksi oleh SVC RBF (2.125 Support Vectors).
+                </p>
+              </div>
+              <div class="flex shrink-0 items-center gap-2">
+                <button id="reset-scanner-btn" type="button" class="min-h-[44px] rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50" disabled>Reset</button>
+                <button id="analyze-btn" type="button" class="min-h-[44px] rounded-lg bg-cobalt-700 px-5 py-2 text-sm font-semibold text-white hover:bg-cobalt-600 disabled:opacity-50" disabled>Analisis Gambar dengan SVM</button>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <label id="dropzone" for="image-input" class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 px-6 py-8 text-center transition-colors hover:border-cobalt-600 hover:bg-cobalt-50/40 focus-within:border-cobalt-700 focus-within:ring-2 focus-within:ring-cobalt-600 focus-within:ring-offset-2">
+                <input id="image-input" type="file" accept=".jpg,.jpeg,.png,.webp,.bmp,image/*" class="sr-only" />
+                <svg class="h-10 w-10 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>
+                <p class="mt-3 text-sm font-semibold text-slate-800">Tarik dan lepas gambar ke area ini, atau klik untuk memilih file</p>
+                <p class="mt-1 text-xs text-slate-600">Mendukung JPG, JPEG, PNG, WEBP, BMP (maksimal 15 MB, privasi aman tanpa kirim ke server)</p>
+                <p id="selected-file-label" class="mt-3 hidden rounded-md bg-white px-3 py-1.5 font-mono text-xs font-medium text-cobalt-700 ring-1 ring-slate-200"></p>
+              </label>
+            </div>
+
+            <div id="scanner-loading" class="mt-4 hidden items-center gap-3 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-medium text-blue-900">
+              <span class="h-4 w-4 animate-spin rounded-full border-2 border-blue-700 border-t-transparent" aria-hidden="true"></span>
+              <span>Menghitung 2D FFT 128x128, StandardScaler, dan kernel RBF pada 2.125 Support Vectors...</span>
+            </div>
+            <div id="scanner-error" class="mt-4 hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800" role="alert"></div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+            <div class="rounded-xl border border-slate-200 bg-white p-5">
+              <div class="mb-3 flex items-center justify-between">
+                <h3 class="text-sm font-bold text-slate-900">Preview Gambar Asli</h3>
+                <span class="font-mono text-xs text-slate-500">Input Spasial (RGB)</span>
+              </div>
+              <div class="flex h-72 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+                <div id="original-placeholder" class="px-6 text-center text-sm text-slate-500">Belum ada gambar dipilih. Pilih file di atas untuk melihat preview gambar asli.</div>
+                <img id="original-preview" alt="Preview gambar asli yang diunggah" width="512" height="288" class="hidden h-full w-full object-contain" />
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-white p-5">
+              <div class="mb-3 flex items-center justify-between">
+                <h3 class="text-sm font-bold text-slate-900">Spektrum 2D FFT &amp; Radial Power</h3>
+                <span class="font-mono text-xs text-slate-500">Domain Frekuensi (128x128)</span>
+              </div>
+              <div class="flex h-72 items-center justify-center overflow-hidden rounded-lg border border-slate-800 bg-slate-900">
+                <div id="fft-placeholder" class="px-6 text-center text-sm text-slate-300">Visualisasi spektrum frekuensi 2D FFT akan muncul di sini setelah proses analisis selesai.</div>
+                <button id="fft-zoom-trigger" type="button" class="hidden h-full w-full p-1" aria-label="Perbesar visualisasi spektrum 2D FFT">
+                  <img id="fft-preview" alt="Visualisasi spektrum 2D FFT dan profil radial gambar" width="640" height="300" class="h-full w-full object-contain" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="result-section" class="hidden space-y-6" aria-live="polite">
+            <div class="grid grid-cols-1 gap-6 xl:grid-cols-12">
+              <div class="rounded-xl border border-slate-200 bg-white p-6 xl:col-span-5">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Hasil Klasifikasi SVM</p>
+                    <p id="res-prediction-label" class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900">-</p>
+                  </div>
+                  <span id="res-prediction-badge" class="rounded-md px-3 py-1 font-mono text-xs font-bold uppercase">-</span>
+                </div>
+                <div class="mt-5">
+                  <div class="flex items-baseline justify-between text-sm">
+                    <span class="font-semibold text-slate-700">Tingkat Keyakinan (Confidence)</span>
+                    <span id="res-confidence-text" class="font-mono text-lg font-bold text-slate-900 tabular-nums">0%</span>
+                  </div>
+                  <div class="mt-2 h-3 w-full overflow-hidden rounded-full bg-slate-200">
+                    <div id="res-confidence-bar" class="h-full rounded-full bg-cobalt-700 transition-all duration-300" style="width: 0%"></div>
+                  </div>
+                  <div id="res-probabilities" class="mt-3 flex flex-wrap gap-3 font-mono text-xs text-slate-600"></div>
+                </div>
+                <dl class="mt-5 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-xs">
+                  <div><dt class="text-slate-500">Waktu Pemrosesan</dt><dd id="res-time" class="mt-0.5 font-mono font-semibold text-slate-800 tabular-nums">-</dd></div>
+                  <div><dt class="text-slate-500">ID Riwayat Browser</dt><dd id="res-record-id" class="mt-0.5 font-mono font-semibold text-slate-800 tabular-nums">-</dd></div>
+                </dl>
+              </div>
+
+              <div class="rounded-xl border border-slate-200 bg-white p-6 xl:col-span-7">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Fungsi Keputusan Hyperplane</p>
+                    <h3 id="res-hyperplane-formula" class="mt-0.5 font-mono text-base font-bold text-slate-900">f(x) = sum(alpha_i y_i K_rbf(x_i, x)) + b</h3>
+                  </div>
+                  <span id="res-decision-score" class="rounded-lg bg-slate-900 px-3.5 py-1.5 font-mono text-lg font-bold text-white tabular-nums">0.0000</span>
+                </div>
+                <p id="res-hyperplane-explanation" class="mt-3 text-sm leading-relaxed text-slate-700"></p>
+                <div class="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4">
+                  <div class="mb-2 flex items-center justify-between font-mono text-xs text-slate-600">
+                    <span id="axis-neg-label">f(x) &lt; 0</span>
+                    <span class="font-semibold text-slate-900">Hyperplane (0)</span>
+                    <span id="axis-pos-label">f(x) &gt; 0</span>
+                  </div>
+                  <div class="relative h-8 rounded-md bg-slate-200">
+                    <div class="absolute inset-y-0 left-1/3 right-1/3 border-x-2 border-dashed border-amber-600/80 bg-amber-100/70" title="Zona Margin [-1, +1]"></div>
+                    <div class="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-slate-900"></div>
+                    <div id="hyperplane-marker" class="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-cobalt-700 shadow" style="left: 50%;"></div>
+                  </div>
+                  <div class="mt-2 flex items-center justify-between font-mono text-[11px] text-slate-500">
+                    <span>-3.0</span><span>Margin (-1)</span><span>0.0</span><span>Margin (+1)</span><span>+3.0</span>
+                  </div>
+                  <p id="res-margin-note" class="mt-2.5 text-xs font-medium text-slate-700"></p>
+                </div>
+              </div>
+            </div>
+
+            <details class="rounded-xl border border-slate-200 bg-white">
+              <summary class="flex cursor-pointer items-center justify-between px-6 py-4 text-sm font-bold text-slate-900 hover:bg-slate-50">
+                <span>Inspeksi Vektor Fitur Numerik Input x (16 Fitur: FFT, Laplacian, BGR, HSV)</span>
+                <span class="font-mono text-xs font-medium text-cobalt-700">Klik untuk buka/tutup</span>
+              </summary>
+              <div class="border-t border-slate-200 p-5">
+                <div id="res-features-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8"></div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- MENU 2: HISTORY -->
+        <section id="panel-history" class="tab-panel hidden space-y-6" aria-label="Riwayat Deteksi">
+          <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Total Pemindaian</p><p id="hist-stat-total" class="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">0</p></div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold uppercase tracking-wide text-red-700">AI-Generated</p><p id="hist-stat-ai" class="mt-1 font-mono text-2xl font-bold text-red-700 tabular-nums">0</p></div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold uppercase tracking-wide text-teal-700">Real (Asli)</p><p id="hist-stat-real" class="mt-1 font-mono text-2xl font-bold text-teal-700 tabular-nums">0</p></div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Rata-rata Waktu</p><p id="hist-stat-time" class="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">0 ms</p></div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-5">
+              <div class="flex flex-wrap items-center gap-3">
+                <label for="history-filter" class="text-sm font-semibold text-slate-700">Filter Kategori:</label>
+                <select id="history-filter" class="min-h-[40px] rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800">
+                  <option value="all">Semua Kategori</option>
+                  <option value="AI-Generated">AI-Generated</option>
+                  <option value="Real">Real</option>
+                </select>
+                <label for="history-search" class="sr-only">Cari nama file</label>
+                <input id="history-search" type="search" placeholder="Cari nama file..." class="min-h-[40px] w-56 rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-800 placeholder:text-slate-500" />
+              </div>
+              <button id="history-clear-btn" type="button" class="min-h-[40px] rounded-lg border border-red-200 bg-red-50 px-3.5 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-100">Bersihkan Semua</button>
+            </div>
+
+            <div id="history-empty" class="hidden p-10 text-center">
+              <p class="text-sm font-semibold text-slate-800">Belum ada riwayat deteksi di sesi browser ini.</p>
+              <p class="mt-1 text-xs text-slate-500">Unggah gambar pada Menu 1 untuk menyimpan hasil secara otomatis ke LocalStorage browser (atau jalankan server FastAPI lokal untuk SQLite).</p>
+            </div>
+
+            <div id="history-table-wrap" class="overflow-x-auto">
+              <table class="w-full min-w-[760px] border-collapse text-left text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-600">
+                    <th scope="col" class="px-5 py-3.5">Thumbnail</th>
+                    <th scope="col" class="px-4 py-3.5">Nama File</th>
+                    <th scope="col" class="px-4 py-3.5">Prediksi</th>
+                    <th scope="col" class="px-4 py-3.5">Confidence</th>
+                    <th scope="col" class="px-4 py-3.5">Skor Hyperplane f(x)</th>
+                    <th scope="col" class="px-4 py-3.5">Waktu (UTC)</th>
+                    <th scope="col" class="px-5 py-3.5 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- MENU 3: EVALUATION -->
+        <section id="panel-evaluation" class="tab-panel hidden space-y-6" aria-label="Evaluasi dan Eksperimen SVM">
+          <div id="eval-loading" class="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">Memuat metrik evaluasi Kaggle...</div>
+          <div id="eval-empty" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-6">
+            <h2 class="text-base font-bold text-amber-950">Data Evaluasi Tidak Dapat Dimuat</h2>
+            <p id="eval-empty-msg" class="mt-1.5 text-sm text-amber-900"></p>
+          </div>
+
+          <div id="eval-content" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-6 py-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Ringkasan Eksperimen Aktif</p>
+                <p id="eval-context-title" class="mt-0.5 text-base font-bold text-slate-900">-</p>
+              </div>
+              <div id="eval-context-meta" class="flex flex-wrap gap-3 font-mono text-xs text-slate-600"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+              <div class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Test Accuracy</p><p id="metric-accuracy" class="mt-1.5 font-mono text-3xl font-extrabold text-cobalt-700 tabular-nums">-</p><p class="mt-1 text-xs text-slate-500">(TP + TN) / Total Uji</p></div>
+              <div class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Precision (Weighted)</p><p id="metric-precision" class="mt-1.5 font-mono text-3xl font-extrabold text-slate-900 tabular-nums">-</p><p class="mt-1 text-xs text-slate-500">Ketepatan prediksi kelas</p></div>
+              <div class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Recall (Weighted)</p><p id="metric-recall" class="mt-1.5 font-mono text-3xl font-extrabold text-slate-900 tabular-nums">-</p><p class="mt-1 text-xs text-slate-500">Sensitivitas deteksi kelas</p></div>
+              <div class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">F1-Score (Weighted)</p><p id="metric-f1" class="mt-1.5 font-mono text-3xl font-extrabold text-slate-900 tabular-nums">-</p><p class="mt-1 text-xs text-slate-500">Harmonic mean P &amp; R</p></div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+              <div class="rounded-xl border border-slate-200 bg-navy-900 p-5 text-white"><p class="text-xs font-semibold uppercase tracking-wide text-sky-300">Kernel Terbaik (GridSearchCV)</p><p id="metric-kernel" class="mt-1.5 font-mono text-2xl font-bold uppercase">-</p><p id="metric-cv-score" class="mt-1 text-xs text-slate-300">-</p></div>
+              <div class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Parameter C (Soft Margin)</p><p id="metric-c" class="mt-1.5 font-mono text-2xl font-bold text-slate-900 tabular-nums">-</p><p class="mt-1 text-xs text-slate-500">Kompromi lebar margin vs penalti error</p></div>
+              <div class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Gamma &amp; Degree</p><p id="metric-gamma" class="mt-1.5 font-mono text-2xl font-bold text-slate-900">-</p><p id="metric-degree" class="mt-1 text-xs text-slate-500">-</p></div>
+              <div class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Jumlah Support Vectors</p><p id="metric-sv-total" class="mt-1.5 font-mono text-2xl font-bold text-slate-900 tabular-nums">-</p><p id="metric-sv-detail" class="mt-1 font-mono text-xs text-slate-600">-</p></div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-white">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-6 py-4">
+                <div>
+                  <h2 class="text-base font-bold text-slate-900">Perbandingan 3 Skenario Train-Test Split x 4 Kernel SVM</h2>
+                  <p class="mt-0.5 text-xs text-slate-600">Seluruh skenario menerapkan StandardScaler setelah pemisahan data (bebas data leakage).</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <label for="eval-scenario-filter" class="text-xs font-semibold text-slate-600">Skenario:</label>
+                  <select id="eval-scenario-filter" class="min-h-[36px] rounded-lg border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-800">
+                    <option value="all">Semua Skenario (12 Uji)</option>
+                    <option value="80%:20%">Skenario 1 (80%:20%)</option>
+                    <option value="70%:30%">Skenario 2 (70%:30%)</option>
+                    <option value="60%:40%">Skenario 3 (60%:40%)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-600">
+                      <th scope="col" class="px-6 py-3">Skenario Split</th>
+                      <th scope="col" class="px-4 py-3">Kernel SVM</th>
+                      <th scope="col" class="px-4 py-3">Akurasi</th>
+                      <th scope="col" class="px-4 py-3">Precision</th>
+                      <th scope="col" class="px-4 py-3">Recall</th>
+                      <th scope="col" class="px-4 py-3">F1-Score</th>
+                      <th scope="col" class="px-6 py-3 text-right">Support Vectors</th>
+                    </tr>
+                  </thead>
+                  <tbody id="eval-experiment-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+              <article class="flex flex-col rounded-xl border border-slate-200 bg-white p-5">
+                <div class="mb-3 flex items-center justify-between"><h3 class="text-sm font-bold text-slate-900">Confusion Matrix</h3><span class="font-mono text-xs text-slate-500">confusion_matrix.png</span></div>
+                <div id="plot-slot-cm" class="flex min-h-[240px] flex-1 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-2"></div>
+                <p class="mt-3 text-xs leading-relaxed text-slate-600">Sebaran prediksi benar (TP/TN) dan salah klasifikasi (FP/FN) pada 800 data uji Kaggle.</p>
+              </article>
+              <article class="flex flex-col rounded-xl border border-slate-200 bg-white p-5">
+                <div class="mb-3 flex items-center justify-between"><h3 class="text-sm font-bold text-slate-900">Perbandingan 4 Kernel</h3><span class="font-mono text-xs text-slate-500">kernel_comparison.png</span></div>
+                <div id="plot-slot-kernel" class="flex min-h-[240px] flex-1 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-2"></div>
+                <p class="mt-3 text-xs leading-relaxed text-slate-600">Perbandingan kinerja Linear, Polynomial, RBF/Gaussian, dan Sigmoid pada rasio 80:20, 70:30, dan 60:40.</p>
+              </article>
+              <article class="flex flex-col rounded-xl border border-slate-200 bg-white p-5">
+                <div class="mb-3 flex items-center justify-between"><h3 class="text-sm font-bold text-slate-900">Pengaruh Parameter C</h3><span class="font-mono text-xs text-slate-500">c_tuning.png</span></div>
+                <div id="plot-slot-c" class="flex min-h-[240px] flex-1 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-2"></div>
+                <p class="mt-3 text-xs leading-relaxed text-slate-600">Trade-off Soft Margin: C kecil (margin lebar) vs C besar (margin sempit, jumlah Support Vectors turun).</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- MENU 4: WORKFLOW -->
+        <section id="panel-workflow" class="tab-panel hidden space-y-6" aria-label="Alur Pemodelan SVM Interaktif">
+          <div class="rounded-xl border border-slate-200 bg-white p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Diagram Interaktif 7 Langkah Pemodelan SVM (Scikit-Learn)</h2>
+                <p class="mt-1 text-sm text-slate-600">Klik setiap tahapan untuk menjelaskan konsep materi perkuliahan beserta implementasinya pada proyek ini.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="wf-prev-btn" type="button" class="min-h-[40px] rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Langkah Sebelumnya</button>
+                <button id="wf-next-btn" type="button" class="min-h-[40px] rounded-lg bg-cobalt-700 px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-cobalt-600">Langkah Berikutnya</button>
+              </div>
+            </div>
+
+            <div id="workflow-steps-bar" class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-7" role="tablist" aria-label="Tahapan Pemodelan SVM"></div>
+
+            <div id="workflow-detail-card" role="tabpanel" aria-labelledby="wf-tab-0" class="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-6">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="space-y-4 lg:col-span-7">
+                  <div class="flex items-center gap-3">
+                    <span id="wf-step-badge" class="rounded-md bg-cobalt-700 px-3 py-1 font-mono text-xs font-bold text-white">LANGKAH 1</span>
+                    <span id="wf-slide-ref" class="font-mono text-xs font-medium text-slate-500"></span>
+                  </div>
+                  <h3 id="wf-step-title" class="text-xl font-bold text-slate-900"></h3>
+                  <p id="wf-step-theory" class="text-sm leading-relaxed text-slate-700"></p>
+                  <div class="rounded-lg border border-slate-200 bg-white p-4">
+                    <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Penerapan pada Proyek Ini</p>
+                    <p id="wf-step-impl" class="mt-1.5 text-sm leading-relaxed text-slate-800"></p>
+                  </div>
+                </div>
+                <div class="space-y-4 lg:col-span-5">
+                  <div class="rounded-lg bg-navy-900 p-4 text-slate-100">
+                    <p class="font-mono text-xs font-semibold uppercase tracking-wide text-sky-300">Cuplikan Kode / Rumus</p>
+                    <pre id="wf-step-code" class="mt-2.5 overflow-x-auto font-mono text-xs leading-relaxed text-slate-200"></pre>
+                  </div>
+                  <div class="rounded-lg border border-blue-200 bg-blue-50 p-4">
+                    <p class="text-xs font-bold uppercase tracking-wide text-blue-900">Status &amp; Data Aktual Model</p>
+                    <p id="wf-step-live" class="mt-1 font-mono text-xs leading-relaxed text-blue-950"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-white p-6">
+            <h3 class="text-base font-bold text-slate-900">Referensi Cepat: 4 Fungsi Kernel SVM &amp; Parameter Kunci</h3>
+            <p class="mt-1 text-sm text-slate-600">Kernel trick menghitung kemiripan di ruang fitur berdimensi tinggi tanpa membangun transformasi eksplisit.</p>
+            <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-4"><p class="font-mono text-xs font-bold text-cobalt-700">1. LINEAR</p><p class="mt-1.5 font-mono text-sm font-semibold text-slate-900">K(x, z) = x^T z</p><p class="mt-2 text-xs leading-relaxed text-slate-600">Batas keputusan garis/bidang lurus. Pilihan baseline untuk pola yang mendekati linear. Parameter: C.</p></div>
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-4"><p class="font-mono text-xs font-bold text-teal-700">2. POLYNOMIAL</p><p class="mt-1.5 font-mono text-sm font-semibold text-slate-900">K(x, z) = (gamma x^T z + r)^d</p><p class="mt-2 text-xs leading-relaxed text-slate-600">Menangkap interaksi nonlinier polinomial. Parameter degree (d) tinggi lebih kompleks dan rentan overfit.</p></div>
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-4"><p class="font-mono text-xs font-bold text-amber-700">3. RBF / GAUSSIAN</p><p class="mt-1.5 font-mono text-sm font-semibold text-slate-900">K(x, z) = exp(-gamma ||x - z||^2)</p><p class="mt-2 text-xs leading-relaxed text-slate-600">Fleksibel untuk pola nonlinier kompleks. Gamma kecil menghasilkan batas halus; gamma besar bersifat lokal.</p></div>
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-4"><p class="font-mono text-xs font-bold text-violet-700">4. SIGMOID</p><p class="mt-1.5 font-mono text-sm font-semibold text-slate-900">K(x, z) = tanh(gamma x^T z + r)</p><p class="mt-2 text-xs leading-relaxed text-slate-600">Menyerupai fungsi aktivasi sigmoid neural network. Sensitif terhadap penyetelan gamma dan C.</p></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="media-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+        <h3 id="modal-title" class="text-base font-bold text-slate-900">Pratinjau Visualisasi</h3>
+        <button id="modal-close-btn" type="button" class="min-h-[38px] rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">Tutup (Esc)</button>
+      </div>
+      <div id="modal-body" class="overflow-y-auto bg-slate-50 p-6"></div>
+    </div>
+  </div>
+
+  <script src="./js/svm-engine.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
