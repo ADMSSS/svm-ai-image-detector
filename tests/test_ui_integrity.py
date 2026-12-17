@@ -18,12 +18,14 @@ def test_html_and_js_dom_ids_and_hygiene() -> None:
     assert "\u2014" not in js, "Em dash found in static/js/main.js"
     assert "innerHTML" not in js, "Avoid innerHTML in static/js/main.js; use safe DOM APIs"
     assert "violet" not in html.lower(), "Avoid violet in templates/index.html"
-    for slop in ("transition-all", "font-extrabold", "text-[11px]", "AI DETECTED", "AUTHENTIC REAL", "STEP 01"):
+    for slop in ("transition-all", "font-extrabold", "text-[11px]", "AI DETECTED", "AUTHENTIC REAL", "STEP 01", "WAJIB"):
         assert slop not in html and slop not in js, f"Unslop regression '{slop}' found in templates/static"
-    assert "Host Grotesk" in html and "taste-theme.css" in html
-    assert 'aria-expanded="false"' in html and 'aria-sort="none"' in html
+    assert "Host Grotesk" in html and "IBM Plex Mono" in html and "taste-theme.css" in html
+    assert "<footer" in html and 'aria-expanded="false"' in html and 'aria-sort="none"' in html
     css_text = (PROJECT_ROOT / "static" / "css" / "taste-theme.css").read_text(encoding="utf-8")
     assert "scroll-padding-top:" in css_text and "touch-action: manipulation" in css_text
+    design_doc = (PROJECT_ROOT / "DESIGN.md").read_text(encoding="utf-8")
+    assert "\u2014" not in design_doc, "Em dash found in DESIGN.md"
 
     # Every $('id') referenced in main.js must exist in index.html
     ids_in_html = set(re.findall(r'id="([^"]+)"', html))
@@ -48,10 +50,10 @@ def test_github_pages_docs_bundle_integrity() -> None:
     assert "innerHTML" not in app_js
     assert "innerHTML" not in engine_js
     assert "violet" not in html.lower(), "Avoid violet in docs/index.html"
-    for slop in ("transition-all", "font-extrabold", "text-[11px]", "AI DETECTED", "AUTHENTIC REAL", "STEP 01"):
+    for slop in ("transition-all", "font-extrabold", "text-[11px]", "AI DETECTED", "AUTHENTIC REAL", "STEP 01", "WAJIB"):
         assert slop not in html and slop not in app_js, f"Unslop regression '{slop}' found in docs"
-    assert "Host Grotesk" in html and "taste-theme.css" in html
-    assert 'aria-expanded="false"' in html and 'aria-sort="none"' in html
+    assert "Host Grotesk" in html and "IBM Plex Mono" in html and "taste-theme.css" in html
+    assert "<footer" in html and 'aria-expanded="false"' in html and 'aria-sort="none"' in html
     assert (docs_dir / "css" / "taste-theme.css").is_file()
     assert (PROJECT_ROOT / "static" / "css" / "taste-theme.css").is_file()
     assert (docs_dir / "css" / "taste-theme.css").read_text(encoding="utf-8") == (

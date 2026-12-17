@@ -351,8 +351,8 @@
     canvas.height = H;
     const ctx = canvas.getContext("2d");
 
-    // Neutral graphite lab background
-    ctx.fillStyle = "#0f0f10";
+    // Optical darkroom obsidian background
+    ctx.fillStyle = "#111214";
     ctx.fillRect(0, 0, W, H);
 
     // Compute min/max of magnitude
@@ -417,9 +417,9 @@
     const rpY = 46;
     const rpW = 315;
     const rpH = 250;
-    ctx.fillStyle = "#19191b";
+    ctx.fillStyle = "#1b1d20";
     ctx.fillRect(rpX, rpY, rpW, rpH);
-    ctx.strokeStyle = "rgba(237,237,237,0.12)";
+    ctx.strokeStyle = "rgba(240,239,233,0.12)";
     ctx.strokeRect(rpX, rpY, rpW, rpH);
 
     let rMin = Infinity;
@@ -457,12 +457,12 @@
     pts.forEach(([px, py]) => ctx.lineTo(px, py));
     ctx.lineTo(pts[pts.length - 1][0], rpY + rpH);
     ctx.closePath();
-    ctx.fillStyle = "rgba(45,212,191,0.16)";
+    ctx.fillStyle = "rgba(229,169,60,0.16)";
     ctx.fill();
 
     ctx.beginPath();
     pts.forEach(([px, py], i) => (i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)));
-    ctx.strokeStyle = "#2dd4bf";
+    ctx.strokeStyle = "#e5a93c";
     ctx.lineWidth = 2;
     ctx.stroke();
 

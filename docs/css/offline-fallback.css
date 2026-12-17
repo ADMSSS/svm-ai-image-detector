@@ -6,8 +6,8 @@
 
 body {
   margin: 0;
-  background-color: #141415;
-  color: #ededed;
+  background-color: #141517;
+  color: #f0efe9;
   font-family: "Host Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.5;
 }
@@ -26,15 +26,15 @@ body {
 aside#app-sidebar {
   width: 256px;
   min-width: 256px;
-  background-color: var(--p-sidebar, #0f0f10);
-  color: var(--p-ink, #ededed);
+  background-color: var(--p-sidebar, #111214);
+  color: var(--p-ink, #f0efe9);
   padding-bottom: 16px;
-  border-right: 1px solid var(--p-line, rgba(237, 237, 237, 0.08));
+  border-right: 1px solid var(--p-line, rgba(240, 239, 233, 0.09));
 }
 
 header {
-  background: #141415;
-  border-bottom: 1px solid rgba(237, 237, 237, 0.08);
+  background: #141517;
+  border-bottom: 1px solid rgba(240, 239, 233, 0.09);
   padding: 12px 24px;
 }
 

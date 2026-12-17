@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#141415" />
+  <meta name="theme-color" content="#141517" />
   <meta name="description" content="Aplikasi lokal FastAPI + SQLite + Scikit-Learn untuk deteksi gambar AI vs. asli berbasis Support Vector Machine dan analisis spektrum 2D FFT" />
   <title>SVM Image Detector: Dashboard Lokal Machine Learning</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f0f10'/%3E%3Cline x1='6' y1='25' x2='26' y2='7' stroke='%23ededed' stroke-width='2.2' stroke-linecap='round'/%3E%3Cline x1='5' y1='18' x2='19' y2='5' stroke='%232dd4bf' stroke-opacity='0.6' stroke-width='1.2' stroke-dasharray='2.5 2.5'/%3E%3Cline x1='13' y1='27' x2='27' y2='14' stroke='%232dd4bf' stroke-opacity='0.6' stroke-width='1.2' stroke-dasharray='2.5 2.5'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111214'/%3E%3Cline x1='6' y1='25' x2='26' y2='7' stroke='%23f0efe9' stroke-width='2.2' stroke-linecap='round'/%3E%3Cline x1='5' y1='18' x2='19' y2='5' stroke='%23e5a93c' stroke-opacity='0.72' stroke-width='1.2' stroke-dasharray='2.5 2.5'/%3E%3Cline x1='13' y1='27' x2='27' y2='14' stroke='%23e5a93c' stroke-opacity='0.72' stroke-width='1.2' stroke-dasharray='2.5 2.5'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/css/offline-fallback.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -18,7 +18,7 @@
         extend: {
           fontFamily: {
             sans: ['"Host Grotesk"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
         },
       },
@@ -132,7 +132,7 @@
       <main id="main-content" tabindex="-1" class="flex-1 px-4 py-6 focus:outline-none sm:px-6 lg:px-8">
         <div class="mx-auto max-w-[1440px]">
           <!-- MENU 1: SCANNER -->
-          <section id="panel-scanner" class="tab-panel ts-enter space-y-6" aria-label="Pemindai gambar">
+          <section id="panel-scanner" class="tab-panel space-y-6" aria-label="Pemindai gambar">
             <div class="ts-card p-6">
               <div class="ts-card-header flex flex-col justify-between gap-4 pb-5 sm:flex-row sm:items-center">
                 <div>
@@ -321,26 +321,41 @@
             </div>
 
             <div id="eval-content" class="hidden space-y-6">
-              <div class="ts-card flex flex-wrap items-center justify-between gap-4 px-6 py-4">
-                <div>
-                  <p class="ts-label">Dataset eksperimen</p>
-                  <p id="eval-context-title" class="ts-heading-sm mt-1 text-base">-</p>
+              <div class="grid grid-cols-1 gap-6 xl:grid-cols-12">
+                <div class="ts-card flex flex-col justify-between p-6 xl:col-span-5">
+                  <div>
+                    <div class="flex items-baseline justify-between gap-2">
+                      <p class="ts-label">Akurasi uji model terbaik (80:20)</p>
+                      <span id="metric-kernel" class="ts-accent-text font-mono text-xs font-medium">-</span>
+                    </div>
+                    <p id="metric-accuracy" class="ts-figure ts-accent-text mt-3 text-4xl sm:text-5xl">-</p>
+                    <p id="metric-cv-score" class="ts-muted mt-2 font-mono text-xs">-</p>
+                  </div>
+                  <dl class="ts-card-header mt-6 grid grid-cols-3 gap-4 border-t border-b-0 pt-4">
+                    <div><dt class="ts-label">Parameter C</dt><dd id="metric-c" class="ts-figure ts-ink mt-1 text-lg">-</dd></div>
+                    <div><dt class="ts-label">Gamma</dt><dd id="metric-gamma" class="ts-figure ts-ink mt-1 text-lg">-</dd></div>
+                    <div><dt class="ts-label">Support vectors</dt><dd id="metric-sv-total" class="ts-figure ts-ink mt-1 text-lg">-</dd></div>
+                  </dl>
                 </div>
-                <div id="eval-context-meta" class="flex flex-wrap gap-3"></div>
-              </div>
 
-              <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <div class="ts-card p-5"><p class="ts-label">Test Accuracy</p><p id="metric-accuracy" class="ts-figure ts-accent-text mt-2 text-3xl">-</p><p class="ts-muted mt-2 text-xs">(TP + TN) / Total uji</p></div>
-                <div class="ts-card p-5"><p class="ts-label">Precision (Weighted)</p><p id="metric-precision" class="ts-figure ts-ink mt-2 text-3xl">-</p><p class="ts-muted mt-2 text-xs">Ketepatan prediksi kelas</p></div>
-                <div class="ts-card p-5"><p class="ts-label">Recall (Weighted)</p><p id="metric-recall" class="ts-figure ts-ink mt-2 text-3xl">-</p><p class="ts-muted mt-2 text-xs">Sensitivitas deteksi kelas</p></div>
-                <div class="ts-card p-5"><p class="ts-label">F1-Score (Weighted)</p><p id="metric-f1" class="ts-figure ts-ink mt-2 text-3xl">-</p><p class="ts-muted mt-2 text-xs">Harmonic mean P &amp; R</p></div>
-              </div>
-
-              <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-                <div class="ts-card p-5"><p class="ts-label">Kernel terbaik</p><p id="metric-kernel" class="ts-figure ts-accent-text mt-2 text-2xl">-</p><p id="metric-cv-score" class="ts-muted mt-2 font-mono text-xs">-</p></div>
-                <div class="ts-card p-5"><p class="ts-label">Parameter C (Soft Margin)</p><p id="metric-c" class="ts-figure ts-ink mt-2 text-2xl">-</p><p class="ts-muted mt-2 text-xs">Penalti error vs lebar margin</p></div>
-                <div class="ts-card p-5"><p class="ts-label">Gamma &amp; degree</p><p id="metric-gamma" class="ts-figure ts-ink mt-2 text-2xl">-</p><p id="metric-degree" class="ts-muted mt-2 text-xs">-</p></div>
-                <div class="ts-card p-5"><p class="ts-label">Support vectors</p><p id="metric-sv-total" class="ts-figure ts-ink mt-2 text-2xl">-</p><p id="metric-sv-detail" class="ts-muted mt-2 font-mono text-xs">-</p></div>
+                <div class="ts-card flex flex-col justify-between p-6 xl:col-span-7">
+                  <div class="ts-card-header flex flex-wrap items-baseline justify-between gap-3 pb-4">
+                    <div>
+                      <p class="ts-label">Dataset eksperimen</p>
+                      <p id="eval-context-title" class="ts-heading-sm mt-1 text-base">-</p>
+                    </div>
+                    <div id="eval-context-meta" class="flex flex-wrap gap-3"></div>
+                  </div>
+                  <div class="mt-5 grid grid-cols-3 gap-4">
+                    <div><p class="ts-label">Precision (weighted)</p><p id="metric-precision" class="ts-figure ts-ink mt-1.5 text-2xl sm:text-3xl">-</p><p class="ts-muted mt-1 text-xs">Ketepatan prediksi kelas</p></div>
+                    <div><p class="ts-label">Recall (weighted)</p><p id="metric-recall" class="ts-figure ts-ink mt-1.5 text-2xl sm:text-3xl">-</p><p class="ts-muted mt-1 text-xs">Sensitivitas deteksi kelas</p></div>
+                    <div><p class="ts-label">F1-Score (weighted)</p><p id="metric-f1" class="ts-figure ts-ink mt-1.5 text-2xl sm:text-3xl">-</p><p class="ts-muted mt-1 text-xs">Harmonic mean P &amp; R</p></div>
+                  </div>
+                  <div class="ts-card-header mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-b-0 pt-4 font-mono text-xs">
+                    <span id="metric-sv-detail" class="ts-ink-soft">-</span>
+                    <span id="metric-degree" class="ts-muted">-</span>
+                  </div>
+                </div>
               </div>
 
               <div class="ts-card overflow-hidden">
@@ -451,13 +466,23 @@
           </section>
         </div>
       </main>
+
+      <footer class="ts-footer px-4 py-4 sm:px-6 lg:px-8">
+        <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 font-mono text-xs">
+          <span>SVM Image Detector · FastAPI + SQLite + Scikit-Learn · 16 fitur 2D FFT</span>
+          <div class="flex flex-wrap items-center gap-4">
+            <a class="ts-footer-link" href="/docs" target="_blank" rel="noopener noreferrer">API Docs</a>
+            <a class="ts-footer-link" href="https://www.kaggle.com/datasets/malaxmels/ai-detection-dataset" target="_blank" rel="noopener noreferrer">Dataset Kaggle</a>
+          </div>
+        </div>
+      </footer>
     </div>
   </div>
 
   <div id="media-modal" class="ts-modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="ts-modal-shell flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden">
       <div class="ts-card-header flex items-center justify-between px-6 py-4">
-        <h3 id="modal-title" class="ts-heading-sm text-base">Pratinjau visualisasi</h3>
+        <h2 id="modal-title" class="ts-heading-sm text-base">Pratinjau visualisasi</h2>
         <button id="modal-close-btn" type="button" class="ts-btn ts-btn--secondary ts-btn--sm">
           <span>Tutup</span>
           <kbd class="ts-kbd">Esc</kbd>

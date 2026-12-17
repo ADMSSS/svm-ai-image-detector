@@ -45,7 +45,7 @@
       title: "1. Baca dan Pahami Dataset (15 GB Balanced Sampling)",
       slide: "Slide 20 & Notebook Sel 3-6",
       theory:
-        "Dataset Kaggle AI Detection berukuran ~15 GB (56.558 gambar). Karena kernel SVM mahal pada dataset sangat besar (Slide 24), dilakukan balanced sampling 50:50 sebelum ekstraksi fitur ke Pandas DataFrame.",
+        "Dataset Kaggle AI Detection berukuran sekitar 15 GB (56.558 gambar). Karena pelatihan kernel SVM lambat pada puluhan ribu sampel (Slide 24), skrip mengambil sampel seimbang 50:50 sebelum mengekstrak fitur ke Pandas DataFrame.",
       impl:
         "SVM_AI_Image_Detection.ipynb dan ml/feature_extractor.py mengekstrak 16 fitur numerik per gambar (resize 128x128): 3 fitur 2D FFT, 1 Laplacian Variance, 6 statistik warna BGR, dan 6 statistik warna HSV.",
       code:
@@ -77,9 +77,9 @@
       title: "3. Train-Test Split 3 Skenario (Sebelum Scaling)",
       slide: "Slide 20, 25 & Notebook Sel 8a",
       theory:
-        "Pemisahan data latih dan data uji WAJIB dilakukan sebelum Feature Scaling agar statistik data uji tidak bocor (anti data leakage), memakai stratify=y dan random_state=42.",
+        "Pisahkan data latih dan data uji sebelum Feature Scaling agar statistik data uji tidak bocor (anti data leakage), dengan stratify=y dan random_state=42.",
       impl:
-        "Menguji 3 skenario praktikum: 80%:20% (3.200:800), 70%:30% (2.800:1.200), dan 60%:40% (2.400:1.600).",
+        "Skrip menguji 3 rasio split praktikum: 80%:20% (3.200:800), 70%:30% (2.800:1.200), dan 60%:40% (2.400:1.600).",
       code: "X_train_80, X_test_20, y_train_80, y_test_20 = train_test_split(\n    X, y, test_size=0.2, stratify=y, random_state=42\n)",
       liveFn: (m) => {
         const ds = m && m.dataset_summary ? m.dataset_summary : {};
@@ -94,7 +94,7 @@
       theory:
         "SVM berbasis jarak dan dot-product sehingga sensitif terhadap skala fitur. StandardScaler menyamakan semua fitur ke mean=0 dan std=1.",
       impl:
-        "fit_transform() hanya dijalankan pada X_train, lalu parameter mean dan scale diekspor ke svm_weights.json untuk menormalisasi gambar baru di browser.",
+        "StandardScaler menjalankan fit_transform() hanya pada X_train, lalu mengekspor mean dan scale ke svm_weights.json untuk menormalisasi gambar uji di browser.",
       code: "scaler = StandardScaler()\nX_train_sc = scaler.fit_transform(X_train)\nX_test_sc  = scaler.transform(X_test)  # Tanpa fit ulang!",
       liveFn: () => "Parameter mean & scale StandardScaler aktif di docs/data/svm_weights.json.",
     },
@@ -106,7 +106,7 @@
       theory:
         "Soft Margin SVM menggunakan parameter C (penalti slack variable xi) untuk menyeimbangkan lebar margin (2 / ||w||) dan error latih, dibantu Kernel Trick (Linear, Poly, RBF, Sigmoid).",
       impl:
-        "Membandingkan 4 kernel x 3 split (12 uji), lalu menjalankan 5-Fold GridSearchCV dalam Pipeline untuk C in [0.1, 1, 10], gamma, dan degree.",
+        "Pipeline menguji 4 kernel pada 3 rasio split (12 kombinasi), lalu mencari C (0.1, 1, 10), gamma, dan degree terbaik lewat 5-Fold GridSearchCV.",
       code: "grid = GridSearchCV(\n    Pipeline([('scaler', StandardScaler()), ('svc', SVC())]),\n    param_grid, cv=5, scoring='accuracy'\n)",
       liveFn: (m) => {
         if (!m || !m.best_params) return "-";
@@ -120,9 +120,9 @@
       title: "6. Prediksi Data Testing & Fungsi Keputusan Hyperplane",
       slide: "Slide 4-5, 20 & Notebook Sel 11-12",
       theory:
-        "Sampel uji dievaluasi oleh fungsi keputusan kernel f(x) = sum(alpha_i y_i K(x_i, x)) + b. Tanda f(x) menentukan kelas (f < 0 AI-Generated, f > 0 Real).",
+        "Model menghitung fungsi keputusan kernel f(x) = sum(alpha_i y_i K(x_i, x)) + b. Tanda f(x) menentukan kelas (f < 0 AI-Generated, f > 0 Real).",
       impl:
-        "Seluruh 2.125 Support Vectors dan koefisien dual diekspor ke JSON (338 KB) sehingga browser menjalankan fungsi keputusan yang persis sama dengan Scikit-Learn.",
+        "Skrip mengekspor 2.125 Support Vectors dan koefisien dual ke JSON (338 KB) sehingga browser menghitung fungsi keputusan yang sama dengan Scikit-Learn.",
       code: "f(x) = sum_{i in SV} (dual_coef_i * exp(-gamma * ||z - sv_i||^2)) + b",
       liveFn: (m) => {
         if (!m) return "-";
@@ -138,9 +138,9 @@
       title: "7. Evaluasi Komprehensif & Deploy ke GitHub Pages",
       slide: "Slide 21-22 & Notebook Sel 11-12",
       theory:
-        "Evaluasi dilakukan pada 800 gambar unseen menggunakan Accuracy, Precision, Recall, F1-Score, dan Confusion Matrix (TP, TN, FP, FN).",
+        "Pengujian pada 800 gambar baru mengukur Accuracy, Precision, Recall, F1-Score, dan Confusion Matrix (TP, TN, FP, FN).",
       impl:
-        "Artefak Kaggle (metrics.json, 3 grafik PNG, dan bobot SVM JSON) di-deploy otomatis melalui GitHub Pages (folder docs/) serta tersedia Docker/FastAPI untuk deployment full-stack.",
+        "GitHub Pages menayangkan metrics.json, 3 grafik PNG, dan bobot SVM JSON dari folder docs/, sementara Docker dan FastAPI melayani versi server lokal.",
       code: "python -m ml.export_web_model  # -> docs/data/svm_weights.json + eval/*.png",
       liveFn: (m) =>
         m
@@ -215,7 +215,7 @@
     }
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute("content", current === "light" ? "#fafafa" : "#141415");
+      themeMeta.setAttribute("content", current === "light" ? "#faf9f5" : "#141517");
     }
   }
 

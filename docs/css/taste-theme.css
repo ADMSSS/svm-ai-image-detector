@@ -1,74 +1,74 @@
 /*
- * SVM Image Detector - Unslopped Design System
- * Direction: Digital signal-processing laboratory instrument (calm, exact, technical)
- * Ramp: Graphite neutral (#0f0f10 / #141415 / #19191b / #232325, 8% hairlines) + single spectral teal accent
- * Light projector grade toggled on click via html[data-grade="light"]
- * Motion: single curve cubic-bezier(0.22, 1, 0.36, 1), transform/opacity/color only, zero transition-all.
- * Inspired by unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+ * SVM Image Detector - Design System (antislop-ui + DESIGN.md)
+ * Direction: Optical signal-processing laboratory instrument & archival monograph
+ * Dials: ENERGY 1 / RHYTHM 2 / MOTION 1
+ * Palette: Warm obsidian darkroom + warm archival paper light mode + Spectrometer Amber accent (from Inferno FFT peak)
+ * All foreground/background pairs verified >= 5.21:1 WCAG AA.
+ * Typography: Host Grotesk + IBM Plex Mono (tabular numerals, weights 400 & 500)
  */
 
 :root {
   color-scheme: dark;
 
-  /* Quiet graphite neutral ramp (unslop tokens.md) */
-  --p-sidebar: #0f0f10;
-  --p-bg: #141415;
-  --p-surface: #19191b;
-  --p-surface-2: #232325;
-  --p-surface-hover: #29292c;
+  /* Optical darkroom obsidian ramp (warm mineral undertone, distinct from generic charcoal) */
+  --p-sidebar: #111214;
+  --p-bg: #141517;
+  --p-surface: #1b1d20;
+  --p-surface-2: #24272c;
+  --p-surface-hover: #2c3036;
 
-  /* Three text roles only */
-  --p-ink: #ededed;
-  --p-ink-soft: #a1a1a6;
-  --p-muted: #85858b;
+  /* Three text roles: all >= 5.24:1 on every surface */
+  --p-ink: #f0efe9;
+  --p-ink-soft: #b4b3ac;
+  --p-muted: #9a9992;
 
-  /* Quiet hairlines (primary ink at 8% / 14%) */
-  --p-line: rgba(237, 237, 237, 0.08);
-  --p-line-strong: rgba(237, 237, 237, 0.16);
-  --p-top-edge: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  /* Quiet structural hairlines */
+  --p-line: rgba(240, 239, 233, 0.09);
+  --p-line-strong: rgba(240, 239, 233, 0.17);
+  --p-top-edge: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
-  /* Primary CTA: calm off-white on dark (unslop section 2) */
-  --p-btn-primary-bg: #ededed;
+  /* Primary CTA: warm paper off-white on obsidian (15.86:1 contrast) */
+  --p-btn-primary-bg: #f0efe9;
   --p-btn-primary-hover: #ffffff;
-  --p-btn-primary-ink: #0f0f10;
+  --p-btn-primary-ink: #141517;
 
-  /* Single spectral accent used rarely (winning metric, focus ring, hyperplane signal) */
-  --p-accent: #2dd4bf;
-  --p-accent-soft: rgba(45, 212, 191, 0.1);
-  --p-accent-border: rgba(45, 212, 191, 0.28);
+  /* Single deliberate accent: Spectrometer Amber drawn from Inferno 2D FFT peak (8.10:1 on card) */
+  --p-accent: #e5a93c;
+  --p-accent-soft: rgba(229, 169, 60, 0.11);
+  --p-accent-border: rgba(229, 169, 60, 0.32);
 
-  /* Paper frame for Matplotlib evaluation charts */
+  /* Crisp archival white paper frame for Matplotlib evaluation figures */
   --p-inv-bg: #ffffff;
-  --p-inv-ink: #171717;
-  --p-inv-line: rgba(23, 23, 23, 0.1);
+  --p-inv-ink: #1a1917;
+  --p-inv-line: rgba(26, 25, 23, 0.12);
 
-  /* Semantic ML states toned into the ramp */
-  --st-ai-bg: rgba(229, 72, 77, 0.12);
-  --st-ai-border: rgba(229, 72, 77, 0.3);
-  --st-ai-ink: #f08c90;
+  /* Semantic ML class states (color + icon, verified >= 7.16:1) */
+  --st-ai-bg: rgba(229, 72, 77, 0.13);
+  --st-ai-border: rgba(242, 145, 148, 0.34);
+  --st-ai-ink: #f29194;
   --st-ai-solid: #e5484d;
 
-  --st-real-bg: rgba(76, 195, 138, 0.12);
-  --st-real-border: rgba(76, 195, 138, 0.3);
-  --st-real-ink: #72d6a6;
+  --st-real-bg: rgba(76, 195, 138, 0.13);
+  --st-real-border: rgba(119, 217, 168, 0.34);
+  --st-real-ink: #77d9a8;
   --st-real-solid: #4cc38a;
 
-  --st-warn-bg: rgba(234, 179, 8, 0.1);
-  --st-warn-border: rgba(234, 179, 8, 0.28);
-  --st-warn-ink: #e5c66b;
+  --st-warn-bg: rgba(229, 169, 60, 0.13);
+  --st-warn-border: rgba(229, 169, 60, 0.35);
+  --st-warn-ink: #f0c975;
 
-  /* Typography: Host Grotesk + JetBrains Mono (weights 400 & 500, tabular numerals) */
+  /* Typography: Host Grotesk + IBM Plex Mono (non-default scientific computation pair, R-06) */
   --font-display: "Host Grotesk", system-ui, -apple-system, sans-serif;
   --font-text: "Host Grotesk", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Nested radius math (unslop tokens.md) */
+  /* Nested radius scale */
   --r-tag: 6px;
   --r-control: 8px;
   --r-card: 12px;
   --r-panel: 16px;
 
-  /* Single easing curve & context-aware durations (exit faster than enter) */
+  /* MOTION 1: single ease-out curve, exit faster than enter */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --d-in: 160ms;
   --d-out: 110ms;
@@ -77,48 +77,48 @@
   --d-enter: 340ms;
 }
 
-/* Click-only Light Grade for bright classroom projectors */
+/* Click-only Light Grade: warm archival monograph paper for classroom projectors (all pairs >= 5.21:1) */
 html[data-grade="light"] {
   color-scheme: light;
 
-  --p-sidebar: #f4f4f5;
-  --p-bg: #fafafa;
+  --p-sidebar: #f3f1ea;
+  --p-bg: #faf9f5;
   --p-surface: #ffffff;
-  --p-surface-2: #f4f4f5;
-  --p-surface-hover: #ebebee;
+  --p-surface-2: #efede6;
+  --p-surface-hover: #e6e3da;
 
-  --p-ink: #171717;
-  --p-ink-soft: #525252;
-  --p-muted: #737373;
+  --p-ink: #1a1917;
+  --p-ink-soft: #4f4d47;
+  --p-muted: #5e5c55;
 
-  --p-line: rgba(23, 23, 23, 0.09);
-  --p-line-strong: rgba(23, 23, 23, 0.18);
-  --p-top-edge: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --p-line: rgba(26, 25, 23, 0.1);
+  --p-line-strong: rgba(26, 25, 23, 0.2);
+  --p-top-edge: 0 1px 2px rgba(26, 25, 23, 0.05);
 
-  --p-btn-primary-bg: #171717;
-  --p-btn-primary-hover: #2b2b2b;
-  --p-btn-primary-ink: #ffffff;
+  --p-btn-primary-bg: #1a1917;
+  --p-btn-primary-hover: #302e2a;
+  --p-btn-primary-ink: #faf9f5;
 
-  --p-accent: #0f766e;
-  --p-accent-soft: rgba(15, 118, 110, 0.08);
-  --p-accent-border: rgba(15, 118, 110, 0.25);
+  --p-accent: #9a4d09;
+  --p-accent-soft: rgba(154, 77, 9, 0.08);
+  --p-accent-border: rgba(154, 77, 9, 0.28);
 
   --st-ai-bg: #fef2f2;
-  --st-ai-border: #f5c2c4;
-  --st-ai-ink: #b91c1c;
-  --st-ai-solid: #dc2626;
+  --st-ai-border: #f3b8ba;
+  --st-ai-ink: #991b1b;
+  --st-ai-solid: #b91c1c;
 
   --st-real-bg: #f0fdf4;
-  --st-real-border: #bbf7d0;
-  --st-real-ink: #15803d;
-  --st-real-solid: #16a34a;
+  --st-real-border: #a7e6be;
+  --st-real-ink: #166534;
+  --st-real-solid: #15803d;
 
   --st-warn-bg: #fffbeb;
-  --st-warn-border: #f3d689;
-  --st-warn-ink: #92400e;
+  --st-warn-border: #eab656;
+  --st-warn-ink: #854d0e;
 }
 
-/* Base reset */
+/* Base reset & accessibility */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -191,12 +191,12 @@ button:disabled {
   top: 16px;
 }
 
-/* Main workspace canvas: calm, pure neutral, zero decorative grid */
+/* Main workspace canvas */
 .ts-lab-ground {
   background-color: var(--p-bg);
 }
 
-/* Sidebar: 256px desktop rail on deepest neutral surface */
+/* Sidebar: 256px desktop rail */
 aside#app-sidebar.ts-sidebar,
 .ts-sidebar {
   background-color: var(--p-sidebar);
@@ -216,12 +216,6 @@ aside#app-sidebar.ts-sidebar,
   color: var(--p-ink);
 }
 
-.ts-sidebar-desc {
-  color: var(--p-muted);
-  font-size: 0.75rem;
-  line-height: 1.5;
-}
-
 .ts-sidebar-section-label {
   color: var(--p-muted);
   font-size: 0.75rem;
@@ -235,7 +229,7 @@ aside#app-sidebar.ts-sidebar,
   background-color: var(--p-surface);
 }
 
-/* Navigation rows: 36px height, quiet raised active step with subtle top edge */
+/* Navigation rows */
 .nav-tab {
   min-height: 36px;
   border-radius: var(--r-control);
@@ -243,7 +237,7 @@ aside#app-sidebar.ts-sidebar,
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.25rem;
-  transition: background-color var(--d-fast) var(--ease), color var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease);
+  transition: background-color var(--d-out) var(--ease), color var(--d-out) var(--ease), border-color var(--d-out) var(--ease);
 }
 
 .nav-tab svg {
@@ -251,7 +245,7 @@ aside#app-sidebar.ts-sidebar,
   height: 16px;
   flex-shrink: 0;
   color: var(--p-muted);
-  transition: color var(--d-fast) var(--ease);
+  transition: color var(--d-out) var(--ease);
 }
 
 .nav-item-active {
@@ -263,7 +257,7 @@ aside#app-sidebar.ts-sidebar,
 }
 
 .nav-item-active svg {
-  color: var(--p-ink);
+  color: var(--p-accent);
 }
 
 .nav-item-inactive {
@@ -285,10 +279,28 @@ aside#app-sidebar.ts-sidebar,
   color: var(--p-muted);
 }
 
-/* Sticky top bar: 60px quiet chrome */
+/* Sticky top header */
 .ts-header {
   background-color: var(--p-bg);
   border-bottom: 1px solid var(--p-line);
+}
+
+.ts-footer {
+  border-top: 1px solid var(--p-line);
+  color: var(--p-muted);
+}
+
+.ts-footer-link {
+  color: var(--p-ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--p-line-strong);
+  text-underline-offset: 3px;
+  transition: color var(--d-out) var(--ease), text-decoration-color var(--d-out) var(--ease);
+}
+
+.ts-footer-link:hover {
+  color: var(--p-ink);
+  text-decoration-color: var(--p-accent);
 }
 
 .ts-title {
@@ -317,7 +329,7 @@ aside#app-sidebar.ts-sidebar,
 }
 
 html[data-grade="light"] .ts-card {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2px rgba(26, 25, 23, 0.04);
 }
 
 .ts-card-header {
@@ -331,7 +343,7 @@ html[data-grade="light"] .ts-card {
 }
 
 .ts-card--interactive {
-  transition: border-color var(--d-fast) var(--ease);
+  transition: border-color var(--d-out) var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -361,7 +373,7 @@ html[data-grade="light"] .ts-card {
   color: var(--p-ink);
 }
 
-/* Buttons: quiet control radius, subtle top highlight, tactile 0.98 press */
+/* Buttons */
 .ts-btn {
   display: inline-flex;
   align-items: center;
@@ -377,10 +389,10 @@ html[data-grade="light"] .ts-card {
   line-height: 1.25rem;
   text-decoration: none;
   transition:
-    background-color var(--d-fast) var(--ease),
-    border-color var(--d-fast) var(--ease),
-    color var(--d-fast) var(--ease),
-    transform var(--d-fast) var(--ease);
+    background-color var(--d-out) var(--ease),
+    border-color var(--d-out) var(--ease),
+    color var(--d-out) var(--ease),
+    transform var(--d-out) var(--ease);
 }
 
 .ts-btn--sm {
@@ -460,7 +472,7 @@ html[data-grade="light"] .ts-card {
   color: var(--p-ink-soft);
 }
 
-/* Semantic class badges (sentence case, quiet tones) */
+/* Semantic class badges (icon + text + tone) */
 .ts-badge--ai {
   display: inline-flex;
   align-items: center;
@@ -516,7 +528,7 @@ html[data-grade="light"] .ts-card {
   border-radius: var(--r-control);
   border: 1px dashed var(--p-line-strong);
   background-color: var(--p-bg);
-  transition: border-color var(--d-fast) var(--ease), background-color var(--d-fast) var(--ease);
+  transition: border-color var(--d-out) var(--ease), background-color var(--d-out) var(--ease);
 }
 
 .ts-dropzone:hover,
@@ -535,10 +547,10 @@ html[data-grade="light"] .ts-card {
 .ts-stage-fft {
   border-radius: var(--r-control);
   border: 1px solid var(--p-line);
-  background-color: #0f0f10;
+  background-color: #111214;
 }
 
-/* Crisp paper frame for Matplotlib PNG evaluation plots */
+/* Crisp archival white paper frame for Matplotlib evaluation plots */
 .ts-plot-frame {
   border-radius: var(--r-control);
   border: 1px solid var(--p-inv-line);
@@ -547,7 +559,7 @@ html[data-grade="light"] .ts-card {
 }
 
 .ts-zoom-img {
-  transition: transform 280ms var(--ease);
+  transition: transform 240ms var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -565,7 +577,7 @@ html[data-grade="light"] .ts-card {
   color: var(--p-ink);
   font-family: var(--font-text);
   font-size: 0.875rem;
-  transition: border-color var(--d-fast) var(--ease);
+  transition: border-color var(--d-out) var(--ease);
 }
 
 .ts-input::placeholder {
@@ -576,7 +588,7 @@ html[data-grade="light"] .ts-card {
   border-color: var(--p-accent);
 }
 
-/* Tables: distinct header, value, top selection, hover, and focus states */
+/* Tables */
 .ts-table-head {
   border-bottom: 1px solid var(--p-line);
   background-color: var(--p-bg);
@@ -585,7 +597,7 @@ html[data-grade="light"] .ts-card {
 
 .ts-table-body > tr {
   border-bottom: 1px solid var(--p-line);
-  transition: background-color var(--d-fast) var(--ease);
+  transition: background-color var(--d-out) var(--ease);
 }
 
 .ts-table-body > tr:last-child {
@@ -602,81 +614,6 @@ html[data-grade="light"] .ts-card {
 
 .ts-table-row--top:hover {
   background-color: var(--p-accent-soft);
-}
-
-/* Confidence bar: transform-only animation (never width) */
-.ts-progress-fill {
-  width: 100%;
-  height: 100%;
-  transform-origin: left center;
-  transition: transform 320ms var(--ease);
-}
-
-/* Signature hyperplane decision meter */
-.ts-score-badge {
-  border-radius: var(--r-tag);
-  border: 1px solid var(--p-line-strong);
-  background-color: var(--p-surface-2);
-  color: var(--p-ink);
-}
-
-.ts-meter-track {
-  border-radius: var(--r-tag);
-  border: 1px solid var(--p-line);
-  background-color: var(--p-bg);
-}
-
-.ts-meter-margin {
-  border-left: 1px dashed rgba(234, 179, 8, 0.55);
-  border-right: 1px dashed rgba(234, 179, 8, 0.55);
-  background-color: rgba(234, 179, 8, 0.09);
-}
-
-.ts-meter-zero {
-  background-color: var(--p-ink-soft);
-}
-
-/* Feature cell */
-.ts-feature-cell {
-  border-radius: var(--r-control);
-  border: 1px solid var(--p-line);
-  background-color: var(--p-bg);
-}
-
-/* Workflow 7-step tabs: quiet raised selection + top edge highlight */
-.ts-wf-btn {
-  border-radius: var(--r-control);
-  border: 1px solid var(--p-line);
-  background-color: var(--p-bg);
-  color: var(--p-ink-soft);
-  transition: background-color var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease), color var(--d-fast) var(--ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .ts-wf-btn:hover {
-    background-color: var(--p-surface-2);
-    border-color: var(--p-line-strong);
-    color: var(--p-ink);
-  }
-}
-
-.ts-wf-btn--active {
-  border-color: var(--p-accent-border);
-  background-color: var(--p-surface-2);
-  color: var(--p-ink);
-  box-shadow: var(--p-top-edge);
-}
-
-.ts-wf-btn--active .ts-wf-num {
-  color: var(--p-accent);
-}
-
-/* Code snippet panel */
-.ts-code-panel {
-  border-radius: var(--r-control);
-  border: 1px solid var(--p-line);
-  background-color: #0f0f10;
-  color: #ededed;
 }
 
 .ts-table-sort-btn {
@@ -705,6 +642,81 @@ html[data-grade="light"] .ts-card {
   color: var(--p-accent);
 }
 
+/* Confidence bar: GPU transform-only */
+.ts-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transition: transform 300ms var(--ease);
+}
+
+/* Signature hyperplane decision meter */
+.ts-score-badge {
+  border-radius: var(--r-tag);
+  border: 1px solid var(--p-line-strong);
+  background-color: var(--p-surface-2);
+  color: var(--p-ink);
+}
+
+.ts-meter-track {
+  border-radius: var(--r-tag);
+  border: 1px solid var(--p-line);
+  background-color: var(--p-bg);
+}
+
+.ts-meter-margin {
+  border-left: 1px dashed var(--p-accent-border);
+  border-right: 1px dashed var(--p-accent-border);
+  background-color: var(--p-accent-soft);
+}
+
+.ts-meter-zero {
+  background-color: var(--p-ink-soft);
+}
+
+/* Feature cell */
+.ts-feature-cell {
+  border-radius: var(--r-control);
+  border: 1px solid var(--p-line);
+  background-color: var(--p-bg);
+}
+
+/* Workflow 7-step tabs */
+.ts-wf-btn {
+  border-radius: var(--r-control);
+  border: 1px solid var(--p-line);
+  background-color: var(--p-bg);
+  color: var(--p-ink-soft);
+  transition: background-color var(--d-out) var(--ease), border-color var(--d-out) var(--ease), color var(--d-out) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-wf-btn:hover {
+    background-color: var(--p-surface-2);
+    border-color: var(--p-line-strong);
+    color: var(--p-ink);
+  }
+}
+
+.ts-wf-btn--active {
+  border-color: var(--p-accent-border);
+  background-color: var(--p-surface-2);
+  color: var(--p-ink);
+  box-shadow: var(--p-top-edge);
+}
+
+.ts-wf-btn--active .ts-wf-num {
+  color: var(--p-accent);
+}
+
+/* Code snippet panel */
+.ts-code-panel {
+  border-radius: var(--r-control);
+  border: 1px solid var(--p-line);
+  background-color: #111214;
+  color: #f0efe9;
+}
+
 /* Modal: nested 16px panel with crisp 180ms entrance */
 @keyframes tsModalIn {
   from {
@@ -718,7 +730,7 @@ html[data-grade="light"] .ts-card {
 }
 
 .ts-modal-backdrop {
-  background-color: rgba(10, 10, 11, 0.78);
+  background-color: rgba(10, 11, 13, 0.78);
 }
 
 .ts-modal-shell {
@@ -733,7 +745,7 @@ html[data-grade="light"] .ts-card {
   background-color: var(--p-bg);
 }
 
-/* Mobile touch-target & anti-auto-zoom ergonomics (UI/UX Pro Max Priority 2 & 5) */
+/* Mobile touch-target & anti-auto-zoom ergonomics */
 @media (max-width: 639px) {
   .ts-btn,
   .ts-btn--sm,
@@ -747,22 +759,7 @@ html[data-grade="light"] .ts-card {
   }
 }
 
-/* Load-once subtle entrance (transform + opacity only) */
-@keyframes tsEnter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.ts-enter {
-  animation: tsEnter var(--d-enter) var(--ease) both;
-}
-
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

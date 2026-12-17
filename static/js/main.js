@@ -44,7 +44,7 @@
       title: "1. Baca dan Pahami Dataset (15 GB Balanced Sampling)",
       slide: "Slide 20 & Notebook Sel 3-4",
       theory:
-        "Dataset Kaggle AI Detection berukuran ~15 GB. Karena training kernel SVM mahal pada dataset sangat besar (Slide 24), dilakukan balanced sampling agar distribusi kelas AI-Generated dan Real seimbang 50:50 sebelum ekstraksi fitur ke Pandas DataFrame.",
+        "Dataset Kaggle AI Detection berukuran sekitar 15 GB. Karena pelatihan kernel SVM lambat pada puluhan ribu sampel (Slide 24), skrip mengambil sampel seimbang 50:50 agar kelas AI-Generated dan Real setara sebelum ekstraksi fitur ke Pandas DataFrame.",
       impl:
         "ml/feature_extractor.py mengekstrak 16 fitur numerik per gambar (resize 128x128): 3 fitur 2D FFT, 1 Laplacian Variance, 6 statistik warna BGR, dan 6 statistik warna HSV, lalu ditampilkan .info(), .describe(), pd.unique(), dan value_counts().",
       code:
@@ -81,9 +81,9 @@
       title: "3. Train-Test Split 3 Skenario (Sebelum Scaling)",
       slide: "Slide 20, 25 & Notebook Sel 6",
       theory:
-        "Pemisahan data latih dan data uji WAJIB dilakukan sebelum Feature Scaling agar statistik data uji tidak bocor ke proses pelatihan (anti data leakage). Digunakan stratify=y agar proporsi kelas tetap seimbang.",
+        "Pisahkan data latih dan data uji sebelum Feature Scaling agar statistik data uji tidak bocor ke pelatihan (anti data leakage), memakai stratify=y untuk menjaga proporsi kelas.",
       impl:
-        "Menguji 3 rasio pemisahan konsisten dengan notebook praktikum: Skenario 1 (80%:20%), Skenario 2 (70%:30%), dan Skenario 3 (60%:40%) dengan random_state=42.",
+        "Skrip menguji 3 rasio pemisahan sesuai notebook praktikum: Skenario 1 (80%:20%), Skenario 2 (70%:30%), dan Skenario 3 (60%:40%) dengan random_state=42.",
       code:
         "X_train_80, X_test_20, y_train_80, y_test_20 = train_test_split(\n    X, y, test_size=0.2, stratify=y, random_state=42\n)",
       liveFn: (m) => {
@@ -100,7 +100,7 @@
       theory:
         "SVM berbasis jarak dan dot-product sehingga sangat sensitif terhadap perbedaan skala fitur (misal Laplacian Variance bernilai ribuan sementara H_Mean puluhan). StandardScaler mengubah tiap fitur menjadi mean=0 dan std=1.",
       impl:
-        "StandardScaler.fit_transform() HANYA dijalankan pada X_train, sedangkan X_test dan gambar baru dari web hanya melalui scaler.transform(). Di dalam GridSearchCV, scaling dibungkus dalam Pipeline per fold.",
+        "StandardScaler menjalankan fit_transform() hanya pada X_train, sedangkan X_test dan gambar baru dari web melewati scaler.transform(). Di dalam GridSearchCV, Pipeline membungkus scaling per fold.",
       code:
         "scaler = StandardScaler()\nX_train_sc = scaler.fit_transform(X_train)\nX_test_sc  = scaler.transform(X_test)  # Tanpa fit ulang!",
       liveFn: () =>
@@ -114,7 +114,7 @@
       theory:
         "Soft Margin SVM menggunakan parameter C (penalti slack variable xi) untuk menyeimbangkan lebar margin (2 / ||w||) dan error latih. Kernel Trick (Linear, Poly, RBF, Sigmoid) memetakan pola nonlinier ke ruang fitur lebih tinggi.",
       impl:
-        "Membandingkan 4 kernel pada 3 skenario split (12 kombinasi), lalu menjalankan GridSearchCV (5-Fold Stratified CV) untuk mengoptimalkan C in [0.1, 1, 10], kernel, gamma in [scale, auto], dan degree in [2, 3].",
+        "Pipeline menguji 4 kernel pada 3 rasio split (12 kombinasi), lalu GridSearchCV (5-Fold Stratified CV) memilih C (0.1, 1, 10), kernel, gamma (scale, auto), dan degree (2, 3) terbaik.",
       code:
         "grid = GridSearchCV(\n    Pipeline([('scaler', StandardScaler()), ('svc', SVC(probability=True))]),\n    param_grid, cv=5, scoring='accuracy'\n)",
       liveFn: (m) => {
@@ -129,7 +129,7 @@
       title: "6. Prediksi Data Testing & Fungsi Keputusan Hyperplane",
       slide: "Slide 4-5, 20 & Notebook Sel 9-10",
       theory:
-        "Setiap sampel uji x dievaluasi terhadap hyperplane f(x) = w^T x + b. Tanda f(x) menentukan sisi kelas (f(x) > 0 vs f(x) < 0), sedangkan magnitudo |f(x)| menunjukkan jarak relatif sampel dari batas keputusan.",
+        "Model mengevaluasi tiap sampel uji x terhadap hyperplane f(x) = w^T x + b. Tanda f(x) menentukan sisi kelas (f(x) > 0 vs f(x) < 0), sedangkan magnitudo |f(x)| menunjukkan jarak relatif sampel dari batas keputusan.",
       impl:
         "Model terbaik memprediksi X_test_sc serta gambar baru pada Menu Deteksi. Titik data terdekat dengan hyperplane yang menentukan batas keputusan tercatat sebagai Support Vectors.",
       code:
@@ -148,9 +148,9 @@
       title: "7. Evaluasi Komprehensif & Export Artefak Web Desktop",
       slide: "Slide 21-22 & Notebook Sel 9-10",
       theory:
-        "Evaluasi dilakukan pada data uji yang tidak dilihat saat training menggunakan Accuracy, Precision, Recall, F1-Score, serta Confusion Matrix (TP, TN, FP, FN) agar kualitas generalisasi terukur utuh.",
+        "Pengujian pada data uji yang tidak dilihat saat pelatihan mengukur Accuracy, Precision, Recall, F1-Score, dan Confusion Matrix (TP, TN, FP, FN) untuk menilai generalisasi model.",
       impl:
-        "Menyimpan svm_model.joblib, scaler.joblib, dan metrics.json di models/ serta confusion_matrix.png, kernel_comparison.png, dan c_tuning.png di static/eval/ untuk ditampilkan langsung pada dashboard ini.",
+        "Skrip menyimpan svm_model.joblib, scaler.joblib, dan metrics.json di models/ serta 3 grafik evaluasi PNG di static/eval/ untuk ditampilkan pada dashboard ini.",
       code:
         "joblib.dump(best_svm, 'models/svm_model.joblib')\njoblib.dump(scaler, 'models/scaler.joblib')\n# + metrics.json & 3 grafik evaluasi PNG",
       liveFn: (m) => {
@@ -227,7 +227,7 @@
     }
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute("content", current === "light" ? "#fafafa" : "#141415");
+      themeMeta.setAttribute("content", current === "light" ? "#faf9f5" : "#141517");
     }
   }
 
