@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.taste-skill/
 scan_history.db
 scan_history.db-wal
 scan_history.db-shm

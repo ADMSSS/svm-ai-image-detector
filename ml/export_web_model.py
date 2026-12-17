@@ -161,9 +161,10 @@ def export_to_docs(
         if src.is_file():
             shutil.copy2(src, out_eval_dir / plot_name)
 
-    fallback_css = CSS_DIR / "offline-fallback.css"
-    if fallback_css.is_file():
-        shutil.copy2(fallback_css, out_css_dir / "offline-fallback.css")
+    for css_name in ("offline-fallback.css", "taste-theme.css"):
+        css_src = CSS_DIR / css_name
+        if css_src.is_file():
+            shutil.copy2(css_src, out_css_dir / css_name)
 
     print(
         f"WEB_EXPORT_OK | weights={weights_out.stat().st_size:,} bytes | "

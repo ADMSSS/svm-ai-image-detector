@@ -13,10 +13,12 @@ def test_html_and_js_dom_ids_and_hygiene() -> None:
     html = (PROJECT_ROOT / "templates" / "index.html").read_text(encoding="utf-8")
     js = (PROJECT_ROOT / "static" / "js" / "main.js").read_text(encoding="utf-8")
 
-    # Anti-XSS & copy hygiene checks
+    # Anti-XSS, copy hygiene, and taste-skill rules (no em dash, no innerHTML, no violet/lavender)
     assert "\u2014" not in html, "Em dash found in templates/index.html"
     assert "\u2014" not in js, "Em dash found in static/js/main.js"
     assert "innerHTML" not in js, "Avoid innerHTML in static/js/main.js; use safe DOM APIs"
+    assert "violet" not in html.lower(), "taste-skill forbids violet in templates/index.html"
+    assert "Host Grotesk" in html and "taste-theme.css" in html
 
     # Every $('id') referenced in main.js must exist in index.html
     ids_in_html = set(re.findall(r'id="([^"]+)"', html))
@@ -40,6 +42,13 @@ def test_github_pages_docs_bundle_integrity() -> None:
     assert "\u2014" not in app_js
     assert "innerHTML" not in app_js
     assert "innerHTML" not in engine_js
+    assert "violet" not in html.lower(), "taste-skill forbids violet in docs/index.html"
+    assert "Host Grotesk" in html and "taste-theme.css" in html
+    assert (docs_dir / "css" / "taste-theme.css").is_file()
+    assert (PROJECT_ROOT / "static" / "css" / "taste-theme.css").is_file()
+    assert (docs_dir / "css" / "taste-theme.css").read_text(encoding="utf-8") == (
+        PROJECT_ROOT / "static" / "css" / "taste-theme.css"
+    ).read_text(encoding="utf-8")
 
     ids_in_html = set(re.findall(r'id="([^"]+)"', html))
     ids_in_js = set(re.findall(r'\$\("([^"]+)"\)', app_js))

@@ -167,27 +167,49 @@
     const el = $("global-alert");
     if (!message) {
       el.classList.add("hidden");
-      el.textContent = "";
+      el.replaceChildren();
       return;
     }
-    const styles = {
-      warning: "border-amber-300 bg-amber-50 text-amber-950",
-      error: "border-red-300 bg-red-50 text-red-900",
-      info: "border-blue-200 bg-blue-50 text-blue-950",
-    };
-    el.className = `mx-4 mt-4 rounded-lg border px-4 py-3 text-sm font-medium sm:mx-8 ${styles[tone] || styles.info}`;
-    el.textContent = message;
+    const toneClass =
+      tone === "error" ? "ts-alert--error" : tone === "info" ? "ts-alert--info" : "ts-alert--warning";
+    el.replaceChildren();
+    const box = document.createElement("div");
+    box.className = `ts-alert ${toneClass}`;
+    box.textContent = message;
+    el.appendChild(box);
     el.classList.remove("hidden");
   }
 
   function createPredictionBadge(prediction) {
     const span = document.createElement("span");
     const isAi = prediction === "AI-Generated";
-    span.className = isAi
-      ? "inline-flex items-center rounded-md bg-red-100 px-2.5 py-1 font-mono text-xs font-bold text-red-800"
-      : "inline-flex items-center rounded-md bg-teal-100 px-2.5 py-1 font-mono text-xs font-bold text-teal-800";
+    span.className = isAi ? "ts-badge--ai" : "ts-badge--real";
     span.textContent = prediction;
     return span;
+  }
+
+  function syncGradeToggleUI() {
+    const current = document.documentElement.getAttribute("data-grade") === "light" ? "light" : "dark";
+    const labelEl = $("grade-toggle-label");
+    if (labelEl) {
+      labelEl.textContent = current === "light" ? "Mode Gelap" : "Mode Terang";
+    }
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute("content", current === "light" ? "#f5f5f2" : "#0f0f0f");
+    }
+  }
+
+  function toggleDisplayGrade() {
+    const current = document.documentElement.getAttribute("data-grade") === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-grade", next);
+    try {
+      window.localStorage.setItem("svm_ui_grade_v1", next);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+    syncGradeToggleUI();
   }
 
   // LocalStorage History Store
@@ -290,7 +312,7 @@
     const img = document.createElement("img");
     img.src = imgUrl;
     img.alt = altText;
-    img.className = "max-h-[75vh] w-auto rounded-lg border border-slate-200 bg-white object-contain";
+    img.className = "ts-plot-frame max-h-[75vh] w-auto object-contain p-2";
     wrapper.appendChild(img);
     openModal(title, wrapper);
   }
@@ -300,7 +322,7 @@
     container.className = "space-y-4";
 
     const metaGrid = document.createElement("div");
-    metaGrid.className = "grid grid-cols-2 gap-3 rounded-lg border border-slate-200 bg-white p-4 text-xs sm:grid-cols-4";
+    metaGrid.className = "ts-card grid grid-cols-2 gap-3 p-4 text-xs sm:grid-cols-4";
     const metaFields = [
       ["Prediksi", item.prediction],
       ["Confidence", `${Number(item.confidence).toFixed(2)}%`],
@@ -310,10 +332,10 @@
     metaFields.forEach(([label, value]) => {
       const box = document.createElement("div");
       const dt = document.createElement("p");
-      dt.className = "text-slate-500";
+      dt.className = "ts-muted";
       dt.textContent = label;
       const dd = document.createElement("p");
-      dd.className = "mt-0.5 font-mono text-sm font-bold text-slate-900";
+      dd.className = "ts-ink mt-0.5 font-mono text-sm font-semibold tabular-nums";
       dd.textContent = value;
       box.append(dt, dd);
       metaGrid.appendChild(box);
@@ -323,25 +345,25 @@
     imgGrid.className = "grid grid-cols-1 gap-4 md:grid-cols-2";
 
     const origCard = document.createElement("div");
-    origCard.className = "rounded-lg border border-slate-200 bg-white p-3";
+    origCard.className = "ts-card p-3";
     const origTitle = document.createElement("p");
-    origTitle.className = "mb-2 text-xs font-bold text-slate-700";
+    origTitle.className = "ts-label mb-2";
     origTitle.textContent = "Gambar Asli";
     const origImg = document.createElement("img");
     origImg.src = item.filepath;
     origImg.alt = `Gambar asli ${item.filename}`;
-    origImg.className = "h-64 w-full rounded bg-slate-100 object-contain";
+    origImg.className = "ts-stage-spatial h-64 w-full object-contain";
     origCard.append(origTitle, origImg);
 
     const fftCard = document.createElement("div");
-    fftCard.className = "rounded-lg border border-slate-200 bg-white p-3";
+    fftCard.className = "ts-card p-3";
     const fftTitle = document.createElement("p");
-    fftTitle.className = "mb-2 text-xs font-bold text-slate-700";
+    fftTitle.className = "ts-label mb-2";
     fftTitle.textContent = "Spektrum 2D FFT & Profil Radial";
     const fftImg = document.createElement("img");
     fftImg.src = item.fft_image_path;
     fftImg.alt = `Spektrum FFT ${item.filename}`;
-    fftImg.className = "h-64 w-full rounded bg-slate-900 object-contain";
+    fftImg.className = "ts-stage-fft h-64 w-full object-contain";
     fftCard.append(fftTitle, fftImg);
 
     imgGrid.append(origCard, fftCard);
@@ -499,21 +521,20 @@
     $("res-prediction-label").textContent = rec.prediction;
     const badge = $("res-prediction-badge");
     badge.textContent = isAi ? "AI DETECTED" : "AUTHENTIC REAL";
-    badge.className = isAi
-      ? "rounded-md bg-red-100 px-3 py-1 font-mono text-xs font-bold uppercase text-red-800"
-      : "rounded-md bg-teal-100 px-3 py-1 font-mono text-xs font-bold uppercase text-teal-800";
+    badge.className = isAi ? "ts-badge--ai uppercase" : "ts-badge--real uppercase";
 
     const conf = Number(rec.confidence);
     $("res-confidence-text").textContent = `${conf.toFixed(2)}%`;
     const bar = $("res-confidence-bar");
     bar.style.width = `${Math.max(2, Math.min(100, conf))}%`;
-    bar.className = `h-full rounded-full transition-all duration-300 ${isAi ? "bg-red-700" : "bg-teal-700"}`;
+    bar.className = "h-full transition-all duration-300";
+    bar.style.backgroundColor = isAi ? "var(--st-ai-solid)" : "var(--st-real-solid)";
 
     const probWrap = $("res-probabilities");
     probWrap.replaceChildren();
     Object.entries(payload.probabilities || {}).forEach(([cls, pct]) => {
       const chip = document.createElement("span");
-      chip.className = "rounded bg-slate-100 px-2.5 py-1 text-slate-700";
+      chip.className = "ts-chip tabular-nums";
       chip.textContent = `${cls}: ${Number(pct).toFixed(2)}%`;
       probWrap.appendChild(chip);
     });
@@ -544,9 +565,8 @@
     const pctPos = Math.max(2, Math.min(98, 50 + (clamped / 3.0) * 50));
     const marker = $("hyperplane-marker");
     marker.style.left = `${pctPos}%`;
-    marker.className = `absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow ${
-      isAi ? "bg-red-700" : "bg-teal-700"
-    }`;
+    marker.className = "absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white";
+    marker.style.backgroundColor = isAi ? "var(--st-ai-solid)" : "var(--st-real-solid)";
 
     $("res-margin-note").textContent =
       hp.margin_zone === "inside_margin"
@@ -557,12 +577,12 @@
     featGrid.replaceChildren();
     Object.entries(payload.features || {}).forEach(([name, val]) => {
       const cell = document.createElement("div");
-      cell.className = "rounded-lg border border-slate-200 bg-slate-50 p-2.5";
+      cell.className = "ts-feature-cell p-2.5";
       const kEl = document.createElement("p");
-      kEl.className = "truncate font-mono text-[11px] font-semibold text-slate-500";
+      kEl.className = "ts-muted truncate font-mono text-[11px] font-medium";
       kEl.textContent = name;
       const vEl = document.createElement("p");
-      vEl.className = "mt-0.5 font-mono text-xs font-bold text-slate-900 tabular-nums";
+      vEl.className = "ts-ink mt-0.5 font-mono text-xs font-semibold tabular-nums";
       vEl.textContent = Number(val).toFixed(3);
       cell.append(kEl, vEl);
       featGrid.appendChild(cell);
@@ -610,13 +630,13 @@
 
     items.forEach((item) => {
       const tr = document.createElement("tr");
-      tr.className = "hover:bg-slate-50/80";
+      tr.className = "ts-table-row";
 
       const tdThumb = document.createElement("td");
       tdThumb.className = "px-5 py-3";
       const thumbBtn = document.createElement("button");
       thumbBtn.type = "button";
-      thumbBtn.className = "block h-12 w-12 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 hover:ring-2 hover:ring-cobalt-600";
+      thumbBtn.className = "ts-stage-spatial group block h-12 w-12 overflow-hidden";
       thumbBtn.setAttribute("aria-label", `Lihat detail gambar dan FFT untuk ${item.filename}`);
       thumbBtn.addEventListener("click", () => openHistoryDetailModal(item));
       const img = document.createElement("img");
@@ -624,12 +644,12 @@
       img.alt = item.filename;
       img.width = 48;
       img.height = 48;
-      img.className = "h-12 w-12 object-cover";
+      img.className = "ts-zoom-img h-12 w-12 object-cover";
       thumbBtn.appendChild(img);
       tdThumb.appendChild(thumbBtn);
 
       const tdName = document.createElement("td");
-      tdName.className = "max-w-[220px] truncate px-4 py-3 font-medium text-slate-900";
+      tdName.className = "ts-ink max-w-[220px] truncate px-4 py-3 font-medium";
       tdName.title = item.filename;
       tdName.textContent = item.filename;
 
@@ -638,21 +658,21 @@
       tdPred.appendChild(createPredictionBadge(item.prediction));
 
       const tdConf = document.createElement("td");
-      tdConf.className = "px-4 py-3 font-mono font-semibold text-slate-800 tabular-nums";
+      tdConf.className = "ts-ink px-4 py-3 font-mono font-semibold tabular-nums";
       tdConf.textContent = `${Number(item.confidence).toFixed(2)}%`;
 
       const tdScore = document.createElement("td");
-      tdScore.className = "px-4 py-3 font-mono text-xs font-semibold text-slate-700 tabular-nums";
+      tdScore.className = "ts-ink-soft px-4 py-3 font-mono text-xs font-semibold tabular-nums";
       const scoreNum = Number(item.decision_score);
       tdScore.textContent = `${scoreNum >= 0 ? "+" : ""}${scoreNum.toFixed(4)}`;
 
       const tdTime = document.createElement("td");
-      tdTime.className = "px-4 py-3 text-xs text-slate-600";
+      tdTime.className = "ts-muted px-4 py-3 text-xs";
       const timeMain = document.createElement("div");
       timeMain.className = "font-mono";
       timeMain.textContent = item.created_at;
       const timeSub = document.createElement("div");
-      timeSub.className = "text-[11px] text-slate-600";
+      timeSub.className = "ts-muted text-[11px]";
       timeSub.textContent = `${Number(item.processing_time_ms).toFixed(1)} ms`;
       tdTime.append(timeMain, timeSub);
 
@@ -663,13 +683,13 @@
 
       const detailBtn = document.createElement("button");
       detailBtn.type = "button";
-      detailBtn.className = "rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100";
+      detailBtn.className = "ts-btn ts-btn--secondary ts-btn--sm";
       detailBtn.textContent = "Detail";
       detailBtn.addEventListener("click", () => openHistoryDetailModal(item));
 
       const deleteBtn = document.createElement("button");
       deleteBtn.type = "button";
-      deleteBtn.className = "rounded-md border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100";
+      deleteBtn.className = "ts-btn ts-btn--danger ts-btn--sm";
       deleteBtn.textContent = "Hapus";
       deleteBtn.addEventListener("click", () => {
         if (!window.confirm(`Hapus riwayat "${item.filename}" (#${item.id})?`)) return;
@@ -717,7 +737,9 @@
   }
 
   function updateSidebarStatus(m, w) {
-    $("sidebar-model-dot").className = "h-2.5 w-2.5 rounded-full bg-emerald-400";
+    const dot = $("sidebar-model-dot");
+    dot.className = "h-2 w-2 rounded-full";
+    dot.style.backgroundColor = "#dafa9c";
     $("sidebar-model-status").textContent = `Siap: SVC (${String(w.kernel).toUpperCase()}, C=${w.C})`;
     $("sidebar-model-meta").textContent = `Acc ${formatPct(m.accuracy)} | SV: ${m.total_support_vectors}`;
   }
@@ -729,7 +751,7 @@
     const ds = m.dataset_summary || {};
     [`Sampel: ${ds.total_samples || 4000}`, `Fitur: ${ds.num_features || 16}`, `CV: ${m.cv_folds || 5}-Fold`, "Client-Side RBF SVM"].forEach((txt) => {
       const span = document.createElement("span");
-      span.className = "rounded bg-slate-100 px-2.5 py-1";
+      span.className = "ts-chip";
       span.textContent = txt;
       metaWrap.appendChild(span);
     });
@@ -768,16 +790,16 @@
       const acc = Number(row["Akurasi"] || 0);
       const isTop = acc === maxAcc && maxAcc > 0;
       const tr = document.createElement("tr");
-      tr.className = isTop ? "bg-cobalt-50/70 font-semibold" : "hover:bg-slate-50";
+      tr.className = isTop ? "ts-table-row--top font-semibold" : "ts-table-row";
 
       const cells = [
-        { val: row["Skenario Split"] || "-", cls: "px-6 py-3 text-slate-800" },
-        { val: row["Kernel SVM"] || "-", cls: "px-4 py-3 font-mono font-bold text-slate-900" },
-        { val: `${formatPct(acc)} (${formatDec(acc)})`, cls: `px-4 py-3 font-mono tabular-nums ${isTop ? "text-cobalt-700 font-bold" : "text-slate-800"}` },
-        { val: formatPct(row["Precision"]), cls: "px-4 py-3 font-mono text-slate-700 tabular-nums" },
-        { val: formatPct(row["Recall"]), cls: "px-4 py-3 font-mono text-slate-700 tabular-nums" },
-        { val: formatPct(row["F1-Score"]), cls: "px-4 py-3 font-mono text-slate-700 tabular-nums" },
-        { val: String(row["Jumlah Support Vectors"] ?? "-"), cls: "px-6 py-3 text-right font-mono text-slate-700 tabular-nums" },
+        { val: row["Skenario Split"] || "-", cls: "ts-ink-soft px-6 py-3" },
+        { val: row["Kernel SVM"] || "-", cls: "ts-ink px-4 py-3 font-mono font-semibold" },
+        { val: `${formatPct(acc)} (${formatDec(acc)})`, cls: `px-4 py-3 font-mono tabular-nums ${isTop ? "ts-accent-text font-semibold" : "ts-ink"}` },
+        { val: formatPct(row["Precision"]), cls: "ts-ink-soft px-4 py-3 font-mono tabular-nums" },
+        { val: formatPct(row["Recall"]), cls: "ts-ink-soft px-4 py-3 font-mono tabular-nums" },
+        { val: formatPct(row["F1-Score"]), cls: "ts-ink-soft px-4 py-3 font-mono tabular-nums" },
+        { val: String(row["Jumlah Support Vectors"] ?? "-"), cls: "ts-ink-soft px-6 py-3 text-right font-mono tabular-nums" },
       ];
       cells.forEach(({ val, cls }) => {
         const td = document.createElement("td");
@@ -793,7 +815,7 @@
     container.replaceChildren();
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "group relative block w-full overflow-hidden rounded-md";
+    btn.className = "group relative block w-full overflow-hidden rounded-[4px]";
     btn.setAttribute("aria-label", `Perbesar grafik ${title}`);
     btn.addEventListener("click", () => openImageLightbox(title, url, title));
     const img = document.createElement("img");
@@ -801,7 +823,7 @@
     img.alt = title;
     img.width = 640;
     img.height = 420;
-    img.className = "max-h-64 w-full object-contain transition-transform duration-200 group-hover:scale-[1.02]";
+    img.className = "ts-zoom-img max-h-64 w-full object-contain";
     btn.appendChild(img);
     container.appendChild(btn);
   }
@@ -853,8 +875,8 @@
       btn.setAttribute("aria-selected", isActive ? "true" : "false");
       btn.tabIndex = isActive ? 0 : -1;
       btn.className = isActive
-        ? "wf-step-btn flex flex-col items-start rounded-lg border border-cobalt-700 bg-cobalt-700 p-3 text-left text-white shadow-sm"
-        : "wf-step-btn flex flex-col items-start rounded-lg border border-slate-200 bg-white p-3 text-left text-slate-700 hover:border-cobalt-600 hover:bg-cobalt-50/40";
+        ? "wf-step-btn ts-wf-btn ts-wf-btn--active flex flex-col items-start p-3 text-left"
+        : "wf-step-btn ts-wf-btn flex flex-col items-start p-3 text-left";
     });
 
     $("workflow-detail-card").setAttribute("aria-labelledby", `wf-tab-${clampedIdx}`);
@@ -876,6 +898,8 @@
     $("open-sidebar-btn").addEventListener("click", openMobileSidebar);
     $("close-sidebar-btn").addEventListener("click", closeMobileSidebar);
     $("sidebar-backdrop").addEventListener("click", closeMobileSidebar);
+    const gradeBtn = $("grade-toggle-btn");
+    if (gradeBtn) gradeBtn.addEventListener("click", toggleDisplayGrade);
 
     const input = $("image-input");
     const dropzone = $("dropzone");
@@ -937,6 +961,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    syncGradeToggleUI();
     buildWorkflowBar();
     renderWorkflowStep(0);
     bindEvents();

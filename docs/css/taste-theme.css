@@ -1,0 +1,747 @@
+/*
+ * SVM AI Image Detector - Design System (taste-skill 2.5)
+ * Deal: page=software | trade=ai | palette=soot-pale-lime | type=host (Host Grotesk + JetBrains Mono) | radius=sharp
+ * Light projector grade toggled on click via html[data-grade="light"] (system.md)
+ * Strictly zero violet/lavender, one hairline rule, one button family, motion.md micro-interactions.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Dealt palette: soot-pale-lime (taste-skill library/palettes.json) */
+  --p-bg: #0f0f0f;
+  --p-sidebar: #0a0a0a;
+  --p-surface: #171717;
+  --p-surface-2: #202020;
+  --p-surface-hover: #252525;
+  --p-ink: #ffffff;
+  --p-ink-soft: #e5e5e5;
+  --p-muted: #9a9a9a;
+  --p-line: rgba(255, 255, 255, 0.12);
+  --p-line-strong: rgba(255, 255, 255, 0.24);
+  --p-grid-line: rgba(255, 255, 255, 0.032);
+
+  /* Single action accent (pale lime on soot: 16.8:1 contrast) */
+  --p-accent: #dafa9c;
+  --p-accent-hover: #c9ef84;
+  --p-accent-ink: #0f0f0f;
+  --p-accent-soft: rgba(218, 250, 156, 0.11);
+  --p-accent-border: rgba(218, 250, 156, 0.36);
+
+  /* Inverted figure field (soot-pale-lime official white field for Matplotlib charts) */
+  --p-inv-bg: #ffffff;
+  --p-inv-ink: #0f0f0f;
+  --p-inv-line: rgba(15, 15, 15, 0.14);
+
+  /* Semantic ML class states (high contrast, zero violet) */
+  --st-ai-bg: rgba(239, 68, 68, 0.14);
+  --st-ai-border: rgba(248, 113, 113, 0.42);
+  --st-ai-ink: #fca5a5;
+  --st-ai-solid: #ef4444;
+
+  --st-real-bg: rgba(20, 184, 166, 0.14);
+  --st-real-border: rgba(94, 234, 212, 0.42);
+  --st-real-ink: #99f6e4;
+  --st-real-solid: #14b8a6;
+
+  --st-warn-bg: rgba(245, 158, 11, 0.14);
+  --st-warn-border: rgba(251, 191, 36, 0.48);
+  --st-warn-ink: #fde68a;
+
+  --st-info-bg: rgba(56, 189, 248, 0.12);
+  --st-info-border: rgba(56, 189, 248, 0.38);
+  --st-info-ink: #bae6fd;
+
+  /* Kernel reference badge inks (non-violet) */
+  --k-linear: #dafa9c;
+  --k-poly: #5eead4;
+  --k-rbf: #fbbf24;
+  --k-sigmoid: #7dd3fc;
+
+  /* Dealt typography: host (Host Grotesk + JetBrains Mono) */
+  --font-display: "Host Grotesk", system-ui, -apple-system, sans-serif;
+  --font-text: "Host Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-tracking: -0.035em;
+
+  /* Dealt radius scale: sharp (4 / 6 / 8) */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-btn: 6px;
+
+  /* Motion tokens (taste-skill motion.md) */
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-image: 600ms;
+  --m-image-out: 400ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Click-only Light Grade for bright classroom projectors (soot-pale-lime paper field) */
+html[data-grade="light"] {
+  color-scheme: light;
+
+  --p-bg: #f5f5f2;
+  --p-sidebar: #0f0f0f;
+  --p-surface: #ffffff;
+  --p-surface-2: #ecece8;
+  --p-surface-hover: #e5e5e0;
+  --p-ink: #0f0f0f;
+  --p-ink-soft: #272724;
+  --p-muted: #585852;
+  --p-line: rgba(15, 15, 15, 0.13);
+  --p-line-strong: rgba(15, 15, 15, 0.28);
+  --p-grid-line: rgba(15, 15, 15, 0.04);
+
+  --p-accent: #0f0f0f;
+  --p-accent-hover: #262626;
+  --p-accent-ink: #dafa9c;
+  --p-accent-soft: rgba(15, 15, 15, 0.06);
+  --p-accent-border: rgba(15, 15, 15, 0.28);
+
+  --st-ai-bg: #fef2f2;
+  --st-ai-border: #fca5a5;
+  --st-ai-ink: #991b1b;
+  --st-ai-solid: #b91c1c;
+
+  --st-real-bg: #f0fdfa;
+  --st-real-border: #5eead4;
+  --st-real-ink: #115e59;
+  --st-real-solid: #0f766e;
+
+  --st-warn-bg: #fffbeb;
+  --st-warn-border: #fcd34d;
+  --st-warn-ink: #92400e;
+
+  --st-info-bg: #f0f9ff;
+  --st-info-border: #7dd3fc;
+  --st-info-ink: #075985;
+
+  --k-linear: #0f0f0f;
+  --k-poly: #0f766e;
+  --k-rbf: #b45309;
+  --k-sigmoid: #0369a1;
+}
+
+/* Base reset & accessibility */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  background-color: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button:not(:disabled),
+a[href],
+select:not(:disabled),
+label[for],
+summary,
+[role="tab"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Focus ring: instant, 2px action color, zero animation (motion.md) */
+:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 2px;
+  transition: none !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skip link (system.md) */
+.ts-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--r-btn);
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.ts-skip-link:focus {
+  top: 16px;
+}
+
+/* Subtle architectural coordinate grid ground (tech subject only) */
+.ts-lab-ground {
+  background-color: var(--p-bg);
+  background-image:
+    linear-gradient(to right, var(--p-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--p-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Sidebar (always soot-black architectural rail, crisp 1px edge) */
+.ts-sidebar {
+  background-color: var(--p-sidebar);
+  color: #f5f5f5;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ts-sidebar-divider {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.ts-sidebar-brand-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #dafa9c;
+}
+
+.ts-sidebar-brand-title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: var(--display-tracking);
+  color: #ffffff;
+}
+
+.ts-sidebar-desc {
+  color: #9a9a9a;
+}
+
+.ts-sidebar-status-box {
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nav-tab {
+  border-radius: var(--r-btn);
+  border: 1px solid transparent;
+  transition: background-color var(--m-in) var(--ease), color var(--m-in) var(--ease), border-color var(--m-in) var(--ease);
+}
+
+.nav-item-active {
+  background-color: #dafa9c;
+  color: #0f0f0f;
+  border-color: #dafa9c;
+}
+
+.nav-item-active .ts-nav-count {
+  background-color: rgba(15, 15, 15, 0.14);
+  color: #0f0f0f;
+}
+
+.nav-item-inactive {
+  color: #b8b8b8;
+}
+
+.nav-item-inactive:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.ts-nav-count {
+  border-radius: var(--r-sm);
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #d4d4d4;
+}
+
+/* Sticky top header: opaque, 1px hairline, never transparent/blurred (system.md) */
+.ts-header {
+  background-color: var(--p-bg);
+  border-bottom: 1px solid var(--p-line);
+}
+
+.ts-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: var(--display-tracking);
+  color: var(--p-ink);
+}
+
+.ts-subtitle {
+  color: var(--p-muted);
+}
+
+/* Cards & surfaces: one sharp radius family, one hairline, zero heavy drop shadows */
+.ts-card {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--p-line);
+  background-color: var(--p-surface);
+  color: var(--p-ink);
+}
+
+.ts-card-header {
+  border-bottom: 1px solid var(--p-line);
+}
+
+.ts-surface-sub {
+  border-radius: var(--r-md);
+  border: 1px solid var(--p-line);
+  background-color: var(--p-surface-2);
+}
+
+.ts-card--interactive {
+  transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-card--interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--p-line-strong);
+  }
+}
+
+/* Accent hero card (e.g., Best Kernel card in Menu 3) */
+.ts-card--accent-field {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--p-accent);
+  background-color: var(--p-accent);
+  color: var(--p-accent-ink);
+}
+
+.ts-card--accent-field .ts-accent-kicker {
+  color: var(--p-accent-ink);
+  opacity: 0.72;
+}
+
+.ts-card--accent-field .ts-accent-sub {
+  color: var(--p-accent-ink);
+  opacity: 0.84;
+}
+
+/* Typography helpers */
+.ts-ink { color: var(--p-ink); }
+.ts-ink-soft { color: var(--p-ink-soft); }
+.ts-muted { color: var(--p-muted); }
+.ts-accent-text { color: var(--p-accent); }
+.ts-ai-text { color: var(--st-ai-ink); }
+.ts-real-text { color: var(--st-real-ink); }
+
+.ts-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--p-muted);
+}
+
+.ts-heading-sm {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--p-ink);
+}
+
+/* Buttons: one family, 44px min tap target, 1px step hover, .985 press (motion.md) */
+.ts-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--r-btn);
+  border: 1px solid transparent;
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    transform var(--m-in) var(--ease),
+    background-color var(--m-in) var(--ease),
+    border-color var(--m-in) var(--ease),
+    color var(--m-in) var(--ease);
+}
+
+.ts-btn--sm {
+  min-height: 36px;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.ts-btn--primary {
+  background-color: var(--p-accent);
+  color: var(--p-accent-ink);
+  border-color: var(--p-accent);
+  font-weight: 600;
+}
+
+.ts-btn--secondary {
+  background-color: var(--p-surface);
+  color: var(--p-ink);
+  border-color: var(--p-line-strong);
+}
+
+.ts-btn--danger {
+  background-color: var(--st-ai-bg);
+  color: var(--st-ai-ink);
+  border-color: var(--st-ai-border);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+  .ts-btn--primary:not(:disabled):hover {
+    background-color: var(--p-accent-hover);
+    border-color: var(--p-accent-hover);
+  }
+  .ts-btn--secondary:not(:disabled):hover {
+    background-color: var(--p-surface-hover);
+    border-color: var(--p-ink);
+  }
+  .ts-btn--danger:not(:disabled):hover {
+    border-color: var(--st-ai-solid);
+  }
+}
+
+.ts-btn:not(:disabled):active {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--m-press);
+}
+
+/* Status pills & chips */
+.ts-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--p-line);
+  background-color: var(--p-surface);
+  padding: 0.35rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--p-ink-soft);
+}
+
+.ts-pill--accent {
+  border-color: var(--p-accent-border);
+  background-color: var(--p-accent-soft);
+  color: var(--p-accent);
+}
+
+html[data-grade="light"] .ts-pill--accent {
+  background-color: #0f0f0f;
+  border-color: #0f0f0f;
+  color: #dafa9c;
+}
+
+.ts-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--p-line);
+  background-color: var(--p-surface-2);
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--p-ink-soft);
+}
+
+/* Prediction badges */
+.ts-badge--ai {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--st-ai-border);
+  background-color: var(--st-ai-bg);
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--st-ai-ink);
+}
+
+.ts-badge--real {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--st-real-border);
+  background-color: var(--st-real-bg);
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--st-real-ink);
+}
+
+/* Alerts & inline banners */
+.ts-alert {
+  border-radius: var(--r-md);
+  border: 1px solid var(--p-line);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.ts-alert--warning {
+  border-color: var(--st-warn-border);
+  background-color: var(--st-warn-bg);
+  color: var(--st-warn-ink);
+}
+
+.ts-alert--error {
+  border-color: var(--st-ai-border);
+  background-color: var(--st-ai-bg);
+  color: var(--st-ai-ink);
+}
+
+.ts-alert--info {
+  border-color: var(--st-info-border);
+  background-color: var(--st-info-bg);
+  color: var(--st-info-ink);
+}
+
+/* Dropzone */
+.ts-dropzone {
+  border-radius: var(--r-md);
+  border: 1.5px dashed var(--p-line-strong);
+  background-color: var(--p-surface-2);
+  transition: border-color var(--m-in) var(--ease), background-color var(--m-in) var(--ease);
+}
+
+.ts-dropzone:hover,
+.dropzone-active {
+  border-color: var(--p-accent) !important;
+  background-color: var(--p-accent-soft) !important;
+}
+
+/* Image preview & FFT viewport stages */
+.ts-stage-spatial {
+  border-radius: var(--r-md);
+  border: 1px solid var(--p-line);
+  background-color: var(--p-surface-2);
+}
+
+.ts-stage-fft {
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #090b10;
+}
+
+/* Plot image frame: official soot-pale-lime crisp white paper field for Matplotlib PNGs */
+.ts-plot-frame {
+  border-radius: var(--r-md);
+  border: 1px solid var(--p-inv-line);
+  background-color: var(--p-inv-bg);
+  color: var(--p-inv-ink);
+}
+
+.ts-zoom-img {
+  transition: transform var(--m-image-out) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .ts-zoom-img {
+    transform: scale(1.025);
+    transition-duration: var(--m-image);
+  }
+}
+
+/* Inputs & selects */
+.ts-input {
+  min-height: 40px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--p-line-strong);
+  background-color: var(--p-surface-2);
+  color: var(--p-ink);
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  transition: border-color 140ms var(--ease);
+}
+
+.ts-input::placeholder {
+  color: var(--p-muted);
+}
+
+.ts-input:focus {
+  border-color: var(--p-accent);
+}
+
+/* Tables */
+.ts-table-head {
+  border-bottom: 1px solid var(--p-line);
+  background-color: var(--p-surface-2);
+  color: var(--p-muted);
+}
+
+.ts-table-body > tr {
+  border-bottom: 1px solid var(--p-line);
+  transition: background-color var(--m-out) var(--ease);
+}
+
+.ts-table-body > tr:last-child {
+  border-bottom: 0;
+}
+
+.ts-table-row:hover {
+  background-color: var(--p-surface-hover);
+}
+
+.ts-table-row--top {
+  background-color: var(--p-accent-soft);
+}
+
+.ts-table-row--top:hover {
+  background-color: var(--p-accent-soft);
+}
+
+/* Hyperplane meter */
+.ts-score-badge {
+  border-radius: var(--r-sm);
+  border: 1px solid var(--p-accent-border);
+  background-color: var(--p-accent-soft);
+  color: var(--p-accent);
+}
+
+html[data-grade="light"] .ts-score-badge {
+  background-color: #0f0f0f;
+  border-color: #0f0f0f;
+  color: #dafa9c;
+}
+
+.ts-meter-track {
+  border-radius: var(--r-sm);
+  border: 1px solid var(--p-line);
+  background-color: var(--p-bg);
+}
+
+.ts-meter-margin {
+  border-left: 1.5px dashed rgba(251, 191, 36, 0.75);
+  border-right: 1.5px dashed rgba(251, 191, 36, 0.75);
+  background-color: rgba(245, 158, 11, 0.14);
+}
+
+.ts-meter-zero {
+  background-color: var(--p-ink);
+}
+
+/* Feature cell */
+.ts-feature-cell {
+  border-radius: var(--r-sm);
+  border: 1px solid var(--p-line);
+  background-color: var(--p-surface-2);
+}
+
+/* Workflow 7-step tabs */
+.ts-wf-btn {
+  border-radius: var(--r-md);
+  border: 1px solid var(--p-line);
+  background-color: var(--p-surface-2);
+  color: var(--p-ink-soft);
+  transition:
+    transform var(--m-in) var(--ease),
+    background-color var(--m-in) var(--ease),
+    border-color var(--m-in) var(--ease),
+    color var(--m-in) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-wf-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--p-accent-border);
+    color: var(--p-ink);
+  }
+}
+
+.ts-wf-btn--active {
+  border-color: var(--p-accent);
+  background-color: var(--p-accent);
+  color: var(--p-accent-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-wf-btn--active:hover {
+    color: var(--p-accent-ink);
+    border-color: var(--p-accent-hover);
+    background-color: var(--p-accent-hover);
+  }
+}
+
+/* Code snippet panel (always high-contrast soot terminal) */
+.ts-code-panel {
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: #0a0a0a;
+  color: #f4f4f5;
+}
+
+.ts-code-kicker {
+  color: #dafa9c;
+}
+
+/* Kernel card color accents (strictly non-violet) */
+.ts-k-linear { color: var(--k-linear); }
+.ts-k-poly { color: var(--k-poly); }
+.ts-k-rbf { color: var(--k-rbf); }
+.ts-k-sigmoid { color: var(--k-sigmoid); }
+
+/* Modal */
+.ts-modal-backdrop {
+  background-color: rgba(5, 5, 5, 0.84);
+}
+
+.ts-modal-shell {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--p-line-strong);
+  background-color: var(--p-surface);
+  color: var(--p-ink);
+}
+
+.ts-modal-body {
+  background-color: var(--p-bg);
+}
+
+/* Load-once subtle entrance (motion.md: transform + opacity only, never scroll-triggered) */
+@keyframes tsEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ts-enter {
+  animation: tsEnter 520ms var(--m-ease-enter) both;
+}
+
+/* Reduced motion: everything rests immediately (motion.md) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ts-btn:hover,
+  .ts-btn:active,
+  .ts-card--interactive:hover,
+  .ts-wf-btn:hover,
+  .group:hover .ts-zoom-img {
+    transform: none !important;
+  }
+}
