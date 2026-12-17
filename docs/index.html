@@ -39,7 +39,7 @@
 <body class="min-h-screen antialiased">
   <a class="ts-skip-link" href="#main-content">Lewati ke konten utama</a>
 
-  <div class="flex min-h-screen">
+  <div class="flex min-h-[100dvh]">
     <div id="sidebar-backdrop" class="fixed inset-0 z-30 hidden bg-black/70 lg:hidden" aria-hidden="true"></div>
 
     <aside id="app-sidebar" class="ts-sidebar fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0" aria-label="Navigasi utama">
@@ -52,7 +52,7 @@
           </svg>
           <span class="ts-sidebar-brand-title">SVM Image Detector</span>
         </div>
-        <button id="close-sidebar-btn" type="button" class="rounded-[8px] p-1.5 ts-muted hover:ts-ink lg:hidden" aria-label="Tutup menu navigasi">
+        <button id="close-sidebar-btn" type="button" class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] ts-muted hover:ts-ink lg:hidden" aria-label="Tutup menu navigasi">
           <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -93,17 +93,17 @@
             <span class="ts-label">Model aktif</span>
             <span id="sidebar-model-dot" class="h-2 w-2 rounded-full bg-neutral-500" aria-hidden="true"></span>
           </div>
-          <p id="sidebar-model-status" class="ts-ink mt-1.5 text-sm font-medium">Memuat bobot SVM</p>
+          <p id="sidebar-model-status" class="ts-ink mt-1.5 text-sm font-medium" role="status" aria-live="polite">Memuat bobot SVM</p>
           <p id="sidebar-model-meta" class="ts-muted mt-1 font-mono text-xs tabular-nums">svm_weights.json</p>
         </div>
       </div>
     </aside>
 
     <div class="ts-lab-ground flex min-w-0 flex-1 flex-col">
-      <header class="ts-header sticky top-0 z-20 px-6 py-3">
+      <header class="ts-header sticky top-0 z-20 px-4 py-3 sm:px-6 lg:px-8">
         <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
           <div class="flex min-w-0 flex-1 items-center gap-3">
-            <button id="open-sidebar-btn" type="button" class="ts-btn ts-btn--secondary ts-btn--sm !px-2 lg:hidden" aria-label="Buka menu navigasi">
+            <button id="open-sidebar-btn" type="button" class="ts-btn ts-btn--secondary ts-btn--sm !px-2 lg:hidden" aria-label="Buka menu navigasi" aria-controls="app-sidebar" aria-expanded="false">
               <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
             </button>
             <div class="min-w-0">
@@ -121,9 +121,9 @@
         </div>
       </header>
 
-      <div id="global-alert" class="mx-auto mt-4 hidden w-full max-w-[1440px] px-6" role="alert"></div>
+      <div id="global-alert" class="mx-auto mt-4 hidden w-full max-w-[1440px] px-4 sm:px-6 lg:px-8" role="alert"></div>
 
-      <main id="main-content" class="flex-1 px-6 py-6">
+      <main id="main-content" tabindex="-1" class="flex-1 px-4 py-6 focus:outline-none sm:px-6 lg:px-8">
         <div class="mx-auto max-w-[1440px]">
           <!-- MENU 1: SCANNER -->
           <section id="panel-scanner" class="tab-panel ts-enter space-y-6" aria-label="Pemindai gambar">
@@ -277,6 +277,7 @@
               <div id="history-empty" class="hidden p-10 text-center">
                 <p class="ts-ink text-sm font-medium">Belum ada riwayat pemindaian</p>
                 <p class="ts-muted mt-1 text-xs">Hasil uji gambar pada menu Pemindai tersimpan otomatis di browser ini</p>
+                <button id="history-go-scanner-btn" type="button" class="ts-btn ts-btn--secondary ts-btn--sm mt-4">Buka pemindai</button>
               </div>
 
               <div id="history-table-wrap" class="overflow-x-auto">
@@ -351,11 +352,11 @@
                       <tr class="ts-table-head font-mono text-xs">
                         <th scope="col" class="px-6 py-3 font-normal">Skenario split</th>
                         <th scope="col" class="px-4 py-3 font-normal">Kernel</th>
-                        <th scope="col" class="px-4 py-3 font-normal">Akurasi</th>
-                        <th scope="col" class="px-4 py-3 font-normal">Precision</th>
-                        <th scope="col" class="px-4 py-3 font-normal">Recall</th>
-                        <th scope="col" class="px-4 py-3 font-normal">F1-Score</th>
-                        <th scope="col" class="px-6 py-3 text-right font-normal">Support vectors</th>
+                        <th scope="col" class="px-4 py-3 font-normal" aria-sort="none"><button type="button" class="ts-table-sort-btn" data-sort-key="Akurasi"><span>Akurasi</span><span class="ts-sort-ind" aria-hidden="true">↕</span></button></th>
+                        <th scope="col" class="px-4 py-3 font-normal" aria-sort="none"><button type="button" class="ts-table-sort-btn" data-sort-key="Precision"><span>Precision</span><span class="ts-sort-ind" aria-hidden="true">↕</span></button></th>
+                        <th scope="col" class="px-4 py-3 font-normal" aria-sort="none"><button type="button" class="ts-table-sort-btn" data-sort-key="Recall"><span>Recall</span><span class="ts-sort-ind" aria-hidden="true">↕</span></button></th>
+                        <th scope="col" class="px-4 py-3 font-normal" aria-sort="none"><button type="button" class="ts-table-sort-btn" data-sort-key="F1-Score"><span>F1-Score</span><span class="ts-sort-ind" aria-hidden="true">↕</span></button></th>
+                        <th scope="col" class="px-6 py-3 text-right font-normal" aria-sort="none"><button type="button" class="ts-table-sort-btn" data-sort-key="Jumlah Support Vectors"><span>Support vectors</span><span class="ts-sort-ind" aria-hidden="true">↕</span></button></th>
                       </tr>
                     </thead>
                     <tbody id="eval-experiment-tbody" class="ts-table-body"></tbody>
@@ -428,10 +429,10 @@
               <h3 class="ts-heading-sm text-base">Referensi 4 fungsi kernel SVM</h3>
               <p class="ts-muted mt-1 text-sm">Kernel trick menghitung kemiripan di ruang fitur berdimensi tinggi tanpa transformasi eksplisit</p>
               <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-                <div class="ts-surface-sub p-4"><p class="ts-label font-mono">01 · Linear</p><p class="ts-ink mt-2 font-mono text-sm">K(x, z) = xᵀz</p><p class="ts-muted mt-2 text-xs leading-relaxed">Batas keputusan bidang lurus sebagai baseline untuk pola linear. Parameter: C.</p></div>
-                <div class="ts-surface-sub p-4"><p class="ts-label font-mono">02 · Polynomial</p><p class="ts-ink mt-2 font-mono text-sm">K(x, z) = (γxᵀz + r)ᵈ</p><p class="ts-muted mt-2 text-xs leading-relaxed">Menangkap interaksi nonlinier polinomial. Degree tinggi lebih kompleks dan rentan overfit.</p></div>
-                <div class="ts-surface-sub p-4"><div class="flex items-center justify-between gap-2"><p class="ts-accent-text font-mono text-xs font-medium">03 · RBF</p><span class="ts-accent-text font-mono text-xs">Terpilih</span></div><p class="ts-ink mt-2 font-mono text-sm">K(x, z) = exp(−γ‖x − z‖²)</p><p class="ts-muted mt-2 text-xs leading-relaxed">Fleksibel untuk pola nonlinier kompleks. Gamma kecil memberi batas halus; gamma besar bersifat lokal.</p></div>
-                <div class="ts-surface-sub p-4"><p class="ts-label font-mono">04 · Sigmoid</p><p class="ts-ink mt-2 font-mono text-sm">K(x, z) = tanh(γxᵀz + r)</p><p class="ts-muted mt-2 text-xs leading-relaxed">Menyerupai aktivasi sigmoid neural network dan sensitif terhadap penyetelan gamma serta C.</p></div>
+                <div class="ts-surface-sub p-4"><p class="ts-label font-mono">01 · Linear</p><p class="ts-ink mt-2 font-mono text-[13px]">K(x, z) = xᵀz</p><p class="ts-muted mt-2 text-xs leading-relaxed">Batas keputusan bidang lurus sebagai baseline untuk pola linear. Parameter: C.</p></div>
+                <div class="ts-surface-sub p-4"><p class="ts-label font-mono">02 · Polynomial</p><p class="ts-ink mt-2 font-mono text-[13px]">K(x, z) = (γxᵀz + r)ᵈ</p><p class="ts-muted mt-2 text-xs leading-relaxed">Menangkap interaksi nonlinier polinomial. Degree tinggi lebih kompleks dan rentan overfit.</p></div>
+                <div class="ts-surface-sub p-4"><div class="flex items-center justify-between gap-2"><p class="ts-accent-text font-mono text-xs font-medium">03 · RBF</p><span class="ts-accent-text font-mono text-xs">Terpilih</span></div><p class="ts-ink mt-2 font-mono text-[13px]">K(x, z) = exp(−γ‖x − z‖²)</p><p class="ts-muted mt-2 text-xs leading-relaxed">Fleksibel untuk pola nonlinier kompleks. Gamma kecil memberi batas halus; gamma besar bersifat lokal.</p></div>
+                <div class="ts-surface-sub p-4"><p class="ts-label font-mono">04 · Sigmoid</p><p class="ts-ink mt-2 font-mono text-[13px]">K(x, z) = tanh(γxᵀz + r)</p><p class="ts-muted mt-2 text-xs leading-relaxed">Menyerupai aktivasi sigmoid neural network dan sensitif terhadap penyetelan gamma serta C.</p></div>
               </div>
             </div>
           </section>

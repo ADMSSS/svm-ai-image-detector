@@ -15,6 +15,8 @@
     metrics: null,
     historyItems: [],
     activeWorkflowStep: 0,
+    evalSortKey: null,
+    evalSortDir: "desc",
   };
 
   const TAB_META = {
@@ -180,11 +182,28 @@
     el.classList.remove("hidden");
   }
 
+  function createStatusIcon(isAi) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.6");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", "h-3.5 w-3.5 shrink-0");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
+    path.setAttribute("d", isAi ? "M8 3.2L13.6 12.8H2.4L8 3.2ZM8 6.8V9.4M8 11.2H8.01" : "M3.5 8.5L6.5 11.5L12.5 5");
+    svg.appendChild(path);
+    return svg;
+  }
+
   function createPredictionBadge(prediction) {
     const span = document.createElement("span");
     const isAi = prediction === "AI-Generated";
     span.className = isAi ? "ts-badge--ai" : "ts-badge--real";
-    span.textContent = prediction;
+    span.append(createStatusIcon(isAi), document.createTextNode(prediction));
     return span;
   }
 
@@ -245,8 +264,8 @@
     return { total, ai_count: aiCount, real_count: realCount, avg_processing_time_ms: avgMs };
   }
 
-  // Navigation & Sidebar
-  function switchTab(tabKey) {
+  // Navigation & Sidebar (with URL hash deep-linking)
+  function switchTab(tabKey, updateHash = true) {
     if (!TAB_META[tabKey]) return;
     state.activeTab = tabKey;
 
@@ -264,7 +283,14 @@
 
     $("page-title").textContent = TAB_META[tabKey].title;
     $("page-subtitle").textContent = TAB_META[tabKey].subtitle;
-    closeMobileSidebar();
+    if (updateHash && window.location.hash !== `#${tabKey}`) {
+      try {
+        window.history.pushState(null, "", `#${tabKey}`);
+      } catch {
+        // Ignore history restriction on opaque origins
+      }
+    }
+    closeMobileSidebar(false);
 
     if (tabKey === "history") loadHistory();
     if (tabKey === "workflow") renderWorkflowStep(state.activeWorkflowStep);
@@ -273,11 +299,18 @@
   function openMobileSidebar() {
     $("app-sidebar").classList.remove("-translate-x-full");
     $("sidebar-backdrop").classList.remove("hidden");
+    $("open-sidebar-btn").setAttribute("aria-expanded", "true");
+    $("close-sidebar-btn").focus();
   }
 
-  function closeMobileSidebar() {
+  function closeMobileSidebar(restoreFocus = false) {
+    const wasOpen = !$("sidebar-backdrop").classList.contains("hidden");
     $("app-sidebar").classList.add("-translate-x-full");
     $("sidebar-backdrop").classList.add("hidden");
+    $("open-sidebar-btn").setAttribute("aria-expanded", "false");
+    if (restoreFocus && wasOpen) {
+      $("open-sidebar-btn").focus();
+    }
   }
 
   // Modal Lightbox
@@ -459,7 +492,10 @@
     errEl.classList.add("hidden");
     loadingEl.classList.remove("hidden");
     loadingEl.classList.add("flex");
-    $("analyze-btn").disabled = true;
+    const analyzeBtn = $("analyze-btn");
+    analyzeBtn.disabled = true;
+    analyzeBtn.setAttribute("aria-busy", "true");
+    analyzeBtn.textContent = "Menganalisis...";
     $("reset-scanner-btn").disabled = true;
     $("image-input").disabled = true;
 
@@ -503,7 +539,10 @@
       loadingEl.classList.add("hidden");
       loadingEl.classList.remove("flex");
       $("image-input").disabled = false;
-      $("analyze-btn").disabled = !state.selectedFile || !state.weights;
+      const analyzeBtn = $("analyze-btn");
+      analyzeBtn.removeAttribute("aria-busy");
+      analyzeBtn.textContent = "Analisis gambar";
+      analyzeBtn.disabled = !state.selectedFile || !state.weights;
       $("reset-scanner-btn").disabled = !state.selectedFile;
     }
   }
@@ -520,7 +559,7 @@
     const isAi = rec.prediction === "AI-Generated";
     $("res-prediction-label").textContent = rec.prediction;
     const badge = $("res-prediction-badge");
-    badge.textContent = isAi ? "Citra sintetis" : "Citra asli";
+    badge.replaceChildren(createStatusIcon(isAi), document.createTextNode(isAi ? "Citra sintetis" : "Citra asli"));
     badge.className = isAi ? "ts-badge--ai" : "ts-badge--real";
 
     const conf = Number(rec.confidence);
@@ -783,7 +822,22 @@
     const tbody = $("eval-experiment-tbody");
     tbody.replaceChildren();
     const filterText = $("eval-scenario-filter").value;
-    const filtered = filterText === "all" ? rows : rows.filter((r) => String(r["Skenario Split"] || "").includes(filterText));
+    let filtered = filterText === "all" ? [...rows] : rows.filter((r) => String(r["Skenario Split"] || "").includes(filterText));
+
+    if (state.evalSortKey) {
+      const key = state.evalSortKey;
+      const dir = state.evalSortDir === "asc" ? 1 : -1;
+      filtered.sort((a, b) => (Number(a[key] || 0) - Number(b[key] || 0)) * dir);
+    }
+
+    document.querySelectorAll(".ts-table-sort-btn").forEach((btn) => {
+      const th = btn.closest("th");
+      const ind = btn.querySelector(".ts-sort-ind");
+      const active = btn.dataset.sortKey === state.evalSortKey;
+      btn.setAttribute("data-active", active ? "true" : "false");
+      if (th) th.setAttribute("aria-sort", active ? (state.evalSortDir === "asc" ? "ascending" : "descending") : "none");
+      if (ind) ind.textContent = active ? (state.evalSortDir === "asc" ? "↑" : "↓") : "↕";
+    });
 
     const maxAcc = filtered.length ? Math.max(...filtered.map((r) => Number(r["Akurasi"] || 0))) : 0;
     filtered.forEach((row) => {
@@ -821,9 +875,10 @@
     const img = document.createElement("img");
     img.src = url;
     img.alt = title;
+    img.loading = "lazy";
     img.width = 640;
     img.height = 420;
-    img.className = "ts-zoom-img max-h-64 w-full object-contain";
+    img.className = "ts-zoom-img max-h-60 w-full object-contain";
     btn.appendChild(img);
     container.appendChild(btn);
   }
@@ -896,10 +951,32 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
     $("open-sidebar-btn").addEventListener("click", openMobileSidebar);
-    $("close-sidebar-btn").addEventListener("click", closeMobileSidebar);
-    $("sidebar-backdrop").addEventListener("click", closeMobileSidebar);
+    $("close-sidebar-btn").addEventListener("click", () => closeMobileSidebar(true));
+    $("sidebar-backdrop").addEventListener("click", () => closeMobileSidebar(true));
     const gradeBtn = $("grade-toggle-btn");
     if (gradeBtn) gradeBtn.addEventListener("click", toggleDisplayGrade);
+    const goScannerBtn = $("history-go-scanner-btn");
+    if (goScannerBtn) goScannerBtn.addEventListener("click", () => switchTab("scanner"));
+
+    document.querySelectorAll(".ts-table-sort-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.sortKey;
+        if (state.evalSortKey === key) {
+          state.evalSortDir = state.evalSortDir === "desc" ? "asc" : "desc";
+        } else {
+          state.evalSortKey = key;
+          state.evalSortDir = "desc";
+        }
+        if (state.metrics) renderExperimentTable(state.metrics.experiment_table || []);
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hashTab = window.location.hash.replace(/^#/, "");
+      if (TAB_META[hashTab] && hashTab !== state.activeTab) {
+        switchTab(hashTab, false);
+      }
+    });
 
     const input = $("image-input");
     const dropzone = $("dropzone");
@@ -953,9 +1030,26 @@
       if (ev.target === $("media-modal")) closeModal();
     });
     document.addEventListener("keydown", (ev) => {
+      const modal = $("media-modal");
       if (ev.key === "Escape") {
         closeModal();
-        closeMobileSidebar();
+        closeMobileSidebar(true);
+        return;
+      }
+      if (ev.key === "Tab" && modal && !modal.classList.contains("hidden")) {
+        const focusables = Array.from(
+          modal.querySelectorAll('button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])')
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (ev.shiftKey && document.activeElement === first) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && document.activeElement === last) {
+          ev.preventDefault();
+          first.focus();
+        }
       }
     });
   }
@@ -965,6 +1059,8 @@
     buildWorkflowBar();
     renderWorkflowStep(0);
     bindEvents();
+    const initialHash = window.location.hash.replace(/^#/, "");
+    if (TAB_META[initialHash]) switchTab(initialHash, false);
     loadHistory();
     loadModelAndMetrics();
   });

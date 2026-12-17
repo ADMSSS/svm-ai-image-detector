@@ -68,11 +68,13 @@
   --r-card: 12px;
   --r-panel: 16px;
 
-  /* Single easing curve & short durations */
+  /* Single easing curve & context-aware durations (exit faster than enter) */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --d-in: 160ms;
+  --d-out: 110ms;
   --d-fast: 150ms;
-  --d-med: 220ms;
-  --d-enter: 360ms;
+  --d-med: 200ms;
+  --d-enter: 340ms;
 }
 
 /* Click-only Light Grade for bright classroom projectors */
@@ -121,13 +123,29 @@ html[data-grade="light"] {
   box-sizing: border-box;
 }
 
+html {
+  scroll-padding-top: 80px;
+}
+
 html, body {
   margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--p-bg);
   color: var(--p-ink);
   font-family: var(--font-text);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
+}
+
+button:not(:disabled),
+a[href],
+select:not(:disabled),
+input,
+label[for],
+summary,
+[role="tab"] {
+  touch-action: manipulation;
 }
 
 button:not(:disabled),
@@ -661,7 +679,44 @@ html[data-grade="light"] .ts-card {
   color: #ededed;
 }
 
-/* Modal: nested 16px panel */
+.ts-table-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  font: inherit;
+  color: inherit;
+  transition: color var(--d-out) var(--ease);
+}
+
+.ts-table-sort-btn:hover,
+.ts-table-sort-btn[data-active="true"] {
+  color: var(--p-ink);
+}
+
+.ts-sort-ind {
+  font-size: 0.75rem;
+  color: var(--p-muted);
+}
+
+.ts-table-sort-btn[data-active="true"] .ts-sort-ind {
+  color: var(--p-accent);
+}
+
+/* Modal: nested 16px panel with crisp 180ms entrance */
+@keyframes tsModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .ts-modal-backdrop {
   background-color: rgba(10, 10, 11, 0.78);
 }
@@ -671,10 +726,25 @@ html[data-grade="light"] .ts-card {
   border: 1px solid var(--p-line-strong);
   background-color: var(--p-surface);
   color: var(--p-ink);
+  animation: tsModalIn 180ms var(--ease) both;
 }
 
 .ts-modal-body {
   background-color: var(--p-bg);
+}
+
+/* Mobile touch-target & anti-auto-zoom ergonomics (UI/UX Pro Max Priority 2 & 5) */
+@media (max-width: 639px) {
+  .ts-btn,
+  .ts-btn--sm,
+  .ts-input,
+  .nav-tab,
+  .ts-table-sort-btn {
+    min-height: 44px;
+  }
+  .ts-input {
+    font-size: 16px;
+  }
 }
 
 /* Load-once subtle entrance (transform + opacity only) */
