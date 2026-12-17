@@ -1,17 +1,15 @@
 <!DOCTYPE html>
-<html lang="id" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on" data-grade="dark">
+<html lang="id" data-type="software" data-grade="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="page-type" content="software" />
-  <meta name="site-kind" content="software" />
-  <meta name="theme-color" content="#0f0f0f" />
-  <meta name="description" content="Detektor forensik gambar AI-Generated vs. Real berbasis Support Vector Machine (RBF, 2.125 Support Vectors) dan ekstraksi 16 fitur 2D FFT langsung di browser." />
-  <title>SVM Image Detector: Forensik Gambar AI vs. Real (GitHub Pages)</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230f0f0f'/%3E%3Cline x1='5' y1='25' x2='27' y2='7' stroke='%23dafa9c' stroke-width='2.6' stroke-linecap='round'/%3E%3Cline x1='4' y1='19' x2='21' y2='5' stroke='%23dafa9c' stroke-opacity='0.35' stroke-width='1.2' stroke-dasharray='2.5 2.5'/%3E%3Cline x1='11' y1='27' x2='28' y2='13' stroke='%23dafa9c' stroke-opacity='0.35' stroke-width='1.2' stroke-dasharray='2.5 2.5'/%3E%3Ccircle cx='10' cy='11' r='2.8' fill='%23ef4444'/%3E%3Ccircle cx='22' cy='21' r='2.8' fill='%2314b8a6'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#141415" />
+  <meta name="description" content="Detektor gambar AI vs. asli berbasis Support Vector Machine (RBF, 2.125 support vector) dan analisis spektrum 2D FFT di browser" />
+  <title>SVM Image Detector: Analisis Gambar AI vs. Asli</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f0f10'/%3E%3Cline x1='6' y1='25' x2='26' y2='7' stroke='%23ededed' stroke-width='2.2' stroke-linecap='round'/%3E%3Cline x1='5' y1='18' x2='19' y2='5' stroke='%232dd4bf' stroke-opacity='0.6' stroke-width='1.2' stroke-dasharray='2.5 2.5'/%3E%3Cline x1='13' y1='27' x2='27' y2='14' stroke='%232dd4bf' stroke-opacity='0.6' stroke-width='1.2' stroke-dasharray='2.5 2.5'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/offline-fallback.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -39,140 +37,123 @@
   </script>
 </head>
 <body class="min-h-screen antialiased">
-  <!-- taste-skill deal: software | trade=ai | palette=soot-pale-lime | type=host (Host Grotesk + JetBrains Mono) | radius=sharp -->
   <a class="ts-skip-link" href="#main-content">Lewati ke konten utama</a>
 
   <div class="flex min-h-screen">
     <div id="sidebar-backdrop" class="fixed inset-0 z-30 hidden bg-black/70 lg:hidden" aria-hidden="true"></div>
 
-    <aside id="app-sidebar" class="ts-sidebar fixed inset-y-0 left-0 z-40 flex w-72 shrink-0 -translate-x-full flex-col transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0" aria-label="Navigasi Utama">
-      <div class="ts-sidebar-divider border-b px-6 py-5">
-        <div class="flex items-start justify-between gap-2">
-          <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border border-white/15 bg-white/[0.04]" aria-hidden="true">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
-                <line x1="3" y1="20" x2="21" y2="4" stroke="#dafa9c" stroke-width="2" stroke-linecap="round" />
-                <line x1="2" y1="14" x2="15" y2="2.5" stroke="#dafa9c" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="2 2" />
-                <line x1="9" y1="21.5" x2="22" y2="10" stroke="#dafa9c" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="2 2" />
-                <circle cx="7" cy="8" r="2.2" fill="#ef4444" />
-                <circle cx="17" cy="16" r="2.2" fill="#14b8a6" />
-              </svg>
-            </span>
-            <div>
-              <p class="ts-sidebar-brand-kicker">MACHINE LEARNING LAB</p>
-              <p class="ts-sidebar-brand-title mt-0.5 leading-tight">SVM Image Detector</p>
-            </div>
-          </div>
-          <button id="close-sidebar-btn" type="button" class="rounded-[6px] p-2 text-neutral-300 hover:bg-white/10 hover:text-white lg:hidden" aria-label="Tutup menu navigasi">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+    <aside id="app-sidebar" class="ts-sidebar fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0" aria-label="Navigasi utama">
+      <div class="ts-sidebar-divider flex items-center justify-between border-b px-4 py-4">
+        <div class="flex items-center gap-2.5">
+          <svg class="h-5 w-5 shrink-0 ts-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <line x1="4" y1="20" x2="20" y2="4" stroke-linecap="round" />
+            <line x1="3" y1="13" x2="13" y2="3" stroke-opacity="0.45" stroke-dasharray="2 2" />
+            <line x1="11" y1="21" x2="21" y2="11" stroke-opacity="0.45" stroke-dasharray="2 2" />
+          </svg>
+          <span class="ts-sidebar-brand-title">SVM Image Detector</span>
         </div>
-        <p class="ts-sidebar-desc mt-3 text-xs leading-relaxed">
-          Klasifikasi forensik gambar AI-Generated vs. Real berbasis Support Vector Machine pada dataset Kaggle 15 GB.
-        </p>
+        <button id="close-sidebar-btn" type="button" class="rounded-[8px] p-1.5 ts-muted hover:ts-ink lg:hidden" aria-label="Tutup menu navigasi">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
 
-      <nav class="flex-1 space-y-1.5 px-4 py-5" aria-label="Menu Dashboard">
-        <button type="button" data-tab="scanner" class="nav-tab nav-item-active flex w-full items-center gap-3 px-3.5 py-3 text-left text-sm font-medium" aria-current="page">
-          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10" /></svg>
-          <span>1. Deteksi Gambar</span>
-        </button>
+      <div class="flex-1 overflow-y-auto px-3 py-4">
+        <p class="ts-sidebar-section-label mb-2 px-3">Menu</p>
+        <nav class="space-y-1" aria-label="Menu aplikasi">
+          <button type="button" data-tab="scanner" class="nav-tab nav-item-active flex w-full items-center gap-2.5 px-3 py-2 text-left" aria-current="page">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10" /></svg>
+            <span>Pemindai</span>
+          </button>
 
-        <button type="button" data-tab="history" class="nav-tab nav-item-inactive flex w-full items-center justify-between px-3.5 py-3 text-left text-sm font-medium">
-          <span class="flex items-center gap-3">
-            <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" /></svg>
-            <span>2. Riwayat Deteksi</span>
-          </span>
-          <span id="sidebar-history-count" class="ts-nav-count px-2 py-0.5 font-mono text-xs tabular-nums">0</span>
-        </button>
+          <button type="button" data-tab="history" class="nav-tab nav-item-inactive flex w-full items-center justify-between px-3 py-2 text-left">
+            <span class="flex items-center gap-2.5">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" /></svg>
+              <span>Riwayat</span>
+            </span>
+            <span id="sidebar-history-count" class="ts-nav-count tabular-nums">0</span>
+          </button>
 
-        <button type="button" data-tab="evaluation" class="nav-tab nav-item-inactive flex w-full items-center gap-3 px-3.5 py-3 text-left text-sm font-medium">
-          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4" /></svg>
-          <span>3. Evaluasi &amp; Eksperimen</span>
-        </button>
+          <button type="button" data-tab="evaluation" class="nav-tab nav-item-inactive flex w-full items-center gap-2.5 px-3 py-2 text-left">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4" /></svg>
+            <span>Evaluasi SVM</span>
+          </button>
 
-        <button type="button" data-tab="workflow" class="nav-tab nav-item-inactive flex w-full items-center gap-3 px-3.5 py-3 text-left text-sm font-medium">
-          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
-          <span>4. Alur Pemodelan SVM</span>
-        </button>
-      </nav>
+          <button type="button" data-tab="workflow" class="nav-tab nav-item-inactive flex w-full items-center gap-2.5 px-3 py-2 text-left">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+            <span>Alur model</span>
+          </button>
+        </nav>
+      </div>
 
-      <div class="ts-sidebar-divider border-t px-4 py-4">
-        <div class="ts-sidebar-status-box p-3.5">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-[11px] font-medium tracking-wider text-neutral-400">STATUS MODEL</span>
+      <div class="ts-sidebar-divider border-t p-4">
+        <div class="ts-sidebar-status-box p-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="ts-label">Model aktif</span>
             <span id="sidebar-model-dot" class="h-2 w-2 rounded-full bg-neutral-500" aria-hidden="true"></span>
           </div>
-          <p id="sidebar-model-status" class="mt-1.5 text-sm font-semibold text-white">Memuat bobot SVM...</p>
-          <p id="sidebar-model-meta" class="mt-1 font-mono text-xs text-neutral-400 tabular-nums">docs/data/svm_weights.json</p>
+          <p id="sidebar-model-status" class="ts-ink mt-1.5 text-sm font-medium">Memuat bobot SVM</p>
+          <p id="sidebar-model-meta" class="ts-muted mt-1 font-mono text-xs tabular-nums">svm_weights.json</p>
         </div>
       </div>
     </aside>
 
     <div class="ts-lab-ground flex min-w-0 flex-1 flex-col">
-      <header class="ts-header sticky top-0 z-20 px-4 py-4 sm:px-8">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 xl:flex-nowrap">
+      <header class="ts-header sticky top-0 z-20 px-6 py-3">
+        <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
           <div class="flex min-w-0 flex-1 items-center gap-3">
-            <button id="open-sidebar-btn" type="button" class="ts-btn ts-btn--secondary !min-h-[40px] !px-2.5 lg:hidden" aria-label="Buka menu navigasi">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            <button id="open-sidebar-btn" type="button" class="ts-btn ts-btn--secondary ts-btn--sm !px-2 lg:hidden" aria-label="Buka menu navigasi">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
             </button>
             <div class="min-w-0">
-              <h1 id="page-title" class="ts-title text-xl sm:text-2xl">Deteksi Gambar AI vs. Real</h1>
-              <p id="page-subtitle" class="ts-subtitle mt-0.5 truncate text-sm">Inferensi 100% client-side: ekstraksi 2D FFT 16 fitur dan hyperplane SVM langsung di browser.</p>
+              <h1 id="page-title" class="ts-title truncate text-lg sm:text-xl">Pemindai gambar AI vs. asli</h1>
+              <p id="page-subtitle" class="ts-subtitle truncate text-xs sm:text-sm">Analisis spektrum 2D FFT dan klasifikasi hyperplane SVM di browser</p>
             </div>
           </div>
 
-          <div class="flex shrink-0 flex-wrap items-center gap-2">
-            <span class="ts-pill">MODE: KAGGLE DATASET</span>
-            <span class="ts-pill ts-pill--accent">GITHUB PAGES LIVE</span>
-            <button id="grade-toggle-btn" type="button" class="ts-btn ts-btn--secondary ts-btn--sm font-mono" aria-label="Ganti tampilan gelap atau terang untuk proyektor">
-              <span id="grade-toggle-label">Mode Terang</span>
+          <div class="flex shrink-0 items-center gap-3">
+            <span class="ts-meta-text hidden md:inline">Kaggle 15 GB · Browser</span>
+            <button id="grade-toggle-btn" type="button" class="ts-btn ts-btn--secondary ts-btn--sm" aria-label="Ganti tampilan gelap atau terang">
+              <span id="grade-toggle-label">Mode terang</span>
             </button>
           </div>
         </div>
       </header>
 
-      <div id="global-alert" class="mx-auto mt-4 hidden w-full max-w-7xl px-4 sm:px-8" role="alert"></div>
+      <div id="global-alert" class="mx-auto mt-4 hidden w-full max-w-[1440px] px-6" role="alert"></div>
 
-      <main id="main-content" class="flex-1 px-4 py-6 sm:px-8">
-        <div class="mx-auto max-w-7xl">
+      <main id="main-content" class="flex-1 px-6 py-6">
+        <div class="mx-auto max-w-[1440px]">
           <!-- MENU 1: SCANNER -->
-          <section id="panel-scanner" class="tab-panel ts-enter space-y-6" aria-label="Deteksi Gambar Scanner">
+          <section id="panel-scanner" class="tab-panel ts-enter space-y-6" aria-label="Pemindai gambar">
             <div class="ts-card p-6">
               <div class="ts-card-header flex flex-col justify-between gap-4 pb-5 sm:flex-row sm:items-center">
                 <div>
-                  <p class="ts-label">FORENSIK FREKUENSI &amp; HYPERPLANE</p>
-                  <h2 class="ts-heading-sm mt-1 text-lg">Unggah sampel gambar uji (diproses lokal di browser)</h2>
-                  <p class="ts-muted mt-1 max-w-2xl text-sm leading-relaxed">
-                    Gambar di-resize 128x128, diekstrak 16 fitur (2D FFT, Laplacian, BGR, HSV), diskalakan via StandardScaler, lalu diprediksi SVC RBF (2.125 Support Vectors).
+                  <h2 class="ts-heading-sm text-base">Uji gambar baru</h2>
+                  <p class="ts-muted mt-1 text-sm">
+                    Resize 128x128, ekstraksi 16 fitur FFT &amp; warna, lalu prediksi dengan SVC RBF (2.125 support vector)
                   </p>
                 </div>
-                <div class="flex shrink-0 flex-wrap items-center gap-2.5">
+                <div class="flex shrink-0 items-center gap-2">
                   <button id="reset-scanner-btn" type="button" class="ts-btn ts-btn--secondary" disabled>Reset</button>
-                  <button id="analyze-btn" type="button" class="ts-btn ts-btn--primary" disabled>
-                    <span>Analisis gambar</span>
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" /></svg>
-                  </button>
+                  <button id="analyze-btn" type="button" class="ts-btn ts-btn--primary" disabled>Analisis gambar</button>
                 </div>
               </div>
 
               <div class="mt-5">
-                <label id="dropzone" for="image-input" class="ts-dropzone flex flex-col items-center justify-center px-6 py-9 text-center">
+                <label id="dropzone" for="image-input" class="ts-dropzone flex flex-col items-center justify-center px-6 py-8 text-center">
                   <input id="image-input" type="file" accept=".jpg,.jpeg,.png,.webp,.bmp,image/*" class="sr-only" />
-                  <span class="flex h-11 w-11 items-center justify-center rounded-[6px] border border-current/15 bg-black/15">
-                    <svg class="ts-accent-text h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>
-                  </span>
-                  <p class="ts-ink mt-3.5 text-sm font-medium">Tarik dan lepas gambar ke area ini, atau klik untuk memilih file</p>
-                  <p class="ts-muted mt-1 text-xs">Mendukung JPG, JPEG, PNG, WEBP, BMP (maksimal 15 MB, privasi aman tanpa kirim ke server)</p>
-                  <p id="selected-file-label" class="ts-chip mt-3.5 hidden font-mono text-xs"></p>
+                  <svg class="ts-muted h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>
+                  <p class="ts-ink mt-3 text-sm font-medium">Letakkan gambar di sini atau pilih file</p>
+                  <p class="ts-muted mt-1 text-xs">JPG, PNG, WEBP, atau BMP · maks 15 MB · diproses lokal di browser</p>
+                  <p id="selected-file-label" class="ts-chip mt-3 hidden font-mono text-xs"></p>
                 </label>
               </div>
 
-              <div id="scanner-loading" class="ts-alert ts-alert--info mt-4 hidden items-center gap-3">
+              <div id="scanner-loading" class="ts-alert mt-4 hidden items-center gap-3">
                 <span class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true"></span>
-                <span>Menghitung 2D FFT 128x128, StandardScaler, dan kernel RBF pada 2.125 Support Vectors...</span>
+                <span>Menghitung 2D FFT dan hyperplane SVM</span>
               </div>
               <div id="scanner-error" class="ts-alert ts-alert--error mt-4 hidden" role="alert"></div>
             </div>
@@ -180,22 +161,22 @@
             <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
               <div class="ts-card p-5">
                 <div class="mb-3 flex items-center justify-between gap-2">
-                  <h3 class="ts-heading-sm text-sm">Preview gambar asli</h3>
-                  <span class="ts-label">Input spasial (RGB)</span>
+                  <h3 class="ts-heading-sm text-sm">Gambar asli</h3>
+                  <span class="ts-meta-text">RGB spasial</span>
                 </div>
                 <div class="ts-stage-spatial flex h-72 items-center justify-center overflow-hidden">
-                  <div id="original-placeholder" class="ts-muted px-6 text-center text-sm">Belum ada gambar dipilih. Pilih file di atas untuk melihat preview gambar asli.</div>
-                  <img id="original-preview" alt="Preview gambar asli yang diunggah" width="512" height="288" class="hidden h-full w-full object-contain" />
+                  <div id="original-placeholder" class="ts-muted px-6 text-center text-sm">Pilih gambar untuk pratinjau</div>
+                  <img id="original-preview" alt="Pratinjau gambar asli yang diunggah" width="512" height="288" class="hidden h-full w-full object-contain" />
                 </div>
               </div>
 
               <div class="ts-card p-5">
                 <div class="mb-3 flex items-center justify-between gap-2">
                   <h3 class="ts-heading-sm text-sm">Spektrum 2D FFT &amp; radial power</h3>
-                  <span class="ts-label">Domain frekuensi (128x128)</span>
+                  <span class="ts-meta-text">Frekuensi 128x128</span>
                 </div>
                 <div class="ts-stage-fft flex h-72 items-center justify-center overflow-hidden">
-                  <div id="fft-placeholder" class="px-6 text-center text-sm text-neutral-400">Visualisasi spektrum frekuensi 2D FFT akan muncul di sini setelah proses analisis selesai.</div>
+                  <div id="fft-placeholder" class="px-6 text-center text-sm text-neutral-400">Spektrum 2D FFT tampil setelah analisis</div>
                   <button id="fft-zoom-trigger" type="button" class="group hidden h-full w-full overflow-hidden p-1" aria-label="Perbesar visualisasi spektrum 2D FFT">
                     <img id="fft-preview" alt="Visualisasi spektrum 2D FFT dan profil radial gambar" width="640" height="300" class="ts-zoom-img h-full w-full object-contain" />
                   </button>
@@ -208,59 +189,59 @@
                 <div class="ts-card p-6 xl:col-span-5">
                   <div class="flex items-start justify-between gap-3">
                     <div>
-                      <p class="ts-label">HASIL KLASIFIKASI SVM</p>
-                      <p id="res-prediction-label" class="ts-title mt-1.5 text-3xl">-</p>
+                      <p class="ts-label">Hasil klasifikasi</p>
+                      <p id="res-prediction-label" class="ts-title mt-1.5 text-2xl">-</p>
                     </div>
                     <span id="res-prediction-badge" class="ts-badge--real">-</span>
                   </div>
                   <div class="mt-5">
                     <div class="flex items-baseline justify-between text-sm">
-                      <span class="ts-ink-soft font-medium">Tingkat keyakinan (Confidence)</span>
-                      <span id="res-confidence-text" class="ts-ink font-mono text-lg font-semibold tabular-nums">0%</span>
+                      <span class="ts-ink-soft">Keyakinan</span>
+                      <span id="res-confidence-text" class="ts-ink font-mono text-base font-medium tabular-nums">0%</span>
                     </div>
-                    <div class="ts-meter-track mt-2 h-2.5 w-full overflow-hidden">
-                      <div id="res-confidence-bar" class="h-full transition-all duration-300" style="width: 0%"></div>
+                    <div class="ts-meter-track mt-2 h-2 w-full overflow-hidden">
+                      <div id="res-confidence-bar" class="ts-progress-fill" style="transform: scaleX(0)"></div>
                     </div>
                     <div id="res-probabilities" class="mt-3 flex flex-wrap gap-2 font-mono text-xs"></div>
                   </div>
-                  <dl class="ts-card-header mt-5 grid grid-cols-2 gap-3 border-t border-b-0 pt-4 text-xs">
-                    <div><dt class="ts-muted">Waktu pemrosesan</dt><dd id="res-time" class="ts-ink mt-0.5 font-mono font-semibold tabular-nums">-</dd></div>
-                    <div><dt class="ts-muted">ID riwayat browser</dt><dd id="res-record-id" class="ts-ink mt-0.5 font-mono font-semibold tabular-nums">-</dd></div>
+                  <dl class="ts-card-header mt-5 grid grid-cols-2 gap-4 border-t border-b-0 pt-4 text-xs">
+                    <div><dt class="ts-muted">Waktu proses</dt><dd id="res-time" class="ts-ink mt-1 font-mono font-medium tabular-nums">-</dd></div>
+                    <div><dt class="ts-muted">ID riwayat</dt><dd id="res-record-id" class="ts-ink mt-1 font-mono font-medium tabular-nums">-</dd></div>
                   </dl>
                 </div>
 
                 <div class="ts-card p-6 xl:col-span-7">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p class="ts-label">FUNGSI KEPUTUSAN HYPERPLANE</p>
-                      <h3 id="res-hyperplane-formula" class="ts-ink mt-1 font-mono text-sm font-semibold sm:text-base">f(x) = sum(alpha_i y_i K_rbf(x_i, x)) + b</h3>
+                      <p class="ts-label">Fungsi keputusan hyperplane</p>
+                      <h3 id="res-hyperplane-formula" class="ts-ink mt-1 font-mono text-sm font-medium">f(x) = sum(alpha_i y_i K_rbf(x_i, x)) + b</h3>
                     </div>
-                    <span id="res-decision-score" class="ts-score-badge px-3.5 py-1.5 font-mono text-lg font-semibold tabular-nums">0.0000</span>
+                    <span id="res-decision-score" class="ts-score-badge px-3 py-1 font-mono text-base font-medium tabular-nums">0.0000</span>
                   </div>
                   <p id="res-hyperplane-explanation" class="ts-ink-soft mt-3 text-sm leading-relaxed"></p>
                   <div class="ts-surface-sub mt-5 p-4">
                     <div class="ts-muted mb-2 flex items-center justify-between font-mono text-xs">
                       <span id="axis-neg-label">f(x) &lt; 0</span>
-                      <span class="ts-ink font-semibold">Hyperplane (0)</span>
+                      <span class="ts-ink font-medium">Hyperplane (0)</span>
                       <span id="axis-pos-label">f(x) &gt; 0</span>
                     </div>
                     <div class="ts-meter-track relative h-8">
-                      <div class="ts-meter-margin absolute inset-y-0 left-1/3 right-1/3" title="Zona Margin [-1, +1]"></div>
+                      <div class="ts-meter-margin absolute inset-y-0 left-1/3 right-1/3" title="Zona margin [-1, +1]"></div>
                       <div class="ts-meter-zero absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2"></div>
-                      <div id="hyperplane-marker" class="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white" style="left: 50%;"></div>
+                      <div id="hyperplane-marker" class="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white" style="left: 50%;"></div>
                     </div>
-                    <div class="ts-muted mt-2 flex items-center justify-between font-mono text-[11px]">
-                      <span>-3.0</span><span>Margin (-1)</span><span>0.0</span><span>Margin (+1)</span><span>+3.0</span>
+                    <div class="ts-muted mt-2 flex items-center justify-between font-mono text-xs">
+                      <span>-3.0</span><span>Margin -1</span><span>0.0</span><span>Margin +1</span><span>+3.0</span>
                     </div>
-                    <p id="res-margin-note" class="ts-ink-soft mt-2.5 text-xs font-medium"></p>
+                    <p id="res-margin-note" class="ts-ink-soft mt-3 text-xs"></p>
                   </div>
                 </div>
               </div>
 
               <details class="ts-card">
-                <summary class="flex items-center justify-between px-6 py-4 text-sm font-medium">
-                  <span class="ts-heading-sm">Inspeksi vektor fitur numerik input x (16 fitur: FFT, Laplacian, BGR, HSV)</span>
-                  <span class="ts-accent-text font-mono text-xs font-medium">Buka / tutup</span>
+                <summary class="flex items-center justify-between px-6 py-4 text-sm">
+                  <span class="ts-heading-sm">Vektor fitur input x (16 fitur numerik)</span>
+                  <svg class="ts-muted h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
                 </summary>
                 <div class="ts-card-header border-t border-b-0 p-5">
                   <div id="res-features-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
@@ -270,45 +251,45 @@
           </section>
 
           <!-- MENU 2: HISTORY -->
-          <section id="panel-history" class="tab-panel hidden space-y-6" aria-label="Riwayat Deteksi">
+          <section id="panel-history" class="tab-panel hidden space-y-6" aria-label="Riwayat deteksi">
             <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              <div class="ts-card p-5"><p class="ts-label">Total pemindaian</p><p id="hist-stat-total" class="ts-ink mt-1.5 font-mono text-2xl font-semibold tabular-nums">0</p></div>
-              <div class="ts-card p-5"><p class="ts-label ts-ai-text">AI-Generated</p><p id="hist-stat-ai" class="ts-ai-text mt-1.5 font-mono text-2xl font-semibold tabular-nums">0</p></div>
-              <div class="ts-card p-5"><p class="ts-label ts-real-text">Real (Asli)</p><p id="hist-stat-real" class="ts-real-text mt-1.5 font-mono text-2xl font-semibold tabular-nums">0</p></div>
-              <div class="ts-card p-5"><p class="ts-label">Rata-rata waktu</p><p id="hist-stat-time" class="ts-ink mt-1.5 font-mono text-2xl font-semibold tabular-nums">0 ms</p></div>
+              <div class="ts-card p-5"><p class="ts-label">Total pemindaian</p><p id="hist-stat-total" class="ts-figure ts-ink mt-2 text-3xl">0</p></div>
+              <div class="ts-card p-5"><p class="ts-label">AI-Generated</p><p id="hist-stat-ai" class="ts-figure ts-ai-text mt-2 text-3xl">0</p></div>
+              <div class="ts-card p-5"><p class="ts-label">Real</p><p id="hist-stat-real" class="ts-figure ts-real-text mt-2 text-3xl">0</p></div>
+              <div class="ts-card p-5"><p class="ts-label">Rata-rata waktu</p><p id="hist-stat-time" class="ts-figure ts-ink mt-2 text-3xl">0 ms</p></div>
             </div>
 
             <div class="ts-card overflow-hidden">
               <div class="ts-card-header flex flex-wrap items-center justify-between gap-3 p-5">
                 <div class="flex flex-wrap items-center gap-3">
-                  <label for="history-filter" class="ts-ink-soft text-sm font-medium">Filter kategori:</label>
-                  <select id="history-filter" class="ts-input px-3 py-1.5 font-medium">
-                    <option value="all">Semua kategori</option>
+                  <label for="history-filter" class="ts-muted text-sm">Kategori</label>
+                  <select id="history-filter" class="ts-input px-3 py-1.5">
+                    <option value="all">Semua</option>
                     <option value="AI-Generated">AI-Generated</option>
                     <option value="Real">Real</option>
                   </select>
-                  <label for="history-search" class="sr-only">Cari nama file</label>
-                  <input id="history-search" type="search" placeholder="Cari nama file..." class="ts-input w-56 px-3 py-1.5" />
+                  <label for="history-search" class="sr-only">Cari file</label>
+                  <input id="history-search" type="search" placeholder="Cari file" class="ts-input w-56 px-3 py-1.5" />
                 </div>
-                <button id="history-clear-btn" type="button" class="ts-btn ts-btn--danger ts-btn--sm">Bersihkan semua</button>
+                <button id="history-clear-btn" type="button" class="ts-btn ts-btn--danger ts-btn--sm">Hapus semua</button>
               </div>
 
               <div id="history-empty" class="hidden p-10 text-center">
-                <p class="ts-ink text-sm font-medium">Belum ada riwayat deteksi di sesi browser ini.</p>
-                <p class="ts-muted mt-1 text-xs">Unggah gambar pada Menu 1 untuk menyimpan hasil secara otomatis ke LocalStorage browser (atau jalankan server FastAPI lokal untuk SQLite).</p>
+                <p class="ts-ink text-sm font-medium">Belum ada riwayat pemindaian</p>
+                <p class="ts-muted mt-1 text-xs">Hasil uji gambar pada menu Pemindai tersimpan otomatis di browser ini</p>
               </div>
 
               <div id="history-table-wrap" class="overflow-x-auto">
                 <table class="w-full min-w-[760px] border-collapse text-left text-sm">
                   <thead>
-                    <tr class="ts-table-head font-mono text-xs font-medium">
-                      <th scope="col" class="px-5 py-3.5">Thumbnail</th>
-                      <th scope="col" class="px-4 py-3.5">Nama file</th>
-                      <th scope="col" class="px-4 py-3.5">Prediksi</th>
-                      <th scope="col" class="px-4 py-3.5">Confidence</th>
-                      <th scope="col" class="px-4 py-3.5">Skor f(x)</th>
-                      <th scope="col" class="px-4 py-3.5">Waktu (UTC)</th>
-                      <th scope="col" class="px-5 py-3.5 text-right">Aksi</th>
+                    <tr class="ts-table-head font-mono text-xs">
+                      <th scope="col" class="px-5 py-3 font-normal">Pratinjau</th>
+                      <th scope="col" class="px-4 py-3 font-normal">Nama file</th>
+                      <th scope="col" class="px-4 py-3 font-normal">Prediksi</th>
+                      <th scope="col" class="px-4 py-3 font-normal">Keyakinan</th>
+                      <th scope="col" class="px-4 py-3 font-normal">Skor f(x)</th>
+                      <th scope="col" class="px-4 py-3 font-normal">Waktu (UTC)</th>
+                      <th scope="col" class="px-5 py-3 text-right font-normal">Aksi</th>
                     </tr>
                   </thead>
                   <tbody id="history-tbody" class="ts-table-body"></tbody>
@@ -318,63 +299,63 @@
           </section>
 
           <!-- MENU 3: EVALUATION -->
-          <section id="panel-evaluation" class="tab-panel hidden space-y-6" aria-label="Evaluasi dan Eksperimen SVM">
-            <div id="eval-loading" class="ts-card ts-muted p-8 text-center text-sm">Memuat metrik evaluasi Kaggle...</div>
+          <section id="panel-evaluation" class="tab-panel hidden space-y-6" aria-label="Evaluasi dan eksperimen SVM">
+            <div id="eval-loading" class="ts-card ts-muted p-8 text-center text-sm">Memuat metrik evaluasi</div>
             <div id="eval-empty" class="ts-alert ts-alert--warning hidden p-6">
-              <h2 class="text-base font-semibold">Data evaluasi tidak dapat dimuat</h2>
+              <h2 class="text-base font-medium">Data evaluasi tidak dapat dimuat</h2>
               <p id="eval-empty-msg" class="mt-1.5 text-sm"></p>
             </div>
 
             <div id="eval-content" class="hidden space-y-6">
               <div class="ts-card flex flex-wrap items-center justify-between gap-4 px-6 py-4">
                 <div>
-                  <p class="ts-label">RINGKASAN EKSPERIMEN AKTIF</p>
-                  <p id="eval-context-title" class="ts-heading-sm mt-0.5 text-base">-</p>
+                  <p class="ts-label">Dataset eksperimen</p>
+                  <p id="eval-context-title" class="ts-heading-sm mt-1 text-base">-</p>
                 </div>
-                <div id="eval-context-meta" class="flex flex-wrap gap-2"></div>
+                <div id="eval-context-meta" class="flex flex-wrap gap-3"></div>
               </div>
 
               <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <div class="ts-card p-5"><p class="ts-label">Test Accuracy</p><p id="metric-accuracy" class="ts-accent-text mt-2 font-mono text-3xl font-semibold tabular-nums">-</p><p class="ts-muted mt-1.5 text-xs">(TP + TN) / Total uji</p></div>
-                <div class="ts-card p-5"><p class="ts-label">Precision (Weighted)</p><p id="metric-precision" class="ts-ink mt-2 font-mono text-3xl font-semibold tabular-nums">-</p><p class="ts-muted mt-1.5 text-xs">Ketepatan prediksi kelas</p></div>
-                <div class="ts-card p-5"><p class="ts-label">Recall (Weighted)</p><p id="metric-recall" class="ts-ink mt-2 font-mono text-3xl font-semibold tabular-nums">-</p><p class="ts-muted mt-1.5 text-xs">Sensitivitas deteksi kelas</p></div>
-                <div class="ts-card p-5"><p class="ts-label">F1-Score (Weighted)</p><p id="metric-f1" class="ts-ink mt-2 font-mono text-3xl font-semibold tabular-nums">-</p><p class="ts-muted mt-1.5 text-xs">Harmonic mean P &amp; R</p></div>
+                <div class="ts-card p-5"><p class="ts-label">Test Accuracy</p><p id="metric-accuracy" class="ts-figure ts-accent-text mt-2 text-3xl">-</p><p class="ts-muted mt-2 text-xs">800 sampel uji 80:20</p></div>
+                <div class="ts-card p-5"><p class="ts-label">Precision (Weighted)</p><p id="metric-precision" class="ts-figure ts-ink mt-2 text-3xl">-</p><p class="ts-muted mt-2 text-xs">Ketepatan prediksi kelas</p></div>
+                <div class="ts-card p-5"><p class="ts-label">Recall (Weighted)</p><p id="metric-recall" class="ts-figure ts-ink mt-2 text-3xl">-</p><p class="ts-muted mt-2 text-xs">Sensitivitas deteksi kelas</p></div>
+                <div class="ts-card p-5"><p class="ts-label">F1-Score (Weighted)</p><p id="metric-f1" class="ts-figure ts-ink mt-2 text-3xl">-</p><p class="ts-muted mt-2 text-xs">Harmonic mean P &amp; R</p></div>
               </div>
 
               <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-                <div class="ts-card--accent-field p-5"><p class="ts-accent-kicker font-mono text-xs font-medium">Kernel terbaik (GridSearchCV)</p><p id="metric-kernel" class="mt-2 font-mono text-2xl font-bold uppercase">-</p><p id="metric-cv-score" class="ts-accent-sub mt-1.5 font-mono text-xs">-</p></div>
-                <div class="ts-card p-5"><p class="ts-label">Parameter C (Soft Margin)</p><p id="metric-c" class="ts-ink mt-2 font-mono text-2xl font-semibold tabular-nums">-</p><p class="ts-muted mt-1.5 text-xs">Kompromi margin vs penalti error</p></div>
-                <div class="ts-card p-5"><p class="ts-label">Gamma &amp; Degree</p><p id="metric-gamma" class="ts-ink mt-2 font-mono text-2xl font-semibold">-</p><p id="metric-degree" class="ts-muted mt-1.5 text-xs">-</p></div>
-                <div class="ts-card p-5"><p class="ts-label">Jumlah Support Vectors</p><p id="metric-sv-total" class="ts-ink mt-2 font-mono text-2xl font-semibold tabular-nums">-</p><p id="metric-sv-detail" class="ts-muted mt-1.5 font-mono text-xs">-</p></div>
+                <div class="ts-card p-5"><p class="ts-label">Kernel terbaik</p><p id="metric-kernel" class="ts-figure ts-accent-text mt-2 text-2xl">-</p><p id="metric-cv-score" class="ts-muted mt-2 font-mono text-xs">-</p></div>
+                <div class="ts-card p-5"><p class="ts-label">Parameter C (Soft Margin)</p><p id="metric-c" class="ts-figure ts-ink mt-2 text-2xl">-</p><p class="ts-muted mt-2 text-xs">Penalti error vs lebar margin</p></div>
+                <div class="ts-card p-5"><p class="ts-label">Gamma &amp; degree</p><p id="metric-gamma" class="ts-figure ts-ink mt-2 text-2xl">-</p><p id="metric-degree" class="ts-muted mt-2 text-xs">-</p></div>
+                <div class="ts-card p-5"><p class="ts-label">Support vectors</p><p id="metric-sv-total" class="ts-figure ts-ink mt-2 text-2xl">-</p><p id="metric-sv-detail" class="ts-muted mt-2 font-mono text-xs">-</p></div>
               </div>
 
               <div class="ts-card overflow-hidden">
                 <div class="ts-card-header flex flex-wrap items-center justify-between gap-3 px-6 py-4">
                   <div>
-                    <h2 class="ts-heading-sm text-base">Perbandingan 3 skenario train-test split x 4 kernel SVM</h2>
-                    <p class="ts-muted mt-0.5 text-xs">Seluruh skenario menerapkan StandardScaler setelah pemisahan data (bebas data leakage).</p>
+                    <h2 class="ts-heading-sm text-base">Perbandingan 3 skenario split x 4 kernel SVM</h2>
+                    <p class="ts-muted mt-1 text-xs">StandardScaler di-fit khusus pada data latih di tiap skenario</p>
                   </div>
                   <div class="flex items-center gap-2">
-                    <label for="eval-scenario-filter" class="ts-muted text-xs font-medium">Skenario:</label>
-                    <select id="eval-scenario-filter" class="ts-input !min-h-[36px] px-3 py-1 text-xs font-medium">
-                      <option value="all">Semua skenario (12 uji)</option>
-                      <option value="80%:20%">Skenario 1 (80%:20%)</option>
-                      <option value="70%:30%">Skenario 2 (70%:30%)</option>
-                      <option value="60%:40%">Skenario 3 (60%:40%)</option>
+                    <label for="eval-scenario-filter" class="ts-muted text-xs">Skenario</label>
+                    <select id="eval-scenario-filter" class="ts-input px-3 py-1 text-xs">
+                      <option value="all">Semua (12 uji)</option>
+                      <option value="80%:20%">80%:20%</option>
+                      <option value="70%:30%">70%:30%</option>
+                      <option value="60%:40%">60%:40%</option>
                     </select>
                   </div>
                 </div>
                 <div class="overflow-x-auto">
                   <table class="w-full min-w-[640px] border-collapse text-left text-sm">
                     <thead>
-                      <tr class="ts-table-head font-mono text-xs font-medium">
-                        <th scope="col" class="px-6 py-3">Skenario split</th>
-                        <th scope="col" class="px-4 py-3">Kernel SVM</th>
-                        <th scope="col" class="px-4 py-3">Akurasi</th>
-                        <th scope="col" class="px-4 py-3">Precision</th>
-                        <th scope="col" class="px-4 py-3">Recall</th>
-                        <th scope="col" class="px-4 py-3">F1-Score</th>
-                        <th scope="col" class="px-6 py-3 text-right">Support Vectors</th>
+                      <tr class="ts-table-head font-mono text-xs">
+                        <th scope="col" class="px-6 py-3 font-normal">Skenario split</th>
+                        <th scope="col" class="px-4 py-3 font-normal">Kernel</th>
+                        <th scope="col" class="px-4 py-3 font-normal">Akurasi</th>
+                        <th scope="col" class="px-4 py-3 font-normal">Precision</th>
+                        <th scope="col" class="px-4 py-3 font-normal">Recall</th>
+                        <th scope="col" class="px-4 py-3 font-normal">F1-Score</th>
+                        <th scope="col" class="px-6 py-3 text-right font-normal">Support vectors</th>
                       </tr>
                     </thead>
                     <tbody id="eval-experiment-tbody" class="ts-table-body"></tbody>
@@ -384,29 +365,28 @@
 
               <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
                 <article class="ts-card ts-card--interactive flex flex-col p-5">
-                  <div class="mb-3 flex items-center justify-between gap-2"><h3 class="ts-heading-sm text-sm">Confusion Matrix</h3><span class="ts-label">confusion_matrix.png</span></div>
-                  <div id="plot-slot-cm" class="ts-plot-frame flex min-h-[240px] flex-1 items-center justify-center overflow-hidden p-2"></div>
+                  <div class="mb-3 flex items-baseline justify-between gap-2"><h3 class="ts-heading-sm truncate text-sm">Confusion matrix</h3><span class="ts-meta-text shrink-0">confusion_matrix.png</span></div>
+                  <div id="plot-slot-cm" class="ts-plot-frame flex h-64 items-center justify-center overflow-hidden p-3"></div>
                 </article>
                 <article class="ts-card ts-card--interactive flex flex-col p-5">
-                  <div class="mb-3 flex items-center justify-between gap-2"><h3 class="ts-heading-sm text-sm">Perbandingan 4 Kernel</h3><span class="ts-label">kernel_comparison.png</span></div>
-                  <div id="plot-slot-kernel" class="ts-plot-frame flex min-h-[240px] flex-1 items-center justify-center overflow-hidden p-2"></div>
+                  <div class="mb-3 flex items-baseline justify-between gap-2"><h3 class="ts-heading-sm truncate text-sm">4 kernel SVM</h3><span class="ts-meta-text shrink-0">kernel_comparison.png</span></div>
+                  <div id="plot-slot-kernel" class="ts-plot-frame flex h-64 items-center justify-center overflow-hidden p-3"></div>
                 </article>
                 <article class="ts-card ts-card--interactive flex flex-col p-5">
-                  <div class="mb-3 flex items-center justify-between gap-2"><h3 class="ts-heading-sm text-sm">Pengaruh Parameter C</h3><span class="ts-label">c_tuning.png</span></div>
-                  <div id="plot-slot-c" class="ts-plot-frame flex min-h-[240px] flex-1 items-center justify-center overflow-hidden p-2"></div>
+                  <div class="mb-3 flex items-baseline justify-between gap-2"><h3 class="ts-heading-sm truncate text-sm">Tuning parameter C</h3><span class="ts-meta-text shrink-0">c_tuning.png</span></div>
+                  <div id="plot-slot-c" class="ts-plot-frame flex h-64 items-center justify-center overflow-hidden p-3"></div>
                 </article>
               </div>
             </div>
           </section>
 
           <!-- MENU 4: WORKFLOW -->
-          <section id="panel-workflow" class="tab-panel hidden space-y-6" aria-label="Alur Pemodelan SVM Interaktif">
+          <section id="panel-workflow" class="tab-panel hidden space-y-6" aria-label="Alur pemodelan SVM">
             <div class="ts-card p-6">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p class="ts-label">PIPELINES SCIKIT-LEARN</p>
-                  <h2 class="ts-heading-sm mt-1 text-lg">Diagram interaktif 7 langkah pemodelan SVM</h2>
-                  <p class="ts-muted mt-1 text-sm">Klik setiap tahapan untuk menjelaskan konsep perkuliahan beserta implementasinya pada proyek ini.</p>
+                  <h2 class="ts-heading-sm text-base">Alur 7 tahap pemodelan SVM</h2>
+                  <p class="ts-muted mt-1 text-sm">Pipeline Scikit-Learn dari sampling dataset hingga evaluasi model</p>
                 </div>
                 <div class="flex items-center gap-2">
                   <button id="wf-prev-btn" type="button" class="ts-btn ts-btn--secondary ts-btn--sm">Sebelumnya</button>
@@ -414,30 +394,30 @@
                 </div>
               </div>
 
-              <div id="workflow-steps-bar" class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-7" role="tablist" aria-label="Tahapan Pemodelan SVM"></div>
+              <div id="workflow-steps-bar" class="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-7" role="tablist" aria-label="Tahapan pemodelan SVM"></div>
 
               <div id="workflow-detail-card" role="tabpanel" aria-labelledby="wf-tab-0" class="ts-surface-sub mt-6 p-6">
                 <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
                   <div class="space-y-4 lg:col-span-7">
                     <div class="flex flex-wrap items-center gap-3">
-                      <span id="wf-step-badge" class="ts-pill ts-pill--accent font-semibold">LANGKAH 1</span>
-                      <span id="wf-slide-ref" class="ts-label"></span>
+                      <span id="wf-step-badge" class="ts-accent-text font-mono text-xs font-medium">Tahap 1 dari 7</span>
+                      <span id="wf-slide-ref" class="ts-meta-text"></span>
                     </div>
-                    <h3 id="wf-step-title" class="ts-title text-xl"></h3>
+                    <h3 id="wf-step-title" class="ts-title text-lg"></h3>
                     <p id="wf-step-theory" class="ts-ink-soft text-sm leading-relaxed"></p>
                     <div class="ts-card p-4">
-                      <p class="ts-label">Penerapan pada proyek ini</p>
+                      <p class="ts-label">Penerapan pada proyek</p>
                       <p id="wf-step-impl" class="ts-ink-soft mt-1.5 text-sm leading-relaxed"></p>
                     </div>
                   </div>
                   <div class="space-y-4 lg:col-span-5">
                     <div class="ts-code-panel p-4">
-                      <p class="ts-code-kicker font-mono text-xs font-medium">Cuplikan kode / rumus</p>
-                      <pre id="wf-step-code" class="mt-2.5 whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-neutral-200"></pre>
+                      <p class="ts-meta-text">Kode / rumus</p>
+                      <pre id="wf-step-code" class="mt-3 whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-neutral-200"></pre>
                     </div>
-                    <div class="ts-alert ts-alert--info p-4">
-                      <p class="font-mono text-xs font-semibold">Status &amp; data aktual model</p>
-                      <p id="wf-step-live" class="mt-1 font-mono text-xs leading-relaxed"></p>
+                    <div class="ts-card p-4">
+                      <p class="ts-label">Data aktual model</p>
+                      <p id="wf-step-live" class="ts-ink mt-1.5 font-mono text-xs leading-relaxed tabular-nums"></p>
                     </div>
                   </div>
                 </div>
@@ -445,13 +425,13 @@
             </div>
 
             <div class="ts-card p-6">
-              <h3 class="ts-heading-sm text-base">Referensi cepat: 4 fungsi kernel SVM &amp; parameter kunci</h3>
-              <p class="ts-muted mt-1 text-sm">Kernel trick menghitung kemiripan di ruang fitur berdimensi tinggi tanpa membangun transformasi eksplisit.</p>
+              <h3 class="ts-heading-sm text-base">Referensi 4 fungsi kernel SVM</h3>
+              <p class="ts-muted mt-1 text-sm">Kernel trick menghitung kemiripan di ruang fitur berdimensi tinggi tanpa transformasi eksplisit</p>
               <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-                <div class="ts-surface-sub p-4"><p class="ts-k-linear font-mono text-xs font-semibold">01 / LINEAR</p><p class="ts-ink mt-1.5 font-mono text-sm font-medium">K(x, z) = x^T z</p><p class="ts-muted mt-2 text-xs leading-relaxed">Batas keputusan garis/bidang lurus. Pilihan baseline untuk pola yang mendekati linear. Parameter: C.</p></div>
-                <div class="ts-surface-sub p-4"><p class="ts-k-poly font-mono text-xs font-semibold">02 / POLYNOMIAL</p><p class="ts-ink mt-1.5 font-mono text-sm font-medium">K(x, z) = (gamma x^T z + r)^d</p><p class="ts-muted mt-2 text-xs leading-relaxed">Menangkap interaksi nonlinier polinomial. Parameter degree (d) tinggi lebih kompleks dan rentan overfit.</p></div>
-                <div class="ts-surface-sub p-4"><p class="ts-k-rbf font-mono text-xs font-semibold">03 / RBF / GAUSSIAN</p><p class="ts-ink mt-1.5 font-mono text-sm font-medium">K(x, z) = exp(-gamma ||x - z||^2)</p><p class="ts-muted mt-2 text-xs leading-relaxed">Fleksibel untuk pola nonlinier kompleks. Gamma kecil menghasilkan batas halus; gamma besar bersifat lokal.</p></div>
-                <div class="ts-surface-sub p-4"><p class="ts-k-sigmoid font-mono text-xs font-semibold">04 / SIGMOID</p><p class="ts-ink mt-1.5 font-mono text-sm font-medium">K(x, z) = tanh(gamma x^T z + r)</p><p class="ts-muted mt-2 text-xs leading-relaxed">Menyerupai fungsi aktivasi sigmoid neural network. Sensitif terhadap penyetelan gamma dan C.</p></div>
+                <div class="ts-surface-sub p-4"><p class="ts-label font-mono">01 · Linear</p><p class="ts-ink mt-2 font-mono text-sm">K(x, z) = xᵀz</p><p class="ts-muted mt-2 text-xs leading-relaxed">Batas keputusan bidang lurus sebagai baseline untuk pola linear. Parameter: C.</p></div>
+                <div class="ts-surface-sub p-4"><p class="ts-label font-mono">02 · Polynomial</p><p class="ts-ink mt-2 font-mono text-sm">K(x, z) = (γxᵀz + r)ᵈ</p><p class="ts-muted mt-2 text-xs leading-relaxed">Menangkap interaksi nonlinier polinomial. Degree tinggi lebih kompleks dan rentan overfit.</p></div>
+                <div class="ts-surface-sub p-4"><div class="flex items-center justify-between gap-2"><p class="ts-accent-text font-mono text-xs font-medium">03 · RBF</p><span class="ts-accent-text font-mono text-xs">Terpilih</span></div><p class="ts-ink mt-2 font-mono text-sm">K(x, z) = exp(−γ‖x − z‖²)</p><p class="ts-muted mt-2 text-xs leading-relaxed">Fleksibel untuk pola nonlinier kompleks. Gamma kecil memberi batas halus; gamma besar bersifat lokal.</p></div>
+                <div class="ts-surface-sub p-4"><p class="ts-label font-mono">04 · Sigmoid</p><p class="ts-ink mt-2 font-mono text-sm">K(x, z) = tanh(γxᵀz + r)</p><p class="ts-muted mt-2 text-xs leading-relaxed">Menyerupai aktivasi sigmoid neural network dan sensitif terhadap penyetelan gamma serta C.</p></div>
               </div>
             </div>
           </section>
@@ -464,7 +444,10 @@
     <div class="ts-modal-shell flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden">
       <div class="ts-card-header flex items-center justify-between px-6 py-4">
         <h3 id="modal-title" class="ts-heading-sm text-base">Pratinjau visualisasi</h3>
-        <button id="modal-close-btn" type="button" class="ts-btn ts-btn--secondary ts-btn--sm">Tutup (Esc)</button>
+        <button id="modal-close-btn" type="button" class="ts-btn ts-btn--secondary ts-btn--sm">
+          <span>Tutup</span>
+          <kbd class="ts-kbd">Esc</kbd>
+        </button>
       </div>
       <div id="modal-body" class="ts-modal-body overflow-y-auto p-6"></div>
     </div>

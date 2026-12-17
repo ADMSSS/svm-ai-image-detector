@@ -13,11 +13,13 @@ def test_html_and_js_dom_ids_and_hygiene() -> None:
     html = (PROJECT_ROOT / "templates" / "index.html").read_text(encoding="utf-8")
     js = (PROJECT_ROOT / "static" / "js" / "main.js").read_text(encoding="utf-8")
 
-    # Anti-XSS, copy hygiene, and taste-skill rules (no em dash, no innerHTML, no violet/lavender)
+    # Anti-XSS, copy hygiene, and unslop rules (no em dash, no innerHTML, no violet, no AI slop tells)
     assert "\u2014" not in html, "Em dash found in templates/index.html"
     assert "\u2014" not in js, "Em dash found in static/js/main.js"
     assert "innerHTML" not in js, "Avoid innerHTML in static/js/main.js; use safe DOM APIs"
-    assert "violet" not in html.lower(), "taste-skill forbids violet in templates/index.html"
+    assert "violet" not in html.lower(), "Avoid violet in templates/index.html"
+    for slop in ("transition-all", "font-extrabold", "text-[11px]", "AI DETECTED", "AUTHENTIC REAL", "STEP 01"):
+        assert slop not in html and slop not in js, f"Unslop regression '{slop}' found in templates/static"
     assert "Host Grotesk" in html and "taste-theme.css" in html
 
     # Every $('id') referenced in main.js must exist in index.html
@@ -42,7 +44,9 @@ def test_github_pages_docs_bundle_integrity() -> None:
     assert "\u2014" not in app_js
     assert "innerHTML" not in app_js
     assert "innerHTML" not in engine_js
-    assert "violet" not in html.lower(), "taste-skill forbids violet in docs/index.html"
+    assert "violet" not in html.lower(), "Avoid violet in docs/index.html"
+    for slop in ("transition-all", "font-extrabold", "text-[11px]", "AI DETECTED", "AUTHENTIC REAL", "STEP 01"):
+        assert slop not in html and slop not in app_js, f"Unslop regression '{slop}' found in docs"
     assert "Host Grotesk" in html and "taste-theme.css" in html
     assert (docs_dir / "css" / "taste-theme.css").is_file()
     assert (PROJECT_ROOT / "static" / "css" / "taste-theme.css").is_file()

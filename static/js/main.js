@@ -18,20 +18,20 @@
 
   const TAB_META = {
     scanner: {
-      title: "Deteksi Gambar AI vs. Real",
-      subtitle: "Unggah gambar untuk analisis spektrum 2D FFT dan klasifikasi hyperplane SVM.",
+      title: "Pemindai gambar AI vs. asli",
+      subtitle: "Analisis spektrum 2D FFT dan klasifikasi hyperplane SVM via FastAPI",
     },
     history: {
-      title: "Riwayat Deteksi (SQLite)",
-      subtitle: "Daftar seluruh gambar yang pernah dipindai lengkap dengan skor f(x) = w^T x + b.",
+      title: "Riwayat pemindaian",
+      subtitle: "Daftar gambar yang tersimpan di SQLite beserta skor f(x)",
     },
     evaluation: {
-      title: "Evaluasi & Eksperimen SVM",
-      subtitle: "Perbandingan 3 skenario split x 4 kernel, tuning C/Gamma/Degree, dan Support Vectors.",
+      title: "Evaluasi model SVM",
+      subtitle: "Perbandingan 3 rasio split, 4 kernel, tuning C, dan jumlah support vector",
     },
     workflow: {
-      title: "Alur Pemodelan SVM (7 Langkah)",
-      subtitle: "Diagram interaktif tahapan Scikit-Learn SVM sesuai materi perkuliahan.",
+      title: "Alur pemodelan SVM",
+      subtitle: "Tujuh tahap pipeline Scikit-Learn dari sampling dataset hingga evaluasi",
     },
   };
 
@@ -204,11 +204,11 @@
     const current = document.documentElement.getAttribute("data-grade") === "light" ? "light" : "dark";
     const labelEl = $("grade-toggle-label");
     if (labelEl) {
-      labelEl.textContent = current === "light" ? "Mode Gelap" : "Mode Terang";
+      labelEl.textContent = current === "light" ? "Mode gelap" : "Mode terang";
     }
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute("content", current === "light" ? "#f5f5f2" : "#0f0f0f");
+      themeMeta.setAttribute("content", current === "light" ? "#fafafa" : "#141415");
     }
   }
 
@@ -485,14 +485,14 @@
     const isAi = rec.prediction === "AI-Generated";
     $("res-prediction-label").textContent = rec.prediction;
     const badge = $("res-prediction-badge");
-    badge.textContent = isAi ? "AI DETECTED" : "AUTHENTIC REAL";
-    badge.className = isAi ? "ts-badge--ai uppercase" : "ts-badge--real uppercase";
+    badge.textContent = isAi ? "Citra sintetis" : "Citra asli";
+    badge.className = isAi ? "ts-badge--ai" : "ts-badge--real";
 
     const conf = Number(rec.confidence);
     $("res-confidence-text").textContent = `${conf.toFixed(2)}%`;
     const bar = $("res-confidence-bar");
-    bar.style.width = `${Math.max(2, Math.min(100, conf))}%`;
-    bar.className = "h-full transition-all duration-300";
+    bar.style.transform = `scaleX(${Math.max(0.02, Math.min(1, conf / 100))})`;
+    bar.className = "ts-progress-fill";
     bar.style.backgroundColor = isAi ? "var(--st-ai-solid)" : "var(--st-real-solid)";
 
     const probWrap = $("res-probabilities");
@@ -536,25 +536,25 @@
     const pctPos = Math.max(2, Math.min(98, 50 + (clamped / 3.0) * 50));
     const marker = $("hyperplane-marker");
     marker.style.left = `${pctPos}%`;
-    marker.className = "absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white";
+    marker.className = "absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white";
     marker.style.backgroundColor = isAi ? "var(--st-ai-solid)" : "var(--st-real-solid)";
 
     $("res-margin-note").textContent =
       hp.margin_zone === "inside_margin"
-        ? `Posisi: Di dalam zona Soft Margin (|f(x)| = ${hp.distance_abs} < 1.0). Sampel dekat dengan batas keputusan sehingga kepastian lebih moderat.`
-        : `Posisi: Di luar batas margin (|f(x)| = ${hp.distance_abs} >= 1.0). Sampel terpisah tegas dari hyperplane.`;
+        ? `Di dalam zona soft margin (|f(x)| = ${hp.distance_abs} < 1.0), dekat batas keputusan`
+        : `Di luar zona margin (|f(x)| = ${hp.distance_abs} >= 1.0), terpisah jelas dari hyperplane`;
 
     // 16 Features Grid
     const featGrid = $("res-features-grid");
     featGrid.replaceChildren();
     Object.entries(payload.features || {}).forEach(([name, val]) => {
       const cell = document.createElement("div");
-      cell.className = "ts-feature-cell p-2.5";
+      cell.className = "ts-feature-cell p-3";
       const kEl = document.createElement("p");
-      kEl.className = "ts-muted truncate font-mono text-[11px] font-medium";
+      kEl.className = "ts-muted font-mono text-xs";
       kEl.textContent = name;
       const vEl = document.createElement("p");
-      vEl.className = "ts-ink mt-0.5 font-mono text-xs font-semibold tabular-nums";
+      vEl.className = "ts-ink mt-1 font-mono text-sm font-medium tabular-nums";
       vEl.textContent = Number(val).toFixed(3);
       cell.append(kEl, vEl);
       featGrid.appendChild(cell);
@@ -653,12 +653,12 @@
 
       // Confidence
       const tdConf = document.createElement("td");
-      tdConf.className = "ts-ink px-4 py-3 font-mono font-semibold tabular-nums";
+      tdConf.className = "ts-ink px-4 py-3 font-mono font-medium tabular-nums";
       tdConf.textContent = `${Number(item.confidence).toFixed(2)}%`;
 
       // Hyperplane Score
       const tdScore = document.createElement("td");
-      tdScore.className = "ts-ink-soft px-4 py-3 font-mono text-xs font-semibold tabular-nums";
+      tdScore.className = "ts-ink-soft px-4 py-3 font-mono text-xs tabular-nums";
       const scoreNum = Number(item.decision_score);
       tdScore.textContent = `${scoreNum >= 0 ? "+" : ""}${scoreNum.toFixed(4)}`;
 
@@ -669,7 +669,7 @@
       timeMain.className = "font-mono";
       timeMain.textContent = item.created_at;
       const timeSub = document.createElement("div");
-      timeSub.className = "ts-muted text-[11px]";
+      timeSub.className = "ts-muted font-mono text-xs";
       timeSub.textContent = `${Number(item.processing_time_ms).toFixed(1)} ms`;
       tdTime.append(timeMain, timeSub);
 
@@ -766,24 +766,24 @@
 
     if (data.model_ready && data.scaler_ready) {
       dot.className = "h-2 w-2 rounded-full";
-      dot.style.backgroundColor = "#dafa9c";
+      dot.style.backgroundColor = "var(--st-real-solid)";
       const bp = data.metrics && data.metrics.best_params ? data.metrics.best_params : null;
       statusText.textContent = bp
-        ? `Siap: SVC (${String(bp.kernel).toUpperCase()}, C=${bp.C})`
-        : "Siap: Model SVM Aktif";
+        ? `SVC ${String(bp.kernel).toUpperCase()} · C=${bp.C}`
+        : "Model SVM aktif";
       metaText.textContent = data.metrics
-        ? `Acc ${formatPct(data.metrics.accuracy)} | SV: ${data.metrics.total_support_vectors}`
-        : "models/svm_model.joblib";
+        ? `Acc ${formatPct(data.metrics.accuracy)} · ${data.metrics.total_support_vectors} SV`
+        : "svm_model.joblib";
 
       const mode = data.metrics ? data.metrics.training_mode : null;
       if (mode) {
-        headerPill.textContent = mode === "kaggle" ? "MODE: KAGGLE DATASET" : "MODE: LOCAL DEMO";
+        headerPill.textContent = mode === "kaggle" ? "Kaggle 15 GB · FastAPI" : "Demo lokal · FastAPI";
         headerPill.classList.remove("hidden");
       }
     } else {
       dot.className = "h-2 w-2 rounded-full";
-      dot.style.backgroundColor = "#fbbf24";
-      statusText.textContent = "Model Belum Dilatih";
+      dot.style.backgroundColor = "var(--st-warn-ink)";
+      statusText.textContent = "Model belum dilatih";
       metaText.textContent = "Jalankan train_local_demo.py";
       headerPill.classList.add("hidden");
     }
@@ -797,14 +797,14 @@
     metaWrap.replaceChildren();
     const ds = m.dataset_summary || {};
     const chips = [
-      `Sampel: ${ds.total_samples || "-"}`,
-      `Fitur: ${ds.num_features || 16}`,
-      `CV: ${m.cv_folds || 5}-Fold`,
+      `${ds.total_samples || "-"} sampel`,
+      `${ds.num_features || 16} fitur`,
+      `${m.cv_folds || 5}-fold CV`,
     ];
-    if (m.training_duration_sec) chips.push(`Durasi: ${m.training_duration_sec}s`);
+    if (m.training_duration_sec) chips.push(`${m.training_duration_sec}s`);
     chips.forEach((txt) => {
       const span = document.createElement("span");
-      span.className = "ts-chip";
+      span.className = "ts-meta-text";
       span.textContent = txt;
       metaWrap.appendChild(span);
     });
@@ -868,12 +868,12 @@
       const acc = Number(row["Akurasi"] || 0);
       const isTop = acc === maxAcc && maxAcc > 0;
       const tr = document.createElement("tr");
-      tr.className = isTop ? "ts-table-row--top font-semibold" : "ts-table-row";
+      tr.className = isTop ? "ts-table-row--top" : "ts-table-row";
 
       const cells = [
         { val: row["Skenario Split"] || "-", cls: "ts-ink-soft px-6 py-3" },
-        { val: row["Kernel SVM"] || "-", cls: "ts-ink px-4 py-3 font-mono font-semibold" },
-        { val: `${formatPct(acc)} (${formatDec(acc)})`, cls: `px-4 py-3 font-mono tabular-nums ${isTop ? "ts-accent-text font-semibold" : "ts-ink"}` },
+        { val: row["Kernel SVM"] || "-", cls: "ts-ink px-4 py-3 font-mono font-medium" },
+        { val: `${formatPct(acc)} (${formatDec(acc)})`, cls: `px-4 py-3 font-mono tabular-nums ${isTop ? "ts-accent-text font-medium" : "ts-ink"}` },
         { val: row["Precision"] !== undefined ? formatPct(row["Precision"]) : "-", cls: "ts-ink-soft px-4 py-3 font-mono tabular-nums" },
         { val: row["Recall"] !== undefined ? formatPct(row["Recall"]) : "-", cls: "ts-ink-soft px-4 py-3 font-mono tabular-nums" },
         { val: row["F1-Score"] !== undefined ? formatPct(row["F1-Score"]) : "-", cls: "ts-ink-soft px-4 py-3 font-mono tabular-nums" },
@@ -944,11 +944,11 @@
       });
 
       const numEl = document.createElement("span");
-      numEl.className = "font-mono text-xs font-bold";
-      numEl.textContent = `STEP 0${step.num}`;
+      numEl.className = "ts-wf-num ts-muted font-mono text-xs";
+      numEl.textContent = `0${step.num}`;
 
       const nameEl = document.createElement("span");
-      nameEl.className = "mt-1 text-xs font-bold leading-snug";
+      nameEl.className = "mt-1 text-xs font-medium leading-snug";
       nameEl.textContent = step.short;
 
       btn.append(numEl, nameEl);
@@ -972,7 +972,7 @@
     });
     $("workflow-detail-card").setAttribute("aria-labelledby", `wf-tab-${clampedIdx}`);
 
-    $("wf-step-badge").textContent = `LANGKAH ${step.num} DARI 7`;
+    $("wf-step-badge").textContent = `Tahap ${step.num} dari 7`;
     $("wf-slide-ref").textContent = step.slide;
     $("wf-step-title").textContent = step.title;
     $("wf-step-theory").textContent = step.theory;

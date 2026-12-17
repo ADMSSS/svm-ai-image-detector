@@ -351,8 +351,8 @@
     canvas.height = H;
     const ctx = canvas.getContext("2d");
 
-    // Dark lab background
-    ctx.fillStyle = "#0f172a";
+    // Neutral graphite lab background
+    ctx.fillStyle = "#0f0f10";
     ctx.fillRect(0, 0, W, H);
 
     // Compute min/max of magnitude
@@ -386,8 +386,8 @@
     const specS = 276;
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(specCanvas, specX, specY, specS, specS);
-    ctx.strokeStyle = "#334155";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(237,237,237,0.14)";
+    ctx.lineWidth = 1;
     ctx.strokeRect(specX, specY, specS, specS);
 
     // Colorbar
@@ -399,7 +399,7 @@
       ctx.fillRect(cbX, specY + y, cbW, 1);
     }
     ctx.strokeRect(cbX, specY, cbW, specS);
-    ctx.fillStyle = "#cbd5e1";
+    ctx.fillStyle = "#a1a1a6";
     ctx.font = "11px monospace";
     ctx.textAlign = "left";
     ctx.fillText(maxM.toFixed(1), cbX + cbW + 6, specY + 10);
@@ -407,8 +407,8 @@
     ctx.fillText(minM.toFixed(1), cbX + cbW + 6, specY + specS);
 
     // Left title
-    ctx.fillStyle = "#f8fafc";
-    ctx.font = "bold 14px system-ui, sans-serif";
+    ctx.fillStyle = "#ededed";
+    ctx.font = "500 13px system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("2D FFT Log-Magnitude", specX + specS / 2, 28);
 
@@ -417,9 +417,9 @@
     const rpY = 46;
     const rpW = 315;
     const rpH = 250;
-    ctx.fillStyle = "#1e293b";
+    ctx.fillStyle = "#19191b";
     ctx.fillRect(rpX, rpY, rpW, rpH);
-    ctx.strokeStyle = "#334155";
+    ctx.strokeStyle = "rgba(237,237,237,0.12)";
     ctx.strokeRect(rpX, rpY, rpW, rpH);
 
     let rMin = Infinity;
@@ -433,7 +433,7 @@
     const yHi = rMax + rPad;
 
     // Grid lines
-    ctx.strokeStyle = "rgba(148,163,184,0.22)";
+    ctx.strokeStyle = "rgba(237,237,237,0.09)";
     ctx.setLineDash([4, 4]);
     ctx.lineWidth = 1;
     for (let k = 1; k <= 4; k++) {
@@ -445,7 +445,7 @@
     }
     ctx.setLineDash([]);
 
-    // Filled curve
+    // Filled curve (single spectral teal accent)
     const pts = [];
     for (let i = 0; i < radialProfile.length; i++) {
       const px = rpX + (i / (radialProfile.length - 1)) * rpW;
@@ -457,22 +457,22 @@
     pts.forEach(([px, py]) => ctx.lineTo(px, py));
     ctx.lineTo(pts[pts.length - 1][0], rpY + rpH);
     ctx.closePath();
-    ctx.fillStyle = "rgba(56,189,248,0.18)";
+    ctx.fillStyle = "rgba(45,212,191,0.16)";
     ctx.fill();
 
     ctx.beginPath();
     pts.forEach(([px, py], i) => (i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)));
-    ctx.strokeStyle = "#38bdf8";
-    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = "#2dd4bf";
+    ctx.lineWidth = 2;
     ctx.stroke();
 
     // Right labels
-    ctx.fillStyle = "#f8fafc";
-    ctx.font = "bold 14px system-ui, sans-serif";
+    ctx.fillStyle = "#ededed";
+    ctx.font = "500 13px system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("Radial Power Spectrum", rpX + rpW / 2, 28);
 
-    ctx.fillStyle = "#cbd5e1";
+    ctx.fillStyle = "#a1a1a6";
     ctx.font = "11px system-ui, sans-serif";
     ctx.fillText("Frekuensi Spasial (0=Low, 1=High)", rpX + rpW / 2, rpY + rpH + 34);
     ctx.font = "10px monospace";

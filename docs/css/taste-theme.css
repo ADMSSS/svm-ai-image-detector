@@ -1,132 +1,122 @@
 /*
- * SVM AI Image Detector - Design System (taste-skill 2.5)
- * Deal: page=software | trade=ai | palette=soot-pale-lime | type=host (Host Grotesk + JetBrains Mono) | radius=sharp
- * Light projector grade toggled on click via html[data-grade="light"] (system.md)
- * Strictly zero violet/lavender, one hairline rule, one button family, motion.md micro-interactions.
+ * SVM Image Detector - Unslopped Design System
+ * Direction: Digital signal-processing laboratory instrument (calm, exact, technical)
+ * Ramp: Graphite neutral (#0f0f10 / #141415 / #19191b / #232325, 8% hairlines) + single spectral teal accent
+ * Light projector grade toggled on click via html[data-grade="light"]
+ * Motion: single curve cubic-bezier(0.22, 1, 0.36, 1), transform/opacity/color only, zero transition-all.
+ * Inspired by unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
  */
 
 :root {
   color-scheme: dark;
 
-  /* Dealt palette: soot-pale-lime (taste-skill library/palettes.json) */
-  --p-bg: #0f0f0f;
-  --p-sidebar: #0a0a0a;
-  --p-surface: #171717;
-  --p-surface-2: #202020;
-  --p-surface-hover: #252525;
-  --p-ink: #ffffff;
-  --p-ink-soft: #e5e5e5;
-  --p-muted: #9a9a9a;
-  --p-line: rgba(255, 255, 255, 0.12);
-  --p-line-strong: rgba(255, 255, 255, 0.24);
-  --p-grid-line: rgba(255, 255, 255, 0.032);
+  /* Quiet graphite neutral ramp (unslop tokens.md) */
+  --p-sidebar: #0f0f10;
+  --p-bg: #141415;
+  --p-surface: #19191b;
+  --p-surface-2: #232325;
+  --p-surface-hover: #29292c;
 
-  /* Single action accent (pale lime on soot: 16.8:1 contrast) */
-  --p-accent: #dafa9c;
-  --p-accent-hover: #c9ef84;
-  --p-accent-ink: #0f0f0f;
-  --p-accent-soft: rgba(218, 250, 156, 0.11);
-  --p-accent-border: rgba(218, 250, 156, 0.36);
+  /* Three text roles only */
+  --p-ink: #ededed;
+  --p-ink-soft: #a1a1a6;
+  --p-muted: #85858b;
 
-  /* Inverted figure field (soot-pale-lime official white field for Matplotlib charts) */
+  /* Quiet hairlines (primary ink at 8% / 14%) */
+  --p-line: rgba(237, 237, 237, 0.08);
+  --p-line-strong: rgba(237, 237, 237, 0.16);
+  --p-top-edge: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+  /* Primary CTA: calm off-white on dark (unslop section 2) */
+  --p-btn-primary-bg: #ededed;
+  --p-btn-primary-hover: #ffffff;
+  --p-btn-primary-ink: #0f0f10;
+
+  /* Single spectral accent used rarely (winning metric, focus ring, hyperplane signal) */
+  --p-accent: #2dd4bf;
+  --p-accent-soft: rgba(45, 212, 191, 0.1);
+  --p-accent-border: rgba(45, 212, 191, 0.28);
+
+  /* Paper frame for Matplotlib evaluation charts */
   --p-inv-bg: #ffffff;
-  --p-inv-ink: #0f0f0f;
-  --p-inv-line: rgba(15, 15, 15, 0.14);
+  --p-inv-ink: #171717;
+  --p-inv-line: rgba(23, 23, 23, 0.1);
 
-  /* Semantic ML class states (high contrast, zero violet) */
-  --st-ai-bg: rgba(239, 68, 68, 0.14);
-  --st-ai-border: rgba(248, 113, 113, 0.42);
-  --st-ai-ink: #fca5a5;
-  --st-ai-solid: #ef4444;
+  /* Semantic ML states toned into the ramp */
+  --st-ai-bg: rgba(229, 72, 77, 0.12);
+  --st-ai-border: rgba(229, 72, 77, 0.3);
+  --st-ai-ink: #f08c90;
+  --st-ai-solid: #e5484d;
 
-  --st-real-bg: rgba(20, 184, 166, 0.14);
-  --st-real-border: rgba(94, 234, 212, 0.42);
-  --st-real-ink: #99f6e4;
-  --st-real-solid: #14b8a6;
+  --st-real-bg: rgba(76, 195, 138, 0.12);
+  --st-real-border: rgba(76, 195, 138, 0.3);
+  --st-real-ink: #72d6a6;
+  --st-real-solid: #4cc38a;
 
-  --st-warn-bg: rgba(245, 158, 11, 0.14);
-  --st-warn-border: rgba(251, 191, 36, 0.48);
-  --st-warn-ink: #fde68a;
+  --st-warn-bg: rgba(234, 179, 8, 0.1);
+  --st-warn-border: rgba(234, 179, 8, 0.28);
+  --st-warn-ink: #e5c66b;
 
-  --st-info-bg: rgba(56, 189, 248, 0.12);
-  --st-info-border: rgba(56, 189, 248, 0.38);
-  --st-info-ink: #bae6fd;
-
-  /* Kernel reference badge inks (non-violet) */
-  --k-linear: #dafa9c;
-  --k-poly: #5eead4;
-  --k-rbf: #fbbf24;
-  --k-sigmoid: #7dd3fc;
-
-  /* Dealt typography: host (Host Grotesk + JetBrains Mono) */
+  /* Typography: Host Grotesk + JetBrains Mono (weights 400 & 500, tabular numerals) */
   --font-display: "Host Grotesk", system-ui, -apple-system, sans-serif;
   --font-text: "Host Grotesk", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-tracking: -0.035em;
 
-  /* Dealt radius scale: sharp (4 / 6 / 8) */
-  --r-sm: 4px;
-  --r-md: 6px;
-  --r-lg: 8px;
-  --r-btn: 6px;
+  /* Nested radius math (unslop tokens.md) */
+  --r-tag: 6px;
+  --r-control: 8px;
+  --r-card: 12px;
+  --r-panel: 16px;
 
-  /* Motion tokens (taste-skill motion.md) */
-  --m-in: 150ms;
-  --m-out: 120ms;
-  --m-press: 90ms;
-  --m-image: 600ms;
-  --m-image-out: 400ms;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Single easing curve & short durations */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --d-fast: 150ms;
+  --d-med: 220ms;
+  --d-enter: 360ms;
 }
 
-/* Click-only Light Grade for bright classroom projectors (soot-pale-lime paper field) */
+/* Click-only Light Grade for bright classroom projectors */
 html[data-grade="light"] {
   color-scheme: light;
 
-  --p-bg: #f5f5f2;
-  --p-sidebar: #0f0f0f;
+  --p-sidebar: #f4f4f5;
+  --p-bg: #fafafa;
   --p-surface: #ffffff;
-  --p-surface-2: #ecece8;
-  --p-surface-hover: #e5e5e0;
-  --p-ink: #0f0f0f;
-  --p-ink-soft: #272724;
-  --p-muted: #585852;
-  --p-line: rgba(15, 15, 15, 0.13);
-  --p-line-strong: rgba(15, 15, 15, 0.28);
-  --p-grid-line: rgba(15, 15, 15, 0.04);
+  --p-surface-2: #f4f4f5;
+  --p-surface-hover: #ebebee;
 
-  --p-accent: #0f0f0f;
-  --p-accent-hover: #262626;
-  --p-accent-ink: #dafa9c;
-  --p-accent-soft: rgba(15, 15, 15, 0.06);
-  --p-accent-border: rgba(15, 15, 15, 0.28);
+  --p-ink: #171717;
+  --p-ink-soft: #525252;
+  --p-muted: #737373;
+
+  --p-line: rgba(23, 23, 23, 0.09);
+  --p-line-strong: rgba(23, 23, 23, 0.18);
+  --p-top-edge: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  --p-btn-primary-bg: #171717;
+  --p-btn-primary-hover: #2b2b2b;
+  --p-btn-primary-ink: #ffffff;
+
+  --p-accent: #0f766e;
+  --p-accent-soft: rgba(15, 118, 110, 0.08);
+  --p-accent-border: rgba(15, 118, 110, 0.25);
 
   --st-ai-bg: #fef2f2;
-  --st-ai-border: #fca5a5;
-  --st-ai-ink: #991b1b;
-  --st-ai-solid: #b91c1c;
+  --st-ai-border: #f5c2c4;
+  --st-ai-ink: #b91c1c;
+  --st-ai-solid: #dc2626;
 
-  --st-real-bg: #f0fdfa;
-  --st-real-border: #5eead4;
-  --st-real-ink: #115e59;
-  --st-real-solid: #0f766e;
+  --st-real-bg: #f0fdf4;
+  --st-real-border: #bbf7d0;
+  --st-real-ink: #15803d;
+  --st-real-solid: #16a34a;
 
   --st-warn-bg: #fffbeb;
-  --st-warn-border: #fcd34d;
+  --st-warn-border: #f3d689;
   --st-warn-ink: #92400e;
-
-  --st-info-bg: #f0f9ff;
-  --st-info-border: #7dd3fc;
-  --st-info-ink: #075985;
-
-  --k-linear: #0f0f0f;
-  --k-poly: #0f766e;
-  --k-rbf: #b45309;
-  --k-sigmoid: #0369a1;
 }
 
-/* Base reset & accessibility */
+/* Base reset */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -136,6 +126,7 @@ html, body {
   background-color: var(--p-bg);
   color: var(--p-ink);
   font-family: var(--font-text);
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -150,36 +141,31 @@ summary,
 
 button:disabled {
   cursor: not-allowed;
-  opacity: 0.45;
+  opacity: 0.42;
 }
 
-/* Focus ring: instant, 2px action color, zero animation (motion.md) */
 :focus-visible {
   outline: 2px solid var(--p-accent);
   outline-offset: 2px;
   transition: none !important;
 }
 
-.hidden {
-  display: none !important;
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Skip link (system.md) */
+/* Skip link */
 .ts-skip-link {
   position: fixed;
   top: -100px;
   left: 16px;
   z-index: 100;
-  padding: 10px 16px;
-  border-radius: var(--r-btn);
-  background: var(--p-accent);
-  color: var(--p-accent-ink);
-  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--r-control);
+  background: var(--p-btn-primary-bg);
+  color: var(--p-btn-primary-ink);
   font-size: 0.875rem;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -187,85 +173,101 @@ button:disabled {
   top: 16px;
 }
 
-/* Subtle architectural coordinate grid ground (tech subject only) */
+/* Main workspace canvas: calm, pure neutral, zero decorative grid */
 .ts-lab-ground {
   background-color: var(--p-bg);
-  background-image:
-    linear-gradient(to right, var(--p-grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--p-grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
 }
 
-/* Sidebar (always soot-black architectural rail, crisp 1px edge) */
+/* Sidebar: 256px desktop rail on deepest neutral surface */
+aside#app-sidebar.ts-sidebar,
 .ts-sidebar {
   background-color: var(--p-sidebar);
-  color: #f5f5f5;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--p-ink);
+  border-right: 1px solid var(--p-line);
 }
 
 .ts-sidebar-divider {
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-.ts-sidebar-brand-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: #dafa9c;
+  border-color: var(--p-line);
 }
 
 .ts-sidebar-brand-title {
   font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: var(--display-tracking);
-  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--p-ink);
 }
 
 .ts-sidebar-desc {
-  color: #9a9a9a;
+  color: var(--p-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.ts-sidebar-section-label {
+  color: var(--p-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1rem;
 }
 
 .ts-sidebar-status-box {
-  border-radius: var(--r-md);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--r-control);
+  border: 1px solid var(--p-line);
+  background-color: var(--p-surface);
 }
 
+/* Navigation rows: 36px height, quiet raised active step with subtle top edge */
 .nav-tab {
-  border-radius: var(--r-btn);
+  min-height: 36px;
+  border-radius: var(--r-control);
   border: 1px solid transparent;
-  transition: background-color var(--m-in) var(--ease), color var(--m-in) var(--ease), border-color var(--m-in) var(--ease);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  transition: background-color var(--d-fast) var(--ease), color var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease);
+}
+
+.nav-tab svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--p-muted);
+  transition: color var(--d-fast) var(--ease);
 }
 
 .nav-item-active {
-  background-color: #dafa9c;
-  color: #0f0f0f;
-  border-color: #dafa9c;
+  background-color: var(--p-surface-2);
+  color: var(--p-ink);
+  border-color: var(--p-line-strong);
+  box-shadow: var(--p-top-edge);
+  font-weight: 500;
 }
 
-.nav-item-active .ts-nav-count {
-  background-color: rgba(15, 15, 15, 0.14);
-  color: #0f0f0f;
+.nav-item-active svg {
+  color: var(--p-ink);
 }
 
 .nav-item-inactive {
-  color: #b8b8b8;
+  color: var(--p-ink-soft);
 }
 
 .nav-item-inactive:hover {
-  background-color: rgba(255, 255, 255, 0.07);
-  color: #ffffff;
+  background-color: var(--p-surface);
+  color: var(--p-ink);
+}
+
+.nav-item-inactive:hover svg {
+  color: var(--p-ink-soft);
 }
 
 .ts-nav-count {
-  border-radius: var(--r-sm);
-  background-color: rgba(255, 255, 255, 0.09);
-  color: #d4d4d4;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--p-muted);
 }
 
-/* Sticky top header: opaque, 1px hairline, never transparent/blurred (system.md) */
+/* Sticky top bar: 60px quiet chrome */
 .ts-header {
   background-color: var(--p-bg);
   border-bottom: 1px solid var(--p-line);
@@ -273,21 +275,31 @@ button:disabled {
 
 .ts-title {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: var(--display-tracking);
+  font-weight: 500;
   color: var(--p-ink);
+}
+
+.ts-figure {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .ts-subtitle {
-  color: var(--p-muted);
+  color: var(--p-ink-soft);
 }
 
-/* Cards & surfaces: one sharp radius family, one hairline, zero heavy drop shadows */
+/* Cards & raised surfaces */
 .ts-card {
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   border: 1px solid var(--p-line);
   background-color: var(--p-surface);
   color: var(--p-ink);
+}
+
+html[data-grade="light"] .ts-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .ts-card-header {
@@ -295,41 +307,22 @@ button:disabled {
 }
 
 .ts-surface-sub {
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   border: 1px solid var(--p-line);
   background-color: var(--p-surface-2);
 }
 
 .ts-card--interactive {
-  transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+  transition: border-color var(--d-fast) var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ts-card--interactive:hover {
-    transform: translateY(-2px);
     border-color: var(--p-line-strong);
   }
 }
 
-/* Accent hero card (e.g., Best Kernel card in Menu 3) */
-.ts-card--accent-field {
-  border-radius: var(--r-lg);
-  border: 1px solid var(--p-accent);
-  background-color: var(--p-accent);
-  color: var(--p-accent-ink);
-}
-
-.ts-card--accent-field .ts-accent-kicker {
-  color: var(--p-accent-ink);
-  opacity: 0.72;
-}
-
-.ts-card--accent-field .ts-accent-sub {
-  color: var(--p-accent-ink);
-  opacity: 0.84;
-}
-
-/* Typography helpers */
+/* Three text roles & semantic tones */
 .ts-ink { color: var(--p-ink); }
 .ts-ink-soft { color: var(--p-ink-soft); }
 .ts-muted { color: var(--p-muted); }
@@ -338,59 +331,57 @@ button:disabled {
 .ts-real-text { color: var(--st-real-ink); }
 
 .ts-label {
-  font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  line-height: 1rem;
   color: var(--p-muted);
 }
 
 .ts-heading-sm {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 500;
   color: var(--p-ink);
 }
 
-/* Buttons: one family, 44px min tap target, 1px step hover, .985 press (motion.md) */
+/* Buttons: quiet control radius, subtle top highlight, tactile 0.98 press */
 .ts-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.5rem 1.15rem;
-  border-radius: var(--r-btn);
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--r-control);
   border: 1px solid transparent;
   font-family: var(--font-text);
   font-size: 0.875rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.25rem;
   text-decoration: none;
   transition:
-    transform var(--m-in) var(--ease),
-    background-color var(--m-in) var(--ease),
-    border-color var(--m-in) var(--ease),
-    color var(--m-in) var(--ease);
+    background-color var(--d-fast) var(--ease),
+    border-color var(--d-fast) var(--ease),
+    color var(--d-fast) var(--ease),
+    transform var(--d-fast) var(--ease);
 }
 
 .ts-btn--sm {
   min-height: 36px;
-  padding: 0.375rem 0.75rem;
-  font-size: 0.75rem;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
 }
 
 .ts-btn--primary {
-  background-color: var(--p-accent);
-  color: var(--p-accent-ink);
-  border-color: var(--p-accent);
-  font-weight: 600;
+  background-color: var(--p-btn-primary-bg);
+  color: var(--p-btn-primary-ink);
+  border-color: var(--p-btn-primary-bg);
 }
 
 .ts-btn--secondary {
-  background-color: var(--p-surface);
+  background-color: var(--p-surface-2);
   color: var(--p-ink);
   border-color: var(--p-line-strong);
+  box-shadow: var(--p-top-edge);
 }
 
 .ts-btn--danger {
@@ -400,16 +391,13 @@ button:disabled {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .ts-btn:not(:disabled):hover {
-    transform: translateY(-1px);
-  }
   .ts-btn--primary:not(:disabled):hover {
-    background-color: var(--p-accent-hover);
-    border-color: var(--p-accent-hover);
+    background-color: var(--p-btn-primary-hover);
+    border-color: var(--p-btn-primary-hover);
   }
   .ts-btn--secondary:not(:disabled):hover {
     background-color: var(--p-surface-hover);
-    border-color: var(--p-ink);
+    border-color: var(--p-line-strong);
   }
   .ts-btn--danger:not(:disabled):hover {
     border-color: var(--st-ai-solid);
@@ -417,83 +405,80 @@ button:disabled {
 }
 
 .ts-btn:not(:disabled):active {
-  transform: translateY(1px) scale(0.985);
-  transition-duration: var(--m-press);
+  transform: scale(0.98);
 }
 
-/* Status pills & chips */
-.ts-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--p-line);
-  background-color: var(--p-surface);
-  padding: 0.35rem 0.7rem;
+/* Quiet meta text & keycaps */
+.ts-meta-text {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--p-ink-soft);
+  color: var(--p-muted);
 }
 
-.ts-pill--accent {
-  border-color: var(--p-accent-border);
-  background-color: var(--p-accent-soft);
-  color: var(--p-accent);
-}
-
-html[data-grade="light"] .ts-pill--accent {
-  background-color: #0f0f0f;
-  border-color: #0f0f0f;
-  color: #dafa9c;
+.ts-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-tag);
+  border: 1px solid var(--p-line-strong);
+  background-color: var(--p-surface);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--p-muted);
 }
 
 .ts-chip {
   display: inline-flex;
   align-items: center;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-tag);
   border: 1px solid var(--p-line);
   background-color: var(--p-surface-2);
-  padding: 0.25rem 0.6rem;
+  padding: 4px 10px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--p-ink-soft);
 }
 
-/* Prediction badges */
+/* Semantic class badges (sentence case, quiet tones) */
 .ts-badge--ai {
   display: inline-flex;
   align-items: center;
-  border-radius: var(--r-sm);
+  gap: 6px;
+  border-radius: var(--r-tag);
   border: 1px solid var(--st-ai-border);
   background-color: var(--st-ai-bg);
-  padding: 0.25rem 0.65rem;
+  padding: 4px 10px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--st-ai-ink);
 }
 
 .ts-badge--real {
   display: inline-flex;
   align-items: center;
-  border-radius: var(--r-sm);
+  gap: 6px;
+  border-radius: var(--r-tag);
   border: 1px solid var(--st-real-border);
   background-color: var(--st-real-bg);
-  padding: 0.25rem 0.65rem;
+  padding: 4px 10px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--st-real-ink);
 }
 
-/* Alerts & inline banners */
+/* Alerts */
 .ts-alert {
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   border: 1px solid var(--p-line);
-  padding: 0.75rem 1rem;
+  background-color: var(--p-surface-2);
+  color: var(--p-ink-soft);
+  padding: 12px 16px;
   font-size: 0.875rem;
-  font-weight: 500;
 }
 
 .ts-alert--warning {
@@ -508,18 +493,12 @@ html[data-grade="light"] .ts-pill--accent {
   color: var(--st-ai-ink);
 }
 
-.ts-alert--info {
-  border-color: var(--st-info-border);
-  background-color: var(--st-info-bg);
-  color: var(--st-info-ink);
-}
-
 /* Dropzone */
 .ts-dropzone {
-  border-radius: var(--r-md);
-  border: 1.5px dashed var(--p-line-strong);
-  background-color: var(--p-surface-2);
-  transition: border-color var(--m-in) var(--ease), background-color var(--m-in) var(--ease);
+  border-radius: var(--r-control);
+  border: 1px dashed var(--p-line-strong);
+  background-color: var(--p-bg);
+  transition: border-color var(--d-fast) var(--ease), background-color var(--d-fast) var(--ease);
 }
 
 .ts-dropzone:hover,
@@ -528,48 +507,47 @@ html[data-grade="light"] .ts-pill--accent {
   background-color: var(--p-accent-soft) !important;
 }
 
-/* Image preview & FFT viewport stages */
+/* Visual stages */
 .ts-stage-spatial {
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   border: 1px solid var(--p-line);
-  background-color: var(--p-surface-2);
+  background-color: var(--p-bg);
 }
 
 .ts-stage-fft {
-  border-radius: var(--r-md);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background-color: #090b10;
+  border-radius: var(--r-control);
+  border: 1px solid var(--p-line);
+  background-color: #0f0f10;
 }
 
-/* Plot image frame: official soot-pale-lime crisp white paper field for Matplotlib PNGs */
+/* Crisp paper frame for Matplotlib PNG evaluation plots */
 .ts-plot-frame {
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   border: 1px solid var(--p-inv-line);
   background-color: var(--p-inv-bg);
   color: var(--p-inv-ink);
 }
 
 .ts-zoom-img {
-  transition: transform var(--m-image-out) var(--ease);
+  transition: transform 280ms var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .group:hover .ts-zoom-img {
-    transform: scale(1.025);
-    transition-duration: var(--m-image);
+    transform: scale(1.015);
   }
 }
 
 /* Inputs & selects */
 .ts-input {
-  min-height: 40px;
-  border-radius: var(--r-sm);
+  min-height: 36px;
+  border-radius: var(--r-control);
   border: 1px solid var(--p-line-strong);
   background-color: var(--p-surface-2);
   color: var(--p-ink);
   font-family: var(--font-text);
   font-size: 0.875rem;
-  transition: border-color 140ms var(--ease);
+  transition: border-color var(--d-fast) var(--ease);
 }
 
 .ts-input::placeholder {
@@ -580,16 +558,16 @@ html[data-grade="light"] .ts-pill--accent {
   border-color: var(--p-accent);
 }
 
-/* Tables */
+/* Tables: distinct header, value, top selection, hover, and focus states */
 .ts-table-head {
   border-bottom: 1px solid var(--p-line);
-  background-color: var(--p-surface-2);
+  background-color: var(--p-bg);
   color: var(--p-muted);
 }
 
 .ts-table-body > tr {
   border-bottom: 1px solid var(--p-line);
-  transition: background-color var(--m-out) var(--ease);
+  transition: background-color var(--d-fast) var(--ease);
 }
 
 .ts-table-body > tr:last-child {
@@ -597,7 +575,7 @@ html[data-grade="light"] .ts-pill--accent {
 }
 
 .ts-table-row:hover {
-  background-color: var(--p-surface-hover);
+  background-color: var(--p-surface-2);
 }
 
 .ts-table-row--top {
@@ -608,103 +586,88 @@ html[data-grade="light"] .ts-pill--accent {
   background-color: var(--p-accent-soft);
 }
 
-/* Hyperplane meter */
-.ts-score-badge {
-  border-radius: var(--r-sm);
-  border: 1px solid var(--p-accent-border);
-  background-color: var(--p-accent-soft);
-  color: var(--p-accent);
+/* Confidence bar: transform-only animation (never width) */
+.ts-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transition: transform 320ms var(--ease);
 }
 
-html[data-grade="light"] .ts-score-badge {
-  background-color: #0f0f0f;
-  border-color: #0f0f0f;
-  color: #dafa9c;
+/* Signature hyperplane decision meter */
+.ts-score-badge {
+  border-radius: var(--r-tag);
+  border: 1px solid var(--p-line-strong);
+  background-color: var(--p-surface-2);
+  color: var(--p-ink);
 }
 
 .ts-meter-track {
-  border-radius: var(--r-sm);
+  border-radius: var(--r-tag);
   border: 1px solid var(--p-line);
   background-color: var(--p-bg);
 }
 
 .ts-meter-margin {
-  border-left: 1.5px dashed rgba(251, 191, 36, 0.75);
-  border-right: 1.5px dashed rgba(251, 191, 36, 0.75);
-  background-color: rgba(245, 158, 11, 0.14);
+  border-left: 1px dashed rgba(234, 179, 8, 0.55);
+  border-right: 1px dashed rgba(234, 179, 8, 0.55);
+  background-color: rgba(234, 179, 8, 0.09);
 }
 
 .ts-meter-zero {
-  background-color: var(--p-ink);
+  background-color: var(--p-ink-soft);
 }
 
 /* Feature cell */
 .ts-feature-cell {
-  border-radius: var(--r-sm);
+  border-radius: var(--r-control);
   border: 1px solid var(--p-line);
-  background-color: var(--p-surface-2);
+  background-color: var(--p-bg);
 }
 
-/* Workflow 7-step tabs */
+/* Workflow 7-step tabs: quiet raised selection + top edge highlight */
 .ts-wf-btn {
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   border: 1px solid var(--p-line);
-  background-color: var(--p-surface-2);
+  background-color: var(--p-bg);
   color: var(--p-ink-soft);
-  transition:
-    transform var(--m-in) var(--ease),
-    background-color var(--m-in) var(--ease),
-    border-color var(--m-in) var(--ease),
-    color var(--m-in) var(--ease);
+  transition: background-color var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease), color var(--d-fast) var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ts-wf-btn:hover {
-    transform: translateY(-1px);
-    border-color: var(--p-accent-border);
+    background-color: var(--p-surface-2);
+    border-color: var(--p-line-strong);
     color: var(--p-ink);
   }
 }
 
 .ts-wf-btn--active {
-  border-color: var(--p-accent);
-  background-color: var(--p-accent);
-  color: var(--p-accent-ink);
+  border-color: var(--p-accent-border);
+  background-color: var(--p-surface-2);
+  color: var(--p-ink);
+  box-shadow: var(--p-top-edge);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .ts-wf-btn--active:hover {
-    color: var(--p-accent-ink);
-    border-color: var(--p-accent-hover);
-    background-color: var(--p-accent-hover);
-  }
+.ts-wf-btn--active .ts-wf-num {
+  color: var(--p-accent);
 }
 
-/* Code snippet panel (always high-contrast soot terminal) */
+/* Code snippet panel */
 .ts-code-panel {
-  border-radius: var(--r-md);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background-color: #0a0a0a;
-  color: #f4f4f5;
+  border-radius: var(--r-control);
+  border: 1px solid var(--p-line);
+  background-color: #0f0f10;
+  color: #ededed;
 }
 
-.ts-code-kicker {
-  color: #dafa9c;
-}
-
-/* Kernel card color accents (strictly non-violet) */
-.ts-k-linear { color: var(--k-linear); }
-.ts-k-poly { color: var(--k-poly); }
-.ts-k-rbf { color: var(--k-rbf); }
-.ts-k-sigmoid { color: var(--k-sigmoid); }
-
-/* Modal */
+/* Modal: nested 16px panel */
 .ts-modal-backdrop {
-  background-color: rgba(5, 5, 5, 0.84);
+  background-color: rgba(10, 10, 11, 0.78);
 }
 
 .ts-modal-shell {
-  border-radius: var(--r-lg);
+  border-radius: var(--r-panel);
   border: 1px solid var(--p-line-strong);
   background-color: var(--p-surface);
   color: var(--p-ink);
@@ -714,7 +677,7 @@ html[data-grade="light"] .ts-score-badge {
   background-color: var(--p-bg);
 }
 
-/* Load-once subtle entrance (motion.md: transform + opacity only, never scroll-triggered) */
+/* Load-once subtle entrance (transform + opacity only) */
 @keyframes tsEnter {
   from {
     opacity: 0;
@@ -727,20 +690,16 @@ html[data-grade="light"] .ts-score-badge {
 }
 
 .ts-enter {
-  animation: tsEnter 520ms var(--m-ease-enter) both;
+  animation: tsEnter var(--d-enter) var(--ease) both;
 }
 
-/* Reduced motion: everything rests immediately (motion.md) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .ts-btn:hover,
   .ts-btn:active,
-  .ts-card--interactive:hover,
-  .ts-wf-btn:hover,
   .group:hover .ts-zoom-img {
     transform: none !important;
   }
